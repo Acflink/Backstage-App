@@ -922,6 +922,71 @@ section[hidden]{display:none!important}
 .msnd span{font-size:18px}
 .qpic svg{max-width:100%}
 
+/* v29 Layout */
+.hud{flex-wrap:nowrap!important;gap:6px!important}
+.hud span{flex:1 1 0;min-width:0;text-align:center;padding:7px 6px!important;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:11px!important}
+body[data-view="lf"] .tsum .bar b{background:linear-gradient(90deg,#7c3aed,#c026d3)!important}
+.calcfab{width:50px!important;height:50px!important;right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;opacity:.92}
+body.hasfab main,body.hasfab #app{padding-bottom:84px}
+/* Spiele-Übersicht kompakt in 2 Spalten */
+@media (max-width:620px){
+ body[data-view="games"] .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ body[data-view="games"] .game .art{height:84px!important;min-height:0!important}
+ body[data-view="games"] .game .art svg{max-height:70px;width:auto}
+ body[data-view="games"] .game .b{padding:10px 12px 12px!important;gap:4px!important}
+ body[data-view="games"] .game h3{font-size:15px!important;line-height:1.2}
+ body[data-view="games"] .game p{font-size:12px!important;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+ body[data-view="games"] .game .pill{font-size:11px!important;padding:3px 8px!important}
+ body[data-view="games"] .game .lock{font-size:12px}
+}
+/* Knopf-Paare nebeneinander */
+.acts:has(#lfpdff),.acts:has(#spdff),.acts:has(#tpdff){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.acts:has(#lfpdff)>*,.acts:has(#spdff)>*,.acts:has(#tpdff)>*{width:100%;justify-content:center;white-space:nowrap;padding-left:8px;padding-right:8px}
+.btn2.wide,.btn.wide{width:100%}
+/* Knöpfe mit Symbol und Umbruch: linksbündig */
+.lcard .btn2,.lcard .btn{justify-content:center}
+.prof .btn2,.pset .btn2{justify-content:flex-start;text-align:left;gap:10px}
+/* Formeln: gut lesbar, Umbruch nur an sinnvollen Stellen */
+.fsf{font-family:Archivo,Inter,sans-serif!important;font-weight:800;letter-spacing:.01em;word-spacing:.08em;white-space:normal;overflow-wrap:anywhere}
+/* Englisch-Knöpfe gleich breit */
+body[data-view="vok"] .acts{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+body[data-view="vok"] .acts .btn,body[data-view="vok"] .acts .btn2{width:100%;justify-content:center;text-align:center;padding-left:8px;padding-right:8px}
+/* Gefahren-Suchbild größer */
+body[data-view="game"] .hzsvg{margin-left:-8px;margin-right:-8px;width:calc(100% + 16px)}
+/* Überschriften nicht trennen */
+.ph h1{hyphens:manual!important;-webkit-hyphens:manual!important;overflow-wrap:break-word}
+/* v29 Motivation */
+.dg29{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,rgba(124,58,237,.22),rgba(192,38,211,.12));border:1px solid rgba(167,139,250,.3)}
+.dgr{flex:0 0 64px;width:64px;height:64px;border-radius:50%;border:0;padding:0;cursor:pointer;background:conic-gradient(#ffd23f var(--p),rgba(255,255,255,.12) 0);display:grid;place-items:center}
+.dgr span{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--card,#1a0f2e);color:var(--ink,#fff);font:700 12px Inter,sans-serif}
+.dgr span b{font:800 20px Archivo,Inter,sans-serif;line-height:1}
+.dgt{flex:1;min-width:0;display:grid;gap:2px}
+.dgt>b{font-size:15px}.dgt>small{color:var(--mute);font-size:12.5px}
+.chest29{display:flex;align-items:center;gap:8px;margin-top:6px}
+.chest29 span{display:flex;gap:4px}
+.chest29 i{width:16px;height:8px;border-radius:4px;background:rgba(255,255,255,.14)}
+.chest29 i.on{background:#ffd23f;box-shadow:0 0 8px #ffd23f88}
+.chest29 em{font-style:normal;font-size:12px;font-weight:700;color:#ffd23f;display:inline-flex;align-items:center;gap:4px}
+.combo29{flex:0 0 auto;display:grid;place-items:center;padding:6px 10px;border-radius:14px;background:#ffd23f;color:#1d1035;font:900 20px Archivo,Inter,sans-serif;line-height:1;animation:cb29 .6s ease}
+.combo29 small{font:800 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+@keyframes cb29{0%{transform:scale(.4) rotate(-12deg)}70%{transform:scale(1.15) rotate(4deg)}100%{transform:none}}
+.rnotes29{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 0}
+.rnotes29 span{padding:6px 10px;border-radius:99px;background:rgba(255,210,63,.16);color:#ffd23f;font-weight:800;font-size:13px}
+.lcard.res .dg29{text-align:left}
+.pulse29{animation:pl29 1.6s ease-in-out infinite}
+@keyframes pl29{0%,100%{box-shadow:0 0 0 0 rgba(124,58,237,.6)}50%{box-shadow:0 0 0 10px rgba(124,58,237,0)}}
+.chestov29{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(10,4,24,.78);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s}
+.chestov29.open{opacity:1}
+.chestov29 .cbox{display:grid;justify-items:center;gap:6px;padding:26px 24px;border-radius:24px;background:var(--card,#1a0f2e);border:1px solid rgba(255,210,63,.4);box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center;transform:scale(.7);transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
+.chestov29.open .cbox{transform:none}
+.chestov29 b{font:900 24px Archivo,Inter,sans-serif}.chestov29 span{font:900 30px Archivo,Inter,sans-serif;color:#ffd23f}.chestov29 small{color:var(--mute)}
+.chestov29 .lid{transform-origin:14px 44px;transition:transform .6s .5s cubic-bezier(.3,1.6,.5,1)}
+.chestov29.open .lid{transform:rotate(-28deg) translate(-4px,-6px)}
+.chestov29 .glow{opacity:0;transition:opacity .4s .8s}.chestov29.open .glow{opacity:1}
+@media (prefers-reduced-motion:reduce){.combo29,.pulse29{animation:none}.chestov29 .cbox,.chestov29 .lid{transition:none}}
+.chest29 em{white-space:nowrap}.chest29{flex-wrap:wrap}
+.dg29{margin-bottom:12px!important}
+
 </style>
 </head>
 <body>
@@ -8601,6 +8666,41 @@ if(typeof levelUp==='function'){const _l=levelUp;levelUp=function(a){sfx28('lvl'
  const b=document.createElement('button');b.id='msnd';b.className='msnd';b.innerHTML=`<span>${on?'🔊':'🔇'}</span>Sounds ${on?'an':'aus'}`;b.setAttribute('aria-pressed',on);
  b.onclick=()=>{S.snd=!(S.snd!==false);save();b.innerHTML=`<span>${S.snd?'🔊':'🔇'}</span>Sounds ${S.snd?'an':'aus'}`;b.setAttribute('aria-pressed',S.snd);if(S.snd)sfx28('ok')};
  const mo=p.querySelector('#mout');if(mo)mo.before(b);else p.append(b)}}
+
+/* ===== v29: Layout-Korrekturen ===== */
+/* Rechner nur, wo gerechnet wird */
+{const CG=['sprint','ohm','dbp','wave','delay','kraft','dmx','amp','schaetz','formel'];
+ calcSync=function(){calcUI();let show=['xrun','drill','xcheck'].includes(view);
+  if(!show&&(view==='lesson'||view==='quiz')&&ctx&&ctx.t!=null){const t=getT(ctx.t),L=t&&t.L[ctx.i];show=!!L&&(CALCMAP.some(([re])=>re.test(L.t))||(view==='quiz'&&(ctx.qs||[]).some(q=>/-xc\d+$/.test(q.ref||''))))}
+  if(!show&&view==='game'&&ctx)show=CG.includes(ctx.g);
+  $('calcfab').hidden=!show;document.body.classList.toggle('hasfab',show);if(!show)calcOpen(false)}}
+/* Begriffe-Match: Hinweis passend zur Handy-Ansicht */
+{const _g=game;game=function(){_g();if(ctx.g==='match'){const fix=()=>{const h=app.querySelector('#ga .hint');if(h&&/links/.test(h.textContent))h.textContent='Tippe zuerst einen Begriff an, dann die passende Erklärung.'};fix();new MutationObserver(fix).observe($('ga'),{childList:true})}}}
+/* v29: body[data-view] setzen (CSS-Regeln ab v24 hängen daran) */
+(function(){const sv=()=>{try{if(document.body.dataset.view!==view)document.body.dataset.view=view}catch(e){}};
+try{new MutationObserver(sv).observe(app,{childList:true});}catch(e){}sv();})();
+
+/* ===== v29: Tagesziel, Combo, Truhe ===== */
+const DG29=()=>S.dg||3,TD29=()=>{S.dd=S.dd||{};const d=today();if(!S.dd[d])S.dd[d]={n:0,k:[],c:0};for(const x of Object.keys(S.dd))if(x<d&&Object.keys(S.dd).length>14)delete S.dd[x];return S.dd[d]};
+let RES29=null;
+{const _f29=finish;finish=function(){const k=key(getT(ctx.t).id,ctx.i),sc=ctx.right/ctx.qs.length,d=TD29();RES29=null;
+ if(sc>=.8){const first=!d.k.includes(k);d.c=(d.c||0)+1;let bonus=0,notes=[];
+  if(first){d.k.push(k);d.n++;S.chest=(S.chest||0)+1}
+  if(d.c>=2){const b=Math.min(25,(d.c-1)*5);bonus+=b;notes.push(`Combo x${d.c}: +${b} XP`)}
+  let goal=false,chest=0;if(first&&d.n===DG29()){goal=true;bonus+=25;notes.push('Tagesziel geschafft: +25 XP')}
+  if(first&&S.chest>=5){S.chest=0;chest=30+Math.floor(Math.random()*6)*10;bonus+=chest}
+  RES29={combo:d.c,goal,chest,n:d.n,notes};_f29();if(bonus)setTimeout(()=>addXP(bonus,goal?'Tagesziel':chest?'Truhe':'Combo'),chest?1600:700)}
+ else{d.c=0;save();RES29={combo:0,n:d.n,notes:[]};_f29()}}}
+const strip29=()=>{const d=TD29(),g=DG29(),c=S.chest||0;return`<div class="dg29"><button class="dgr" id="dgset" title="Tagesziel ändern" style="--p:${Math.min(1,d.n/g)*100}%"><span><b>${Math.min(d.n,g)}</b>/${g}</span></button><div class="dgt"><b>${d.n>=g?'Tagesziel geschafft!':'Tagesziel: '+g+' Lektionen'}</b><small>${d.n>=g?'Jede weitere Lektion zählt für die Truhe.':'Noch '+(g-d.n)+' bis +25 XP'}</small><div class="chest29" aria-label="Truhe"><span>${'<i class="on"></i>'.repeat(c)}${'<i></i>'.repeat(5-c)}</span><em>${ico('cup',14)} Truhe in ${5-c}</em></div></div>${d.c>=2?`<div class="combo29">x${d.c}<small>Combo</small></div>`:''}</div>`};
+const wireDg29=()=>{const b=$('dgset');if(b)b.onclick=()=>{const o=[1,3,5],i=o.indexOf(DG29());S.dg=o[(i+1)%3];save();toast('Tagesziel: '+S.dg+' Lektion'+(S.dg>1?'en':'')+' pro Tag');const p=b.closest('.dg29');if(p){p.outerHTML=strip29();wireDg29()}}};
+{const _h29=home;home=function(){_h29();const q=app.querySelector('.qk24')||app.querySelector('section:nth-of-type(2) .wrap');if(!q)return;q.insertAdjacentHTML('beforebegin',`<div class="wrap" style="padding:0">${strip29()}</div>`);wireDg29()}}
+{const _r29=result;result=function(){_r29();const card=app.querySelector('.lcard.res');if(!card||!RES29)return;const R=RES29;
+ card.insertAdjacentHTML('beforeend',`${R.notes.length?`<div class="rnotes29">${R.notes.map(n=>`<span>${n}</span>`).join('')}</div>`:''}${strip29()}`);wireDg29();
+ if(R.chest){const o=document.createElement('div');o.className='chestov29';o.innerHTML=`<div class="cbox"><div class="chesti">${chestSVG29()}</div><b>Truhe geöffnet!</b><span>+${R.chest} XP</span><small>Für 5 neue bestandene Lektionen</small><button class="btn" id="chok">Weiter lernen</button></div>`;document.body.append(o);
+  setTimeout(()=>o.classList.add('open'),400);try{sfx28('lvl')}catch(e){}o.querySelector('#chok').onclick=()=>o.remove()}
+ else if(R.goal){try{sfx28('pass')}catch(e){}}
+ const nx=$('nxl');if(nx&&ctx.sc>=.8){nx.classList.add('pulse29');nx.innerHTML='Nächste Lektion →'}}}
+function chestSVG29(){return`<svg viewBox="-10 -24 140 124" width="160" height="142" aria-hidden="true"><g class="lid"><path d="M14 44 Q14 16 60 16 Q106 16 106 44Z" fill="#7c3aed" stroke="#3b0764" stroke-width="3"/><path d="M14 44 H106" stroke="#ffd23f" stroke-width="5"/></g><rect x="14" y="44" width="92" height="46" rx="6" fill="#6d28d9" stroke="#3b0764" stroke-width="3"/><rect x="52" y="40" width="16" height="20" rx="3" fill="#ffd23f" stroke="#a16207" stroke-width="2"/><path d="M14 62 H106" stroke="#ffd23f" stroke-width="4"/><g class="glow">${[0,1,2,3,4,5,6].map(i=>`<path d="M60 40 L${60+Math.cos(-Math.PI*(i+1)/8)*60} ${40+Math.sin(-Math.PI*(i+1)/8)*44}" stroke="#ffd23f" stroke-width="3" opacity=".7"/>`).join('')}</g></svg>`}
 
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}
