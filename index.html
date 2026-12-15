@@ -715,6 +715,23 @@ body.calcon main{padding-bottom:min(78vh,560px)}
 .olgame{display:grid;gap:14px}.olgh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.olgh span{color:var(--mute)}
 .oltime{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.oltime b{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--lila));transition:width .1s linear}
 .olend h2{display:flex;align-items:center;gap:8px}
+.dhead{padding:4px 4px 12px;gap:8px;border-bottom:1px solid var(--line,#ffffff14);margin-bottom:6px}
+.dpanel .mprof{flex:1;display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;text-align:left;color:var(--ink);min-height:60px;font-size:15px}
+.dpanel .mprof:hover{background:var(--soft)}
+.mpav{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;border:2px solid var(--gold,#ffd23f)}
+.mpav svg{display:block}
+.mptx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.mptx b{font-size:16px}.mptx small{color:var(--mute);font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dpanel .mprof[aria-current=true] small{color:#fff}
+.mpbar{display:block;height:5px;border-radius:9px;background:#ffffff1f;margin-top:4px;overflow:hidden}.mpbar>i{display:block;height:100%;background:var(--gold,#ffd23f);border-radius:9px}
+.mgrp{padding:2px 0}.mgrp+.mgrp{border-top:1px solid var(--line,#ffffff10);margin-top:6px;padding-top:2px}
+.dpanel h4{margin:12px 14px 4px;text-transform:uppercase;font-size:11px}
+.dpanel [data-dgo]:not(.mprof){gap:12px;padding:8px 10px;font-size:15.5px}
+.mic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--mc) 22%,transparent);flex:none}
+.dpanel .mic svg{color:var(--mc)!important;filter:brightness(1.6)}
+.dpanel [aria-current=true] .mic{background:#ffffff2a}.dpanel [aria-current=true] .mic svg{color:#fff!important;filter:none}
+.ljrow{display:block;width:100%;text-align:left;color:var(--ink);padding:6px 0;border-radius:10px}
+.ljrow:hover .hbt b{color:var(--lila2)}
+.ljrow .hbt{gap:8px}.ljrow .hbt b{flex:none}.ljrow .hbt span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -7018,6 +7035,33 @@ async function olFinish(){const g=olGame,w=$('olw');olGame=null;const r=g.ans.fi
  w.insertAdjacentHTML('beforeend',`<button class="btn2" id="olback">Zu den Duellen</button>`);$('olback').onclick=()=>{olTab='duel';olDraw()}}
 MENU[0][1].splice(3,0,['online','cup','Online & Duelle']);
 {const _c=cur21;cur21=function(){return view==='online'?'online':_c()}}
+
+/* v23: Menü übersichtlich, Doppeltes raus */
+MENU.length=0;
+MENU.push(['',[['home','star','Start','#7c3aed']]],
+ ['Lernen',[['learn:lf','route','Lernfelder & Themen','#7c3aed'],['exam','cap','Prüfung simulieren','#db2777'],['extras','spark','Extras','#0891b2']]],
+ ['Ausbildung',[['bh','pen','Berichtsheft','#ea580c'],['info','grade','Meine Ausbildung','#0f766e']]],
+ ['Gemeinsam',[['online','cup','Online & Duelle','#ca8a04']]]);
+drawMenu=function(){const c=cur21(),l=level(S.xp),a=LV[l-1]||0,b=LV[l]||S.xp,p=b>a?Math.min(100,(S.xp-a)/(b-a)*100):100;
+ const h=document.querySelector('#drawer .dhead>b');
+ if(h)h.outerHTML=`<button class="mprof" data-dgo="profile" ${c==='profile'?'aria-current="true"':''}><span class="mpav">${avatarSVG(null,46)}</span><span class="mptx"><b>Profil</b><small>Level ${l} · ${esc17(lname(l))}</small><i class="mpbar"><i style="width:${p}%"></i></i></span></button>`;
+ else{const m=document.querySelector('#drawer .mprof');if(m){m.outerHTML='<b>x</b>';return drawMenu()}}
+ $('dlist').innerHTML=MENU.map(([g,it])=>`<div class="mgrp">${g?`<h4>${g}</h4>`:''}${it.map(([k,ic,n,col])=>`<button data-dgo="${k}" ${c===k?'aria-current="true"':''}><span class="mic" style="--mc:${col}">${ico(ic,18)}</span><span>${n}</span></button>`).join('')}</div>`).join('')};
+/* Start: nur Weiterlernen, Aktivität, Lehrjahre, Quests */
+{const _h23=home;home=function(){_h23();
+ app.querySelectorAll('.kpis').forEach(e=>e.remove());
+ app.querySelectorAll('.dgrid>.dcard').forEach(c=>{const h=c.querySelector('h2');const t=h?h.textContent.trim():'';
+  if(/^(Abzeichen|Karrierewege|Berichtsheft|Prüfungssimulationen|Zertifikate)/.test(t))c.remove();
+  else if(/^Lernfelder/.test(t)){const rows=[1,2,3].map(j=>{const fs=LF.filter(f=>f.lj===j);const ks=fs.flatMap(f=>f.L),d=ks.filter(passed).length,ok=fs.filter(f=>f.L.every(passed)).length;
+    return`<button class="ljrow" data-lj23="${j}"><div class="hbt"><b>${j}. Lehrjahr</b><span>${d} / ${ks.length} Lektionen · LF ${fs[0].n}–${fs[fs.length-1].n}</span></div><div class="bar"><b style="width:${ks.length?d/ks.length*100:0}%"></b></div></button>`}).join('');
+   c.innerHTML=`<div class="dh"><h2>Dein Lernstand</h2><span>${LF.filter(f=>f.L.every(passed)).length} von ${LF.length} Lernfeldern fertig</span></div><div class="hbs">${rows}</div>`;
+   c.querySelectorAll('[data-lj23]').forEach(b=>b.onclick=()=>{const j=+b.dataset.lj23;learnLJ=0;learnTab='lf';go('learn');const h=[...app.querySelectorAll('.lfh')].find(x=>x.textContent.startsWith(j+'.'));if(h)setTimeout(()=>h.scrollIntoView({block:'start'}),30)})}});
+}}
+/* Profil: Fortschritt-Kachel doppelt zu Kopf + Start */
+{const _p23=profile;profile=function(){_p23();app.querySelectorAll('.pstat').forEach(e=>{const s=e.closest('.pset');(s||e).remove()})}}
+/* Ausbildung: Dauer steht im Profil, Prüfung + Noten haben eigene Einträge */
+notenTeaser=()=>'';
+{const _i23=info;info=function(){_i23();app.querySelectorAll('#abx,.nteaser,.abdur').forEach(e=>e.remove())}}
 
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}
