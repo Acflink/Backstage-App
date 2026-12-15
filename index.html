@@ -579,6 +579,28 @@ body.hasfab main{padding-bottom:90px}
 .nent button{border:0;background:none;color:var(--mute);cursor:pointer;padding:10px;font-size:16px}
 .tile p{white-space:normal;overflow:visible}
 @media(max-width:380px){.xpw small{display:none}.xpw{width:56px}}.logo{flex:1}
+/* v18 */
+.burger{order:10}
+.dpanel{left:auto;right:0;transform:translateX(100%);box-shadow:-20px 0 50px #0b031c55}
+.entile{text-align:left}
+.entile .bar{margin-top:10px;height:8px}
+.enmodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px}
+.enlist{display:grid}
+.enrow{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.enrow b,.enrow span{min-width:0;overflow-wrap:break-word}
+.enrow span{color:var(--mute)}
+.enlv{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--line);color:var(--mute)}
+.enlv.l1,.enlv.l2{background:#7c3aed26;color:var(--lila2)}
+.enlv.l3{background:var(--ok);color:#fff}
+.enq{font-size:28px;margin:6px 0 16px;overflow-wrap:break-word}
+.enin{font:inherit;font-size:18px;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.enbox .btn,.enbox .btn2{margin-right:8px}
+.enfb{margin-top:12px;font-weight:700}.enfb.ok{color:var(--ok)}.enfb.no{color:var(--bad)}
+.engrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.engrid>div{display:grid;gap:8px;align-content:start}
+.enm{min-height:56px;font-size:15px;text-align:center;justify-content:center}
+.enm.sel{border-color:var(--lila);box-shadow:0 0 0 2px var(--lila) inset}
+@media(max-width:380px){.enrow{grid-template-columns:1fr auto}.enrow span{grid-column:1;grid-row:2}.enlv{grid-row:1/3;grid-column:2}}
 </style>
 </head>
 <body>
@@ -2358,7 +2380,7 @@ let view='home',ctx={};
 for(const b of document.querySelectorAll('#nav button'))b.innerHTML=ico(b.dataset.ic,20)+'<span>'+b.textContent+'</span>';
 function go(v,c={}){clearInterval(qtm);view=v;ctx=c;render();window.scrollTo(0,0)}
 function render(){hud();for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',String(b.dataset.go===(['games','game'].includes(view)?'games':['learn','lf','topic','lesson','quiz','result','sheet','cards'].includes(view)||(view==='drill'&&ctx.mode==='mix')?'learn':['track','profile'].includes(view)?'career':['bhw','bhp'].includes(view)?'bh':['exam','xrun','xcheck','xres','drill'].includes(view)?'info':view)));
- ({home,learn,lf:lfv,sheet,cards,bh,bhw,bhp,topic,lesson,quiz,result,games,game,profile,career,track,exam:examHome,info,xrun,xcheck,xres,drill,dash,avatar,noten})[view]()}
+ ({home,learn,lf:lfv,sheet,cards,bh,bhw,bhp,topic,lesson,quiz,result,games,game,profile,career,track,exam:examHome,info,xrun,xcheck,xres,drill,dash,avatar,noten,vok,vokd,vokq})[view]()}
 
 const stageSVG=`<svg class="stage" viewBox="0 0 600 380" role="img" aria-label="Bühne mit Traverse und Scheinwerfern">
 <defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f" stop-opacity=".75"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></linearGradient>
@@ -5953,10 +5975,81 @@ const esc17=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 MENU.forEach(g=>{if(g[0]==='Prüfung')g[1].push(['noten','grade','Noten'])});
 BADGES.push(['noten5','Durchblick','5 Noten eingetragen','b',()=>(S.grades||[]).length>=5]);
 
+/* ================= v18: ENGLISCH-VOKABELN ================= */
+/* Format: EN.push({id,n,ic,src?,w:[[englisch,deutsch,beispiel?],…]}) – weitere Listen (z. B. aus dem Lernraum) einfach anhängen */
+const EN=[
+{id:'gear',n:'Equipment & Werkzeug',w:[['cable','Kabel'],['extension cord','Verlängerungskabel'],['power strip','Steckdosenleiste'],['adapter','Adapter'],['spanner / wrench','Schraubenschlüssel'],['screwdriver','Schraubendreher'],['ladder','Leiter'],['gaffer tape','Gaffa-Tape'],['cable tie','Kabelbinder'],['flight case','Transportkiste'],['tool box','Werkzeugkiste'],['torch / flashlight','Taschenlampe'],['multimeter','Multimeter'],['spare part','Ersatzteil'],['battery','Akku, Batterie']]},
+{id:'stage',n:'Bühne & Venue',w:[['stage','Bühne'],['backstage','Hinterbühne'],['front of house (FOH)','Saalregie, Mischplatz'],['venue','Veranstaltungsort'],['audience','Publikum'],['emergency exit','Notausgang'],['loading dock','Laderampe'],['dressing room','Garderobe'],['riser','Podest'],['curtain','Vorhang'],['wings','Seitenbühne'],['orchestra pit','Orchestergraben'],['floor plan','Grundriss'],['seating plan','Bestuhlungsplan'],['fire extinguisher','Feuerlöscher']]},
+{id:'light',n:'Licht',w:[['lighting desk / console','Lichtpult'],['fixture','Scheinwerfer, Gerät'],['moving head','Moving Head'],['spotlight','Spot'],['follow spot','Verfolger'],['dimmer','Dimmer'],['gel / filter','Farbfilter'],['beam','Lichtstrahl'],['to focus','einleuchten, fokussieren'],['cue','Stimmung, Cue'],['fade','Überblendung'],['haze','Dunst'],['bulb / lamp','Leuchtmittel'],['colour temperature','Farbtemperatur'],['brightness','Helligkeit']]},
+{id:'sound',n:'Ton',w:[['mixing desk / console','Mischpult'],['microphone','Mikrofon'],['loudspeaker','Lautsprecher'],['amplifier','Verstärker'],['monitor wedge','Bodenmonitor'],['in-ear monitor','In-Ear-Monitoring'],['feedback','Rückkopplung'],['gain','Vorverstärkung'],['level','Pegel'],['soundcheck','Soundcheck'],['wireless microphone','Funkmikrofon'],['stage box','Stagebox'],['to mute','stummschalten'],['frequency','Frequenz'],['hearing protection','Gehörschutz']]},
+{id:'video',n:'Video & Medien',w:[['projector','Beamer, Projektor'],['screen','Leinwand, Bildschirm'],['LED wall','LED-Wand'],['camera operator','Kameramann/-frau'],['resolution','Auflösung'],['frame rate','Bildrate'],['signal','Signal'],['to switch','umschalten'],['media server','Medienserver'],['playback','Zuspielung'],['live stream','Livestream'],['aspect ratio','Seitenverhältnis'],['brightness (lumen)','Lichtstärke (Lumen)'],['converter','Wandler'],['footage','Filmmaterial']]},
+{id:'rig',n:'Rigging',w:[['truss','Traverse'],['chain hoist','Kettenzug'],['rigging point','Hängepunkt'],['shackle','Schäkel'],['safety cable','Sicherungsseil'],['load','Last'],['weight','Gewicht'],['to lift / to hoist','heben, hochziehen'],['to lower','herablassen'],['harness','Auffanggurt'],['hard hat / helmet','Schutzhelm'],['beam (building)','Träger'],['clamp','Klammer, Haken'],['ground support','Ground Support'],['overhead','über Kopf']]},
+{id:'power',n:'Strom & Elektrik',w:[['power supply','Stromversorgung'],['voltage','Spannung'],['current','Strom(stärke)'],['resistance','Widerstand'],['fuse','Sicherung'],['circuit breaker','Leitungsschutzschalter'],['residual current device (RCD)','Fehlerstromschutzschalter'],['earth / ground','Erde, Schutzleiter'],['distribution box','Stromverteiler'],['generator','Aggregat'],['short circuit','Kurzschluss'],['electric shock','Stromschlag'],['three-phase current','Drehstrom'],['to plug in','einstecken'],['to switch off','ausschalten']]},
+{id:'safety',n:'Arbeitssicherheit',w:[['safety','Sicherheit'],['hazard','Gefahr'],['risk assessment','Gefährdungsbeurteilung'],['personal protective equipment (PPE)','persönliche Schutzausrüstung'],['first aid','Erste Hilfe'],['injury','Verletzung'],['accident report','Unfallmeldung'],['warning sign','Warnschild'],['safety shoes','Sicherheitsschuhe'],['gloves','Handschuhe'],['to evacuate','evakuieren'],['assembly point','Sammelplatz'],['trip hazard','Stolperfalle'],['fall protection','Absturzsicherung'],['fire alarm','Feueralarm']]},
+{id:'job',n:'Job & Kommunikation',w:[['apprentice / trainee','Auszubildende/r'],['apprenticeship','Ausbildung'],['vocational school','Berufsschule'],['employer','Arbeitgeber'],['colleague','Kollege, Kollegin'],['customer / client','Kunde, Kundin'],['quote / quotation','Angebot'],['invoice','Rechnung'],['schedule','Zeitplan'],['deadline','Frist'],['meeting','Besprechung'],['to set up','aufbauen'],['to strike / to tear down','abbauen'],['load-in','Anlieferung, Aufbaubeginn'],['crew','Team, Crew']]},
+{id:'event',n:'Veranstaltung',w:[['event','Veranstaltung'],['concert','Konzert'],['trade fair','Messe'],['conference','Konferenz'],['performance','Aufführung'],['rehearsal','Probe'],['running order','Ablaufplan'],['stage manager','Inspizient/in, Bühnenmanager/in'],['production manager','Produktionsleiter/in'],['rider','Technische Anforderungen (Rider)'],['ticket','Eintrittskarte'],['curfew','Sperrstunde, spätestes Showende'],['sold out','ausverkauft'],['tour','Tournee'],['headliner','Hauptact']]},
+{id:'verbs',n:'Wichtige Verben',w:[['to connect','anschließen, verbinden'],['to disconnect','trennen'],['to check','prüfen'],['to repair / to fix','reparieren'],['to adjust','einstellen, anpassen'],['to install','installieren, montieren'],['to secure','sichern'],['to measure','messen'],['to label','beschriften'],['to replace','ersetzen'],['to carry','tragen'],['to tighten','festziehen'],['to loosen','lösen'],['to coil a cable','ein Kabel aufwickeln'],['to troubleshoot','Fehler suchen']]},
+{id:'phr',n:'Sätze für die Praxis',w:[['Can you hear me?','Kannst du mich hören?'],['Stand by!','Achtung, bereit halten!'],['Go!','Los! (Cue auslösen)'],['Heads up!','Vorsicht von oben!'],['Where is the power?','Wo ist der Stromanschluss?'],['Please clear the stage.','Bitte die Bühne räumen.'],['The cable is damaged.','Das Kabel ist beschädigt.'],['We are ready for soundcheck.','Wir sind bereit für den Soundcheck.'],['Could you turn it up?','Kannst du es lauter machen?'],['Could you turn it down?','Kannst du es leiser machen?'],['How much does it weigh?','Wie schwer ist das?'],['Doors open at seven.','Einlass ist um sieben.'],['Line check, please.','Bitte Kanal-Check.'],['Mind the gap!','Vorsicht, Lücke/Kante!'],['Thanks for your help.','Danke für deine Hilfe.']]}];
+const EN_IC={gear:'bolt',stage:'stage',light:'spot',sound:'sound',video:'screen',rig:'chain',power:'bolt',safety:'helmet',job:'cap',event:'star',verbs:'pen',phr:'book'};
+I.globe='<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19" stroke="#0007" stroke-width="1.6" fill="none"/>';
+const enKey=w=>w[0].toLowerCase();
+const enBox=w=>(S.vok||{})[enKey(w)]||0;
+const enDeck=id=>EN.find(d=>d.id===id);
+const enKnown=d=>d.w.filter(w=>enBox(w)>=3).length;
+const enNorm=s=>String(s||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[.,!?'’"]/g,'').replace(/\s+/g,' ').trim();
+const enOk=(inp,ans)=>{const a=ans.split('/').map(enNorm).concat([enNorm(ans)]);const v=enNorm(inp);return!!v&&a.some(x=>x===v||x.replace(/^to /,'')===v.replace(/^to /,''))};
+let EV=null;
+function vok(){S.vok=S.vok||{};const tot=EN.reduce((a,d)=>a+d.w.length,0),kn=EN.reduce((a,d)=>a+enKnown(d),0);
+ app.innerHTML=phead(null,'Englisch','Fachvokabeln für Berufsschule und Job. Wähle ein Thema und lerne im Quiz, beim Tippen oder im Zuordnen-Spiel.')+`<section><div class="wrap">
+ <div class="nbig"><div><small>Sicher gelernt</small><b>${kn}</b><small>von ${tot} Vokabeln</small></div><div><small>Themen</small><b>${EN.length}</b><small>${EN.filter(d=>enKnown(d)===d.w.length).length} komplett</small></div></div>
+ <div class="acts" style="justify-content:flex-start;margin:0 0 16px"><button class="btn" id="enmix">${ico('play',18)} Gemischte Runde</button><button class="btn2" id="enweak" ${EN.some(d=>d.w.some(w=>S.vok[enKey(w)]!=null&&enBox(w)<3))?'':'disabled'}>Schwache Vokabeln üben</button></div>
+ <div class="tiles">${EN.map(d=>{const k=enKnown(d),n=d.w.length;return`<button class="tile entile" data-en="${d.id}"><div class="ic" style="background:var(--lila)">${ico(EN_IC[d.id]||'globe',26)}</div><b>${d.n}</b><p>${n} Vokabeln${d.src?' · '+d.src:''}</p><div class="bar"><b style="width:${k/n*100}%"></b></div><small class="hint">${k} von ${n} sicher</small></button>`}).join('')}</div>
+ <p class="hint">Eine Vokabel gilt als sicher, wenn du sie dreimal hintereinander richtig hattest. Falsche Antworten kommen öfter dran.</p></div></section>`;
+ for(const b of app.querySelectorAll('[data-en]'))b.onclick=()=>go('vokd',{d:b.dataset.en});
+ $('enmix').onclick=()=>enStart('mix',null);const wk=$('enweak');if(wk)wk.onclick=()=>enStart('weak',null)}
+function vokd(){const d=enDeck(ctx.d);if(!d)return go('vok');
+ app.innerHTML=phead(null,d.n,`${d.w.length} Vokabeln · ${enKnown(d)} sicher gelernt`)+`<section><div class="wrap">
+ <div class="enmodes">${[['mc','Quiz','Englisch → Deutsch und umgekehrt','star'],['type','Tippen','Schreib das englische Wort','pen'],['match','Zuordnen','Paare finden auf Zeit','pad']].map(([m,n,s,ic])=>`<button class="cont" data-enm="${m}"><div class="hd"><div class="ic" style="background:var(--lila)">${ico(ic,26)}</div><div><h3>${n}</h3><small>${s}</small></div></div></button>`).join('')}</div>
+ <div class="lcard" style="margin-top:16px"><h3>Wortliste</h3><div class="enlist">${d.w.map(w=>{const b=enBox(w);return`<div class="enrow"><b lang="en">${w[0]}</b><span>${w[1]}</span><i class="enlv l${Math.min(3,b)}" title="${b>=3?'sicher':b?'im Lernen':'neu'}">${b>=3?'sicher':b?'lernt':'neu'}</i></div>`}).join('')}</div></div></div></section>`;
+ for(const b of app.querySelectorAll('[data-enm]'))b.onclick=()=>enStart(b.dataset.enm,d.id)}
+function enPool(mode,id){S.vok=S.vok||{};let p=[];if(id)p=enDeck(id).w.slice();else EN.forEach(d=>p.push(...d.w));
+ if(mode==='weak')p=p.filter(w=>S.vok[enKey(w)]!=null&&enBox(w)<3);
+ p=shuffle(p).sort((a,b)=>enBox(a)-enBox(b));return p.slice(0,mode==='match'?6:10)}
+function enStart(m,id){const list=shuffle(enPool(m,id));if(!list.length)return toast('Keine Vokabeln für diese Runde');EV={m:m==='mix'||m==='weak'?'mc':m,id,list,i:0,ok:0,a:null,t0:Date.now(),sel:null,done:[]};go('vokq')}
+function enAns(w,ok){S.vok=S.vok||{};S.vok[enKey(w)]=ok?Math.min(5,enBox(w)+1):0;if(ok)EV.ok++}
+function vokq(){const E=EV;if(!E)return go('vok');const d=E.id?enDeck(E.id):null,back=d?d.n:'Englisch';
+ if(E.m==='match')return enMatch();
+ if(E.i>=E.list.length){const n=E.list.length,xp=E.ok*3+(E.ok===n?10:0);if(xp)addXP(xp,'Englisch-Runde');else save();bump&&bump('en');checkBadges();
+  app.innerHTML=phead(null,'Runde geschafft',back)+`<section><div class="wrap reader"><div class="lcard" style="text-align:center"><h2>${E.ok} von ${n} richtig</h2><p>${E.ok===n?'Perfekt! +10 Bonus-XP':E.ok>=n*.7?'Stark, weiter so.':'Die falschen Vokabeln kommen beim nächsten Mal öfter dran.'}</p><p class="hint">+${xp} XP</p><div class="acts" style="justify-content:center"><button class="btn" id="enre">Noch eine Runde</button><button class="btn2" id="enbk">Zur Übersicht</button></div></div></div></section>`;
+  $('enre').onclick=()=>enStart(E.m,E.id);$('enbk').onclick=()=>E.id?go('vokd',{d:E.id}):go('vok');return}
+ const w=E.list[E.i],dir=E.m==='type'?1:(E.i%2),q=dir?w[1]:w[0],ans=dir?w[0]:w[1];
+ let body='';
+ if(E.m==='type')body=`<p class="hint">Wie heißt das auf Englisch?</p><h2 class="enq">${q}</h2><input id="enin" class="enin" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="englisches Wort" ${E.a?'disabled':''} value="${E.a?esc17(E.a.v):''}">
+  ${E.a?`<p class="enfb ${E.a.ok?'ok':'no'}">${E.a.ok?'Richtig!':'Richtig wäre:'} <b lang="en">${w[0]}</b></p>`:`<button class="btn" id="enchk" style="margin-top:12px">Prüfen</button><button class="btn2" id="enskip" style="margin-top:12px">Weiß ich nicht</button>`}`;
+ else{if(!E.opts){const pool=[];EN.forEach(dd=>pool.push(...dd.w));const others=shuffle(pool.filter(x=>x!==w&&(dir?x[0]:x[1])!==ans)).slice(0,3);E.opts=shuffle([w,...others])}
+  body=`<p class="hint">${dir?'Wie heißt das auf Englisch?':'Was bedeutet das auf Deutsch?'}</p><h2 class="enq" ${dir?'':'lang="en"'}>${q}</h2><div class="opts" style="grid-template-columns:1fr">${E.opts.map((o,j)=>{const t=dir?o[0]:o[1];const cls=E.a?(o===w?'ok':(E.a.j===j?'no':'')):'';return`<button class="opt ${cls}" data-eo="${j}" ${E.a?'disabled':''} ${dir?'lang="en"':''}>${t}</button>`}).join('')}</div>`}
+ app.innerHTML=`<div class="xbar"><div class="wrap"><div><b>${back}</b><small>Vokabel ${E.i+1} von ${E.list.length} · ${E.ok} richtig</small></div><button class="btn2" id="enend">Beenden</button></div></div><section><div class="wrap reader"><div class="lcard enbox">${body}</div>${E.a?`<div class="acts"><button class="btn" id="ennx">${E.i<E.list.length-1?'Weiter →':'Auswertung →'}</button></div>`:''}</div></section>`;
+ $('enend').onclick=()=>E.id?go('vokd',{d:E.id}):go('vok');
+ const nx=$('ennx');if(nx){nx.onclick=()=>{E.i++;E.a=null;E.opts=null;vokq()};nx.focus()}
+ for(const b of app.querySelectorAll('[data-eo]'))b.onclick=()=>{const j=+b.dataset.eo,ok=E.opts[j]===w;E.a={j,ok};enAns(w,ok);vokq()};
+ const ch=$('enchk');if(ch){const inp=$('enin');inp.focus();const go2=()=>{const v=inp.value;const ok=enOk(v,w[0]);E.a={v,ok};enAns(w,ok);vokq()};ch.onclick=go2;inp.onkeydown=e=>{if(e.key==='Enter')go2()};$('enskip').onclick=()=>{E.a={v:'',ok:false};enAns(w,false);vokq()}}}
+function enMatch(){const E=EV,d=E.id?enDeck(E.id):null;
+ if(!E.cards){E.cards={l:shuffle(E.list.map((w,i)=>[i,w[0]])),r:shuffle(E.list.map((w,i)=>[i,w[1]]))};E.miss=0}
+ if(E.done.length===E.list.length){const sec=Math.round((Date.now()-E.t0)/1000),xp=Math.max(5,30-E.miss*3-Math.max(0,sec-30)/3|0);E.list.forEach(w=>enAns(w,true));E.ok=E.list.length;addXP(xp,'Vokabeln zugeordnet');
+  app.innerHTML=phead(null,'Alle Paare gefunden',d?d.n:'Englisch')+`<section><div class="wrap reader"><div class="lcard" style="text-align:center"><h2>${sec} Sekunden</h2><p>${E.miss} Fehlversuche · +${xp} XP</p><div class="acts" style="justify-content:center"><button class="btn" id="enre">Nochmal</button><button class="btn2" id="enbk">Zur Übersicht</button></div></div></div></section>`;
+  $('enre').onclick=()=>enStart('match',E.id);$('enbk').onclick=()=>E.id?go('vokd',{d:E.id}):go('vok');return}
+ const col=(arr,s)=>arr.map(([i,t])=>`<button class="opt enm ${E.done.includes(i)?'ok':''} ${E.sel&&E.sel[0]===s&&E.sel[1]===i?'sel':''}" data-ems="${s}" data-emi="${i}" ${E.done.includes(i)?'disabled':''} ${s==='l'?'lang="en"':''}>${t}</button>`).join('');
+ app.innerHTML=`<div class="xbar"><div class="wrap"><div><b>${d?d.n:'Englisch'} · Zuordnen</b><small>${E.done.length} von ${E.list.length} Paaren</small></div><button class="btn2" id="enend">Beenden</button></div></div><section><div class="wrap reader"><p class="hint">Tippe ein englisches Wort und dann die passende Übersetzung.</p><div class="engrid"><div>${col(E.cards.l,'l')}</div><div>${col(E.cards.r,'r')}</div></div></div></section>`;
+ $('enend').onclick=()=>E.id?go('vokd',{d:E.id}):go('vok');
+ for(const b of app.querySelectorAll('[data-ems]'))b.onclick=()=>{const s=b.dataset.ems,i=+b.dataset.emi;if(!E.sel||E.sel[0]===s){E.sel=[s,i];return enMatch()}
+  if(E.sel[1]===i){E.done.push(i);E.sel=null;enMatch()}else{E.miss++;b.classList.add('no');const p=E.sel;E.sel=null;setTimeout(enMatch,450)}}}
+MENU.forEach(g=>{if(g[0]==='Lernen'){const i=g[1].findIndex(x=>x[0]==='games');g[1].splice(i<0?g[1].length:i,0,['vok','globe','Englisch'])}});
+BADGES.push(['en50','Fluent Crew','50 Englisch-Vokabeln sicher gelernt','s',()=>Object.values(S.vok||{}).filter(b=>b>=3).length>=50]);
+
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}
  const tp=e.target.closest('[data-topic]');if(tp)return go('topic',{t:tp.dataset.topic});
- const bk=e.target.closest('[data-back]');if(bk){clearInterval(gt);document.onkeydown=null;if(['lesson','quiz','result'].includes(view))return curLF?go('lf',{lf:curLF}):go('topic',{t:ctx.t});if(view==='lf'||view==='cards')return go('learn');if(view==='game')return go('games');if(view==='track'||view==='profile')return go('career');if(view==='bhw'||view==='bhp')return go('bh');if(view==='exam')return go('info');if(view==='topic'||view==='sheet')return go('learn');return go('home')}});
+ const bk=e.target.closest('[data-back]');if(bk){clearInterval(gt);document.onkeydown=null;if(['lesson','quiz','result'].includes(view))return curLF?go('lf',{lf:curLF}):go('topic',{t:ctx.t});if(view==='lf'||view==='cards')return go('learn');if(view==='game')return go('games');if(view==='track'||view==='profile')return go('career');if(view==='bhw'||view==='bhp')return go('bh');if(view==='exam')return go('info');if(view==='topic'||view==='sheet')return go('learn');if(view==='vokd'||view==='vokq')return go('vok');return go('home')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('on')});
 render();
 }
