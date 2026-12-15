@@ -8907,6 +8907,9 @@ if(typeof levelUp==='function'){const _l=levelUp;levelUp=function(a){sfx28('lvl'
 /* v29: body[data-view] setzen (CSS-Regeln ab v24 hängen daran) */
 (function(){const sv=()=>{try{if(document.body.dataset.view!==view)document.body.dataset.view=view}catch(e){}};
 try{new MutationObserver(sv).observe(app,{childList:true});}catch(e){}sv();})();
+/* v29c: Formelsammlung nur unter Extras, nicht im Menü */
+MENU.forEach(g=>{if(Array.isArray(g[1]))g[1]=g[1].filter(x=>x[0]!=='formeln')});
+{const _c29=cur21;cur21=function(){return view==='formeln'?'extras':_c29()}}
 
 /* ===== v29: Tagesziel, Combo, Truhe ===== */
 const DG29=()=>S.dg||3,TD29=()=>{S.dd=S.dd||{};const d=today();if(!S.dd[d])S.dd[d]={n:0,k:[],c:0};for(const x of Object.keys(S.dd))if(x<d&&Object.keys(S.dd).length>14)delete S.dd[x];return S.dd[d]};
