@@ -648,6 +648,53 @@ body.calcon main{padding-bottom:min(78vh,560px)}
 .top .logo{cursor:pointer;border-radius:12px}
 .top .logo:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 @media(max-height:620px){.kx .kxk button{min-height:42px;font-size:18px}.kxd{min-height:60px}.kxd .cr{font-size:24px}}
+
+/* v21: Extras, Profil, Noten */
+.xbig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-bottom:22px}
+.xcard{display:flex;align-items:center;gap:14px;text-align:left;padding:18px;border-radius:20px;background:var(--card);border:2px solid var(--line);color:var(--ink);min-height:88px}
+.xcard:hover{border-color:var(--ac)}
+.xcard .xi{width:58px;height:58px;border-radius:16px;background:var(--ac);color:#fff;display:grid;place-items:center;flex:none}
+.xcard b{display:block;font:800 19px Archivo,Inter,sans-serif}.xcard small{color:var(--mute);font-size:13.5px}
+.xh{font:800 20px Archivo,Inter,sans-serif;margin:8px 0 12px}
+.lzrow{margin:0 0 16px}.lzrow .btn2{display:inline-flex;align-items:center;gap:8px}
+.lzmini{margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;min-height:34px;border-radius:999px;background:#ffffff26;color:#fff;font-weight:700;font-size:13px;border:0}
+.avhome{position:relative}.aved{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#1d1035;display:grid;place-items:center;border:2px solid var(--deep)}
+.ptabs{padding-bottom:0!important}.ptabs .ltabs{margin:0}
+.pset{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;display:grid;gap:12px}
+.pset h2{margin:0;font:800 18px Archivo,Inter,sans-serif}
+.pf{display:grid;gap:6px;font-weight:700;font-size:14px;color:var(--mute)}
+.pf input,.pf select{font:600 16px Inter,sans-serif;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px;width:100%;box-sizing:border-box}
+.pset .btn2{justify-self:start;display:inline-flex;align-items:center;gap:8px}
+.pstat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pstat span{display:grid;text-align:center;font-size:12px;color:var(--mute);background:var(--bg);border-radius:14px;padding:10px 4px}.pstat b{font:900 20px Archivo,Inter,sans-serif;color:var(--ink)}
+.avhint{display:flex;gap:6px;align-items:center;color:var(--mute);margin-top:6px}
+.zsum{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.zsum{grid-template-columns:1fr}}
+.zbig{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:4px}
+.zbig small{color:var(--mute);font-weight:700}.zbig b{font:900 52px Archivo,Inter,sans-serif;line-height:1}.zbig span{color:var(--mute);font-size:13px}
+.zmini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.zmini span{background:var(--card);border:2px solid var(--line);border-radius:16px;display:grid;align-content:center;text-align:center;font-size:12px;color:var(--mute);padding:10px 4px}.zmini b{font:900 22px Archivo,Inter,sans-serif;color:var(--ink)}
+.vcheck{margin-top:18px}.vcheck h2{font:800 20px Archivo,Inter,sans-serif;margin:0 0 10px}
+.vbox{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;display:grid;gap:10px}
+.vbox.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--card))}
+.vbox h3{margin:0;font:800 16px Archivo,Inter,sans-serif}.vbox h3 small{display:block;font:600 12.5px Inter,sans-serif;color:var(--mute);margin-top:3px}
+.vlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vlist li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.vlist li>svg,.vlist li.no>span:first-child{flex:none}
+.vlist li.ok>svg{color:var(--ok)}.vlist li.no{color:var(--ink)}
+.vlist li.no::before{content:'';}
+.vcb{display:flex;gap:10px;align-items:center;cursor:pointer}.vcb input{width:22px;height:22px;accent-color:var(--lila);flex:none}
+.vres{margin:0;font-size:14px;line-height:1.5}
+.zcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;display:grid;gap:10px}
+.zh{display:flex;justify-content:space-between;align-items:center;gap:10px}.zh b{display:block;font-weight:800}.zh small{color:var(--mute)}
+.zav{min-width:62px;text-align:center;padding:8px 10px;border-radius:12px;color:#fff;font:900 18px Archivo,Inter,sans-serif}
+.zch{display:flex;flex-wrap:wrap;gap:6px}.zch span{background:var(--bg);border-radius:999px;padding:5px 10px;font-size:13px}.zch span.nr{opacity:.7}
+.zact{display:flex;gap:8px;flex-wrap:wrap}
+.zform{background:var(--card);border:2px solid var(--lila);border-radius:20px;padding:16px;margin:14px 0;display:grid;gap:12px}
+.zform h2{margin:0;font:800 18px Archivo,Inter,sans-serif}
+.zrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.zfl{display:grid;gap:8px}
+.zfi{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--bg);border-radius:12px;padding:6px 6px 6px 12px;font-size:14px;font-weight:600}
+.zfi span{min-width:0;overflow-wrap:anywhere}
+.zfi input{width:70px;flex:none;text-align:center;font:800 18px Archivo,Inter,sans-serif;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
 </style>
 </head>
 <body>
@@ -2427,7 +2474,7 @@ let view='home',ctx={};
 for(const b of document.querySelectorAll('#nav button'))b.innerHTML=ico(b.dataset.ic,20)+'<span>'+b.textContent+'</span>';
 function go(v,c={}){clearInterval(qtm);view=v;ctx=c;render();window.scrollTo(0,0)}
 function render(){hud();for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',String(b.dataset.go===(['games','game'].includes(view)?'games':['learn','lf','topic','lesson','quiz','result','sheet','cards'].includes(view)||(view==='drill'&&ctx.mode==='mix')?'learn':['track','profile'].includes(view)?'career':['bhw','bhp'].includes(view)?'bh':['exam','xrun','xcheck','xres','drill'].includes(view)?'info':view)));
- ({home,learn,lf:lfv,sheet,cards,bh,bhw,bhp,topic,lesson,quiz,result,games,game,profile,career,track,exam:examHome,info,xrun,xcheck,xres,drill,dash,avatar,noten,vok,vokd,vokq,vokg})[view]()}
+ ({home,learn,lf:lfv,sheet,cards,bh,bhw,bhp,topic,lesson,quiz,result,games,game,profile,career,track,exam:examHome,info,xrun,xcheck,xres,drill,dash,avatar,noten,vok,vokd,vokq,vokg,extras})[view]()}
 
 const stageSVG=`<svg class="stage" viewBox="0 0 600 380" role="img" aria-label="Bühne mit Traverse und Scheinwerfern">
 <defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f" stop-opacity=".75"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></linearGradient>
@@ -5695,7 +5742,7 @@ function avatar(){AVD=AVD||avOf();const a=AVD;
  <h3>Shirt</h3><div class="avrow">${sw('shirt',AV.shirt)}</div><h3>Aufdruck</h3><div class="avrow">${opt('print')}</div><h3>Ausrüstung</h3><div class="avrow">${opt('acc')}</div></div></div></section>`;
  for(const b of app.querySelectorAll('[data-avk]'))b.onclick=()=>{const k=b.dataset.avk;if(b.getAttribute('aria-disabled')==='true')return toast('Noch gesperrt: '+b.querySelector('small').textContent);a[k]=b.dataset.avs!=null?b.dataset.avs:+b.dataset.avv;avatar()};
  $('avrand').onclick=()=>{const r=n=>Math.floor(Math.random()*n);const ok=k=>AV[k].map(x=>x[0]).filter(id=>!avLock(k,id));Object.assign(a,{bg:r(AV.bg.length),skin:r(AV.skin.length),hairC:r(AV.hairC.length),shirt:r(AV.shirt.length),hair:pk(ok('hair')),acc:pk(ok('acc')),print:pk(ok('print'))});avatar()};
- $('avsave').onclick=()=>{const first=!S.av;S.av=Object.assign({},a);AVD=null;if(first)addXP(20,'Avatar erstellt');else save();toast('Avatar gespeichert ✓');go('profile')}}
+ $('avsave').onclick=()=>{const first=!S.av;S.av=Object.assign({},a);AVD=null;if(first)addXP(20,'Avatar erstellt');else save();toast('Avatar gespeichert ✓');go('home')}}
 MENU.forEach(g=>{if(g[0]==='Ich')g[1].push(['avatar','user','Avatar'])});
 const _home15=home;home=function(){_home15();const h=app.querySelector('.hello .wrap>div');if(h)h.insertAdjacentHTML('afterbegin',`<button class="avhome" data-go="avatar" aria-label="Avatar bearbeiten">${avatarSVG(null,64)}</button>`)};
 const _cp15=crewPass;crewPass=function(){return _cp15().replace(/<span class="cp-av">[\s\S]*?<\/span><div>/,`<span class="cp-av cp-av2">${avatarSVG(null,56)}</span><div>`)};
@@ -5711,7 +5758,7 @@ const shd=(h,p)=>{h=String(h).replace('#','');if(h.length===3)h=h.split('').map(
 const lum=h=>{h=String(h).replace('#','');const n=parseInt(h,16);return((n>>16)*.299+(n>>8&255)*.587+(n&255)*.114)/255};
 const AV2={
  bg:['#7c3aed','#c026d3','#0e7490','#f59e0b','#2563eb','#1a0b3b','#16a34a','#e11d48','#475569','#fda4af'],
- scene:[['plain','Einfarbig',0],['spot','Spotlight',0],['buehne','Bühne mit Traverse',4],['laser','Lasershow',9],['konfetti','Konfetti',14],['nebel','Nebel',18]],
+ scene:[['plain','Einfarbig',0],['spot','Spotlight',0],['buehne','Bühne mit Traverse',4],['laser','Lasershow',9],['konfetti','Konfetti',14],['nebel','Nebel',18],['sterne','Sternenhimmel',3],['ledwand','LED-Wand',7],['festival','Festival',22],['studio','TV-Studio',26]],
  type:[['mensch','Mensch',0],['katze','Katze',0],['hund','Hund',0],['fuchs','Fuchs',0],['baer','Bär',0],['panda','Panda',2],['hase','Hase',2],['waschbaer','Waschbär',4],['eule','Eule',6],['pinguin','Pinguin',8],['tiger','Tiger',12],['drache','Drache',20]],
  skin:['#ffe3d0','#f6d2b8','#eec39a','#e0ac69','#c68642','#a0673c','#7f4a26','#5c3a21'],
  fur:{katze:['#f59e0b','#9ca3af','#2a2a30','#f5f5f4','#c8a27a'],hund:['#c08a4d','#f4e1c1','#3f3f46','#a16207','#f5f5f4'],fuchs:['#ea580c','#e5e7eb','#78716c'],baer:['#7c4a24','#f5f5f4','#2a2a30','#a47148'],panda:['#f5f5f4','#e7d3bd'],hase:['#f5f5f4','#b08968','#9ca3af','#4b3a2f'],waschbaer:['#9ca3af','#78716c'],eule:['#a16207','#f5f5f4','#6b7280','#7c4a24'],pinguin:['#1f2937','#1e3a8a','#3f3f46'],tiger:['#f97316','#f5f5f4'],drache:['#16a34a','#7c3aed','#dc2626','#0ea5e9']},
@@ -5724,12 +5771,12 @@ const AV2={
  extra:[['keine','Keine'],['sommer','Sommersprossen'],['rouge','Rouge'],['beides','Beides']],
  hair:[['kurz','Kurz',0],['seite','Seitenscheitel',0],['buzz','Buzzcut',0],['lang','Lang',0],['bob','Bob',0],['zopf','Pferdeschwanz',0],['locken','Locken',2],['dutt','Dutt',2],['afro','Afro',3],['undercut','Undercut',4],['zoepfe','Zöpfe',6],['dreads','Dreads',8],['iro','Iro',12],['glatze','Glatze',0]],
  hairC:['#1d1035','#3b2314','#6b3e1f','#a0522d','#d4a056','#f1d38a','#9ca3af','#f5f5f4','#7c3aed','#ec4899','#2563eb','#16a34a'],
- top:[['shirt','T-Shirt',0],['hoodie','Hoodie',0],['polo','Polo',3],['weste','Warnweste',5],['jacke','Arbeitsjacke',8],['latz','Latzhose',10]],
+ top:[['shirt','T-Shirt',0],['hoodie','Hoodie',0],['polo','Polo',3],['weste','Warnweste',5],['jacke','Arbeitsjacke',8],['latz','Latzhose',10],['karo','Karohemd',2],['tour','Tour-Shirt',6],['black','Crew-Black mit Funkgerät',13],['sakko','Sakko',17],['kapuze','Regenjacke',24]],
  topC:['#1a0b3b','#7c3aed','#f5f5f4','#111827','#e11d48','#0e7490','#f59e0b','#16a34a','#6b7280'],
- head:[['keine','Nichts',0],['cap','Crew-Cap',0],['beanie','Mütze',2],['headset','Intercom-Headset',4],['kopfh','Studio-Kopfhörer',6],['helm','Schutzhelm',8],['kapsel','Gehörschutz',10],['lampe','Stirnlampe',14],['bandana','Bandana',16]],
- face2:[['keine','Nichts',0],['brille','Runde Brille',0],['eckig','Eckige Brille',0],['sonne','Sonnenbrille',5],['schutz','Schutzbrille',9]],
- neck:[['keine','Nichts',0],['kette','Kette',0],['pass','Backstage-Pass',3],['schal','Schal',7],['gaffa','Gaffa-Rolle',11]],
- ear:[['keine','Keine'],['stecker','Stecker'],['ring','Creolen']]};
+ head:[['keine','Nichts',0],['cap','Crew-Cap',0],['beanie','Mütze',2],['headset','Intercom-Headset',4],['kopfh','Studio-Kopfhörer',6],['helm','Schutzhelm',8],['kapsel','Gehörschutz',10],['lampe','Stirnlampe',14],['bandana','Bandana',16],['kopftuch','Kopftuch',0],['hut','Festival-Hut',3],['zylinder','Zylinder',19],['krone','Krone',30]],
+ face2:[['keine','Nichts',0],['brille','Runde Brille',0],['eckig','Eckige Brille',0],['sonne','Sonnenbrille',5],['schutz','Schutzbrille',9],['herz','Herzbrille',12],['vr','VR-Brille',21]],
+ neck:[['keine','Nichts',0],['kette','Kette',0],['pass','Backstage-Pass',3],['schal','Schal',7],['gaffa','Gaffa-Rolle',11],['lanyard','Schlüsselband',1],['xlr','XLR-Kabel',5],['medaille','Medaille',20]],
+ ear:[['keine','Keine'],['stecker','Stecker'],['ring','Creolen'],['iem','In-Ear-Monitor']]};
 const av2Def=()=>({v:2,type:'mensch',fur:0,bg:0,scene:'spot',skin:2,face:'oval',eyes:'normal',eyeC:0,brows:'normal',mouth:'laecheln',beard:'keiner',extra:'keine',hair:'kurz',hairC:1,top:'shirt',topC:0,print:'CREW',head:'keine',face2:'keine',neck:'keine',ear:'keine'});
 function avOf2(o){o=o||S.av;const d=av2Def();if(!o)return d;if(o.v===2)return Object.assign(d,o);
  const m=Object.assign({},d);if(typeof o.bg==='number')m.bg=o.bg;if(typeof o.skin==='number')m.skin=Math.min(7,o.skin+1);if(o.hair)m.hair=o.hair==='seite'?'undercut':o.hair;if(typeof o.shirt==='number')m.topC=[3,1,5,4,7,6,8,2][o.shirt]||0;if(o.print)m.print=o.print;
@@ -5752,6 +5799,11 @@ avatarSVG=function(a,sz=96){a=(a&&a.v===2)?Object.assign(av2Def(),a):avOf2(a&&!a
  if(sc==='buehne')o+=`<rect x="0" y="6" width="200" height="12" fill="#2a2a30"/><path d="M0 18 L10 6 L20 18 L30 6 L40 18 L50 6 L60 18 L70 6 L80 18 L90 6 L100 18 L110 6 L120 18 L130 6 L140 18 L150 6 L160 18 L170 6 L180 18 L190 6 L200 18" stroke="#52525b" stroke-width="1.5" fill="none"/>${[30,70,130,170].map((x,i)=>`<rect x="${x-6}" y="18" width="12" height="12" rx="2" fill="#111"/><path d="M${x-5} 30 L${x-30} 200 L${x+30} 200 L${x+5} 30Z" fill="${['#ffd23f','#f472b6','#60a5fa','#a78bfa'][i]}" opacity=".16"/>`).join('')}`;
  if(sc==='laser')o+=[['#22d3ee',-20],['#4ade80',0],['#22d3ee',20],['#e879f9',40],['#4ade80',-40]].map(([c,d],i)=>`<path d="M${i%2?0:200} 200 L${100+d*3} -10" stroke="${c}" stroke-width="1.4" opacity=".7"/>`).join('')+`<circle cx="0" cy="200" r="6" fill="#4ade80" opacity=".6"/><circle cx="200" cy="200" r="6" fill="#22d3ee" opacity=".6"/>`;
  if(sc==='konfetti')o+=[[20,30,'#ffd23f'],[44,14,'#f472b6'],[160,24,'#60a5fa'],[176,58,'#ffd23f'],[30,74,'#4ade80'],[150,90,'#f472b6'],[24,120,'#60a5fa'],[180,130,'#4ade80'],[70,22,'#fff'],[128,40,'#fff']].map(([x,y,c],i)=>`<rect x="${x}" y="${y}" width="7" height="4" rx="1" fill="${c}" transform="rotate(${i*37} ${x} ${y})" opacity=".85"/>`).join('');
+
+ if(sc==='sterne')o+=`<rect width="200" height="200" fill="#0b0620" opacity=".55"/><circle cx="160" cy="36" r="14" fill="#fef3c7"/><circle cx="166" cy="31" r="12" fill="#0b0620" opacity=".9"/>`+[[20,20],[46,48],[30,96],[70,14],[130,18],[180,80],[172,120],[24,140],[120,52],[60,70],[186,160],[14,60]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.2:2}" fill="#fff" opacity="${i%2?.7:1}"/>`).join('');
+ if(sc==='ledwand'){const cs=['#7c3aed','#ec4899','#22d3ee','#facc15'];for(let y=0;y<200;y+=20)for(let x=0;x<200;x+=20)o+=`<rect x="${x+1}" y="${y+1}" width="18" height="18" rx="2" fill="${cs[(x/20+y/20)%4]}" opacity="${.14+((x*7+y*3)%5)/22}"/>`}
+ if(sc==='festival')o+=`<rect x="0" y="0" width="200" height="14" fill="#18181b"/>`+[[20,'#f472b6'],[70,'#60a5fa'],[130,'#facc15'],[180,'#4ade80']].map(([x,c])=>`<path d="M${x} 14 L${x-28} 200 L${x+28} 200Z" fill="${c}" opacity=".16"/><circle cx="${x}" cy="12" r="4" fill="${c}"/>`).join('');
+ if(sc==='studio')o+=`<rect x="0" y="150" width="200" height="50" fill="#0f172a" opacity=".35"/><rect x="8" y="18" width="30" height="20" rx="3" fill="#dc2626"/><text x="23" y="32" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="Archivo,sans-serif">ON AIR</text><rect x="150" y="100" width="34" height="22" rx="3" fill="#27272a"/><circle cx="160" cy="111" r="7" fill="#52525b"/><circle cx="160" cy="111" r="3" fill="#0ea5e9"/><path d="M167 122 L162 150 M175 122 L180 150" stroke="#27272a" stroke-width="3"/>`;
  if(sc==='nebel')o+=`<ellipse cx="40" cy="170" rx="80" ry="26" fill="#fff" opacity=".12"/><ellipse cx="160" cy="160" rx="80" ry="22" fill="#fff" opacity=".12"/><ellipse cx="100" cy="185" rx="110" ry="20" fill="#fff" opacity=".14"/>`;
  /* Haare hinten */
  const back={lang:`<path d="M58 86 Q54 38 100 38 Q146 38 142 86 L150 176 Q100 188 50 176Z" fill="url(#${u}hc)"/>`,
@@ -5761,7 +5813,7 @@ avatarSVG=function(a,sz=96){a=(a&&a.v===2)?Object.assign(av2Def(),a):avOf2(a&&!a
   locken:Array.from({length:11},(_,i)=>{const an=Math.PI*(0.95+i*0.11);return`<circle cx="${(100+46*Math.cos(an)).toFixed(1)}" cy="${(90+46*Math.sin(an)).toFixed(1)}" r="14" fill="${hc}"/>`}).join(''),
   afro:`<circle cx="100" cy="78" r="58" fill="url(#${u}hc)"/>`+Array.from({length:16},(_,i)=>{const an=i/16*Math.PI*2;return`<circle cx="${(100+54*Math.cos(an)).toFixed(1)}" cy="${(78+54*Math.sin(an)).toFixed(1)}" r="11" fill="${hc}"/>`}).join(''),
   zoepfe:[60,140].map(x=>[0,1,2,3,4].map(j=>`<ellipse cx="${x+(x<100?-2:2)}" cy="${112+j*15}" rx="8" ry="9" fill="${j%2?hc:shd(hc,-8)}"/>`).join('')+`<circle cx="${x+(x<100?-2:2)}" cy="184" r="4" fill="#ffd23f"/>`).join(''),
-  dreads:[56,64,72,128,136,144,60,140].map((x,i)=>`<path d="M${x} 64 Q${x+(x<100?-4:4)} 120 ${x+(i%2?2:-2)} ${150+i%3*10}" stroke="${i%2?hc:shd(hc,-10)}" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}[human?a.hair:''];
+  dreads:[56,64,72,128,136,144,60,140].map((x,i)=>`<path d="M${x} 64 Q${x+(x<100?-4:4)} 120 ${x+(i%2?2:-2)} ${150+i%3*10}" stroke="${i%2?hc:shd(hc,-10)}" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}[human&&a.head!=='kopftuch'?a.hair:''];
  if(back)o+=back;
  /* Hals + Körper */
  o+=human?`<path d="M84 118 L84 152 Q100 162 116 152 L116 118Z" fill="${shd(sk,-10)}"/>`:`<path d="M76 116 Q74 150 84 154 Q100 162 116 154 Q126 150 124 116Z" fill="${shd(sk,-8)}"/>`;
@@ -5775,10 +5827,19 @@ avatarSVG=function(a,sz=96){a=(a&&a.v===2)?Object.assign(av2Def(),a):avOf2(a&&!a
  if(a.top==='weste')o+=`<path d="${body}" fill="url(#${u}tc)"/><path d="M86 149 Q100 166 114 149Z" fill="${shd(sk,-10)}"/><path d="M20 200 Q22 168 60 157 L84 151 L94 200Z M180 200 Q178 168 140 157 L116 151 L106 200Z" fill="#d9f442"/><rect x="22" y="176" width="72" height="7" fill="#e5e7eb" opacity=".95"/><rect x="106" y="176" width="72" height="7" fill="#e5e7eb" opacity=".95"/><rect x="24" y="190" width="70" height="6" fill="#e5e7eb" opacity=".95"/><rect x="106" y="190" width="70" height="6" fill="#e5e7eb" opacity=".95"/>`;
  if(a.top==='jacke')o+=`<path d="${body}" fill="url(#${u}tc)"/><path d="M86 149 L100 200 L114 149Z" fill="#e5e7eb"/><path d="M86 149 Q100 162 114 149Z" fill="${shd(sk,-10)}"/><path d="M86 149 L98 200 M114 149 L102 200" stroke="${shd(tc,-35)}" stroke-width="2"/><path d="M84 148 L74 160 L90 170Z M116 148 L126 160 L110 170Z" fill="${shd(tc,-15)}"/><rect x="132" y="172" width="22" height="16" rx="2" fill="${shd(tc,-12)}" stroke="${shd(tc,-30)}"/>`;
  if(a.top==='latz')o+=`<path d="${body}" fill="#e5e7eb"/><path d="M86 149 Q100 164 114 149Z" fill="${shd(sk,-10)}"/><path d="M68 172 L132 172 L134 200 L66 200Z" fill="url(#${u}tc)"/><path d="M66 158 L72 174 M134 158 L128 174" stroke="${tc}" stroke-width="8" stroke-linecap="round"/><circle cx="72" cy="176" r="3" fill="#facc15"/><circle cx="128" cy="176" r="3" fill="#facc15"/><rect x="90" y="180" width="20" height="12" rx="2" fill="${shd(tc,-12)}"/>`;
+
+ if(a.top==='karo')o+=`<defs><pattern id="${u}kp" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="${tc}"/><path d="M0 7H14M7 0V14" stroke="${shd(tc,-35)}" stroke-width="4" opacity=".55"/><path d="M0 7H14M7 0V14" stroke="${shd(tc,40)}" stroke-width="1" opacity=".5"/></pattern></defs><path d="${body}" fill="url(#${u}kp)"/><path d="M88 149 Q100 158 112 149Z" fill="${shd(sk,-10)}"/><path d="M86 148 L100 162 L90 170 L78 155Z M114 148 L100 162 L110 170 L122 155Z" fill="${shd(tc,-18)}"/><path d="M100 162 L100 200" stroke="${shd(tc,-40)}" stroke-width="1.5"/>${[172,184,196].map(y=>`<circle cx="104" cy="${y}" r="1.8" fill="#f5f5f4"/>`).join('')}`;
+ if(a.top==='tour')o+=`<path d="${body}" fill="url(#${u}tc)"/><path d="M86 149 Q100 166 114 149Z" fill="${shd(sk,-10)}"/><path d="M85 149 Q100 167 115 149" stroke="${shd(tc,-28)}" stroke-width="3" fill="none"/><path d="M100 168 L104 177 L114 178 L106 184 L109 194 L100 189 L91 194 L94 184 L86 178 L96 177Z" fill="#ffd23f"/><text x="62" y="186" text-anchor="middle" font-size="7" font-weight="900" fill="${pink}" font-family="Archivo,sans-serif">WORLD</text><text x="138" y="186" text-anchor="middle" font-size="7" font-weight="900" fill="${pink}" font-family="Archivo,sans-serif">TOUR</text>`;
+ if(a.top==='black')o+=`<path d="${body}" fill="#111114"/><path d="M86 149 Q100 166 114 149Z" fill="${shd(sk,-10)}"/><path d="M85 149 Q100 167 115 149" stroke="#000" stroke-width="3" fill="none"/><text x="100" y="186" text-anchor="middle" font-size="9" font-weight="900" fill="#52525b" font-family="Archivo,sans-serif" letter-spacing="1">CREW</text><rect x="132" y="164" width="14" height="24" rx="3" fill="#27272a" stroke="#52525b" stroke-width="1.2"/><rect x="134" y="156" width="3" height="10" rx="1" fill="#27272a"/><rect x="135" y="168" width="8" height="5" rx="1" fill="#22c55e" opacity=".8"/><path d="M139 164 Q150 150 120 150" stroke="#27272a" stroke-width="2" fill="none"/>`;
+ if(a.top==='sakko')o+=`<path d="${body}" fill="url(#${u}tc)"/><path d="M88 149 L100 200 L112 149Z" fill="#f5f5f4"/><path d="M88 149 Q100 158 112 149Z" fill="${shd(sk,-10)}"/><path d="M97 158 L100 162 L103 158 L102 196 L100 200 L98 196Z" fill="#7c3aed"/><path d="M86 148 L80 166 L96 200 M114 148 L120 166 L104 200" stroke="${shd(tc,-35)}" stroke-width="3" fill="none"/><path d="M86 148 L76 162 L92 176Z M114 148 L124 162 L108 176Z" fill="${shd(tc,-15)}"/>`;
+ if(a.top==='kapuze')o+=`<path d="${body}" fill="#f59e0b"/><path d="M64 158 Q100 176 136 158 Q128 142 116 144 Q100 158 84 144 Q72 142 64 158Z" fill="#d97706"/><path d="M100 160 L100 200" stroke="#92400e" stroke-width="2.4"/><path d="M30 186 L70 186 M130 186 L170 186" stroke="#e5e7eb" stroke-width="5" opacity=".9"/>`;
  /* Hals-Extras */
  const nk={kette:`<path d="M86 152 Q100 172 114 152" stroke="#facc15" stroke-width="1.8" fill="none"/><circle cx="100" cy="166" r="3.4" fill="#facc15"/>`,
   pass:`<path d="M84 150 L98 182 M116 150 L102 182" stroke="#7c3aed" stroke-width="3"/><rect x="88" y="178" width="24" height="26" rx="3" fill="#fff" stroke="#1d1035" stroke-width="1"/><rect x="88" y="178" width="24" height="7" rx="3" fill="#ffd23f"/><text x="100" y="197" text-anchor="middle" font-size="8" font-weight="900" fill="#1d1035" font-family="Archivo,Inter,sans-serif">AAA</text>`,
   schal:`<path d="M72 152 Q100 170 128 152 L130 164 Q100 182 70 164Z" fill="#e11d48"/><path d="M110 166 L116 200 L128 198 L120 164Z" fill="#be123c"/><path d="M78 158 Q100 172 122 158" stroke="#fda4af" stroke-width="2" fill="none" opacity=".6"/>`,
+  lanyard:`<path d="M86 151 L98 186 M114 151 L102 186" stroke="#2563eb" stroke-width="3"/><circle cx="100" cy="189" r="4" fill="none" stroke="#a1a1aa" stroke-width="2"/><path d="M100 193 L100 200 M97 197 L100 200" stroke="#d4d4d8" stroke-width="2.4"/>`,
+  xlr:`<path d="M76 152 Q100 178 124 152" stroke="#18181b" stroke-width="4.5" fill="none"/><path d="M124 152 Q132 168 128 182" stroke="#18181b" stroke-width="4.5" fill="none"/><rect x="121" y="180" width="14" height="18" rx="3" fill="#a1a1aa" stroke="#52525b" stroke-width="1.2"/><circle cx="128" cy="189" r="3.5" fill="#27272a"/>`,
+  medaille:`<path d="M88 150 L98 176 M112 150 L102 176" stroke="#7c3aed" stroke-width="5"/><circle cx="100" cy="182" r="11" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><path d="M100 175 L102 180 L107 180 L103 183 L105 188 L100 185 L95 188 L97 183 L93 180 L98 180Z" fill="#ca8a04"/>`,
   gaffa:`<circle cx="150" cy="182" r="13" fill="#27272a" stroke="#52525b" stroke-width="2"/><circle cx="150" cy="182" r="5" fill="${bg}"/><path d="M160 190 L170 200" stroke="#27272a" stroke-width="6"/>`}[a.neck]||'';
  o+=nk;
  /* Kopf */
@@ -5786,6 +5847,7 @@ avatarSVG=function(a,sz=96){a=(a&&a.v===2)?Object.assign(av2Def(),a):avOf2(a&&!a
   o+=`<ellipse cx="63" cy="97" rx="7.5" ry="10.5" fill="${shd(sk,-6)}"/><ellipse cx="137" cy="97" rx="7.5" ry="10.5" fill="${shd(sk,-6)}"/><path d="M62 92 Q58 97 62 103 M138 92 Q142 97 138 103" stroke="${shd(sk,-26)}" stroke-width="1.6" fill="none"/>`;
   if(a.ear==='stecker')o+=`<circle cx="62" cy="106" r="2" fill="#facc15"/><circle cx="138" cy="106" r="2" fill="#facc15"/>`;
   if(a.ear==='ring')o+=`<circle cx="62" cy="110" r="4.5" stroke="#facc15" stroke-width="1.8" fill="none"/><circle cx="138" cy="110" r="4.5" stroke="#facc15" stroke-width="1.8" fill="none"/>`;
+ if(human&&a.ear==='iem')o+=`<ellipse cx="62" cy="100" rx="4" ry="5" fill="#7c3aed" stroke="#1d1035" stroke-width="1.2"/><ellipse cx="138" cy="100" rx="4" ry="5" fill="#7c3aed" stroke="#1d1035" stroke-width="1.2"/><path d="M62 105 Q60 130 74 150 M138 105 Q140 130 126 150" stroke="#e5e7eb" stroke-width="1.6" fill="none"/>`;
   const fc={oval:`<ellipse cx="100" cy="92" rx="37" ry="45" fill="url(#${u}sk)"/>`,rund:`<ellipse cx="100" cy="93" rx="41" ry="42" fill="url(#${u}sk)"/>`,schmal:`<path d="M64 84 Q64 46 100 46 Q136 46 136 84 Q137 116 120 131 Q100 144 80 131 Q63 116 64 84Z" fill="url(#${u}sk)"/>`}[a.face]||'';
   o+=fc;
   if(a.extra==='rouge'||a.extra==='beides')o+=`<ellipse cx="79" cy="110" rx="7" ry="4" fill="#f472b6" opacity=".28"/><ellipse cx="121" cy="110" rx="7" ry="4" fill="#f472b6" opacity=".28"/>`;
@@ -5837,7 +5899,7 @@ avatarSVG=function(a,sz=96){a=(a&&a.v===2)?Object.assign(av2Def(),a):avOf2(a&&!a
    zoepfe:`<path d="M62 92 Q58 44 100 42 Q142 44 138 92 Q132 60 100 54 Q68 60 62 92Z" fill="url(#${u}hc)"/><path d="M100 43 L100 56" stroke="${shd(hc,-25)}" stroke-width="1.5"/>`,
    dreads:`<path d="M62 86 Q60 44 100 44 Q140 44 138 86 Q130 60 100 58 Q70 60 62 86Z" fill="${hc}"/><path d="M72 58 Q66 76 68 90 M128 58 Q134 76 132 90" stroke="${hc}" stroke-width="8" fill="none" stroke-linecap="round"/>`,
    iro:`<path d="M63 84 Q62 50 100 48 Q138 50 137 84 Q132 62 100 58 Q68 62 63 84Z" fill="${hc}" opacity=".3"/><path d="M90 62 L84 20 L96 34 L100 10 L104 34 L116 20 L110 62Z" fill="url(#${u}hc)"/>`,
-   glatze:`<ellipse cx="86" cy="58" rx="9" ry="4.5" fill="#fff" opacity=".22" transform="rotate(-20 86 58)"/>`}[a.hair]||'';
+   glatze:`<ellipse cx="86" cy="58" rx="9" ry="4.5" fill="#fff" opacity=".22" transform="rotate(-20 86 58)"/>`}[a.head==='kopftuch'?'':a.hair]||'';
   o+=front;
   if(front&&!['glatze','buzz','locken','iro'].includes(a.hair))o+=`<path d="M80 52 Q96 45 116 50" stroke="${hl}" stroke-width="2.4" fill="none" opacity=".45" stroke-linecap="round"/>`;
  }else o+=animalMouth(a.type,F,a.mouth);
@@ -5846,6 +5908,8 @@ avatarSVG=function(a,sz=96){a=(a&&a.v===2)?Object.assign(av2Def(),a):avOf2(a&&!a
  o+={brille:`<g fill="#ffffff14" stroke="#1d1035" stroke-width="2.4"><circle cx="${L[0]}" cy="${gy}" r="9.5"/><circle cx="${R[0]}" cy="${gy}" r="9.5"/></g><path d="M${L[0]+9.5} ${gy} Q100 ${gy-3} ${R[0]-9.5} ${gy} M${L[0]-9.5} ${gy-1} L62 ${gy-3} M${R[0]+9.5} ${gy-1} L138 ${gy-3}" stroke="#1d1035" stroke-width="2" fill="none"/>`,
   eckig:`<g fill="#ffffff14" stroke="#1d1035" stroke-width="2.6"><rect x="${L[0]-11}" y="${gy-7.5}" width="22" height="15" rx="3"/><rect x="${R[0]-11}" y="${gy-7.5}" width="22" height="15" rx="3"/></g><path d="M${L[0]+11} ${gy-1} L${R[0]-11} ${gy-1} M${L[0]-11} ${gy-2} L62 ${gy-4} M${R[0]+11} ${gy-2} L138 ${gy-4}" stroke="#1d1035" stroke-width="2.2"/>`,
   sonne:`<path d="M${L[0]-12} ${gy-7} L${L[0]+11} ${gy-7} Q${L[0]+11} ${gy+9} ${L[0]} ${gy+8} Q${L[0]-12} ${gy+8} ${L[0]-12} ${gy-7}Z M${R[0]-11} ${gy-7} L${R[0]+12} ${gy-7} Q${R[0]+12} ${gy+8} ${R[0]} ${gy+8} Q${R[0]-11} ${gy+9} ${R[0]-11} ${gy-7}Z" fill="#111827" stroke="#000" stroke-width="1.5"/><path d="M${L[0]+11} ${gy-5} L${R[0]-11} ${gy-5} M${L[0]-12} ${gy-6} L62 ${gy-6} M${R[0]+12} ${gy-6} L138 ${gy-6}" stroke="#000" stroke-width="2.4"/><path d="M${L[0]-7} ${gy-3} L${L[0]-2} ${gy-3}" stroke="#fff" stroke-width="2" opacity=".5"/>`,
+  herz:`${[L,R].map(P=>`<path d="M${P[0]} ${gy+8} C${P[0]-14} ${gy-1} ${P[0]-9} ${gy-12} ${P[0]} ${gy-5} C${P[0]+9} ${gy-12} ${P[0]+14} ${gy-1} ${P[0]} ${gy+8}Z" fill="#ec4899" opacity=".85" stroke="#9d174d" stroke-width="1.6"/>`).join('')}<path d="M${L[0]+9} ${gy-3} Q100 ${gy-6} ${R[0]-9} ${gy-3}" stroke="#9d174d" stroke-width="2" fill="none"/>`,
+  vr:`<rect x="${L[0]-18}" y="${gy-12}" width="${R[0]-L[0]+36}" height="24" rx="8" fill="#e5e7eb" stroke="#52525b" stroke-width="2"/><rect x="${L[0]-14}" y="${gy-8}" width="${R[0]-L[0]+28}" height="16" rx="6" fill="#1e1b4b"/><path d="M${L[0]-10} ${gy-2} L${R[0]+10} ${gy-2}" stroke="#22d3ee" stroke-width="1.6" opacity=".8"/><path d="M${L[0]-18} ${gy} L58 ${gy-2} M${R[0]+18} ${gy} L142 ${gy-2}" stroke="#52525b" stroke-width="4"/>`,
   schutz:`<path d="M${L[0]-16} ${gy-9} L${R[0]+16} ${gy-9} Q${R[0]+17} ${gy+11} ${R[0]} ${gy+10} L${L[0]} ${gy+10} Q${L[0]-17} ${gy+11} ${L[0]-16} ${gy-9}Z" fill="#bae6fd" opacity=".45" stroke="#64748b" stroke-width="2"/><path d="M${L[0]-16} ${gy-6} L60 ${gy-8} M${R[0]+16} ${gy-6} L140 ${gy-8}" stroke="#64748b" stroke-width="3"/>`}[a.face2]||'';
  /* Kopfbedeckung */
  const capC=lum(bg)<.25?'#7c3aed':'#1a0b3b';
@@ -5856,6 +5920,10 @@ avatarSVG=function(a,sz=96){a=(a&&a.v===2)?Object.assign(av2Def(),a):avOf2(a&&!a
   helm:`<path d="M56 74 Q56 24 100 24 Q144 24 144 74Z" fill="#facc15"/><path d="M100 26 L100 70" stroke="#eab308" stroke-width="7"/><path d="M70 40 Q80 30 92 28" stroke="#fef08a" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="50" y="68" width="100" height="10" rx="5" fill="#eab308"/>`,
   kapsel:`<path d="M58 96 Q56 28 100 28 Q144 28 142 96" stroke="#dc2626" stroke-width="6" fill="none"/><ellipse cx="57" cy="98" rx="10" ry="15" fill="#dc2626"/><ellipse cx="143" cy="98" rx="10" ry="15" fill="#dc2626"/><ellipse cx="55" cy="98" rx="4" ry="9" fill="#991b1b"/><ellipse cx="145" cy="98" rx="4" ry="9" fill="#991b1b"/>`,
   lampe:`<path d="M62 74 Q100 62 138 74" stroke="#111" stroke-width="5" fill="none"/><rect x="90" y="58" width="20" height="13" rx="3" fill="#111"/><circle cx="100" cy="64.5" r="4.5" fill="#fef08a"/><circle cx="100" cy="64.5" r="11" fill="#fef08a" opacity=".22"/>`,
+  kopftuch:`<path d="M54 104 Q48 30 100 26 Q152 30 146 104 Q148 136 126 150 L118 126 Q136 104 134 76 Q100 50 66 76 Q64 104 82 126 L74 150 Q52 136 54 104Z" fill="${['#f5f5f4','#7c3aed'].includes(tc)?'#0e7490':tc}"/><path d="M66 76 Q100 50 134 76" stroke="#00000040" stroke-width="2" fill="none"/>`,
+  hut:`<ellipse cx="100" cy="68" rx="62" ry="12" fill="#d6b98c"/><path d="M68 66 Q68 30 100 30 Q132 30 132 66Z" fill="#e7cfa3"/><path d="M68 58 Q100 64 132 58 L132 66 Q100 72 68 66Z" fill="#7c3aed"/><ellipse cx="100" cy="68" rx="62" ry="12" fill="none" stroke="#b08d57" stroke-width="1.5"/>`,
+  zylinder:`<ellipse cx="100" cy="66" rx="50" ry="9" fill="#111114"/><rect x="72" y="16" width="56" height="50" rx="4" fill="#18181b"/><rect x="72" y="50" width="56" height="8" fill="#7c3aed"/><ellipse cx="100" cy="17" rx="28" ry="5" fill="#27272a"/>`,
+  krone:`<path d="M66 62 L68 30 L84 46 L100 22 L116 46 L132 30 L134 62Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.4" stroke-linejoin="round"/><rect x="66" y="56" width="68" height="9" rx="2" fill="#eab308"/><circle cx="100" cy="60" r="3.6" fill="#e11d48"/><circle cx="82" cy="60" r="2.6" fill="#2563eb"/><circle cx="118" cy="60" r="2.6" fill="#16a34a"/>`,
   bandana:`<path d="M61 74 Q100 54 139 74 L139 82 Q100 64 61 82Z" fill="#dc2626"/><path d="M137 74 L152 66 L150 82Z" fill="#b91c1c"/>${[[80,70],[100,64],[120,70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join('')}`}[a.head]||'';
  return o+`</g></svg>`};
 function animalEyes(t){return t==='eule'?[[84,94],[116,94]]:t==='fuchs'?[[86,92],[114,92]]:t==='hase'?[[86,98],[114,98]]:[[86,95],[114,95]]}
@@ -5906,7 +5974,7 @@ avatar=function(){AVD2=AVD2||avOf2();const a=AVD2,human=a.type==='mensch';
  for(const b of app.querySelectorAll('[data-avk]'))b.onclick=()=>{const k=b.dataset.avk;if(b.getAttribute('aria-disabled')==='true'){const s=b.querySelector('small');return toast('Noch gesperrt: '+(s?s.textContent.trim():''))}a[k]=b.dataset.avs!=null?b.dataset.avs:+b.dataset.avv;if(k==='type')a.fur=0;avatar()};
  $('avrand').onclick=()=>{const r=n=>Math.floor(Math.random()*n),pk=k=>{const ok=AV2[k].map(x=>x[0]).filter(id=>!avLock2(k,id));return ok[r(ok.length)]};
   const ty=Math.random()<.45?'mensch':pk('type');Object.assign(a,{type:ty,fur:r((AV2.fur[ty]||[0]).length),bg:r(AV2.bg.length),scene:pk('scene'),skin:r(AV2.skin.length),face:pk('face'),eyes:pk('eyes'),eyeC:r(AV2.eyeC.length),brows:pk('brows'),mouth:pk('mouth'),beard:Math.random()<.7?'keiner':pk('beard'),extra:pk('extra'),hair:pk('hair'),hairC:r(AV2.hairC.length),top:pk('top'),topC:r(AV2.topC.length),head:Math.random()<.4?'keine':pk('head'),face2:Math.random()<.6?'keine':pk('face2'),neck:pk('neck'),ear:pk('ear')});avatar()};
- $('avsave').onclick=()=>{const first=!S.av;S.av=Object.assign({},a);AVD2=null;if(first)addXP(20,'Avatar erstellt');else save();toast('Avatar gespeichert ✓');go('profile')}};
+ $('avsave').onclick=()=>{const first=!S.av;S.av=Object.assign({},a);AVD2=null;if(first)addXP(20,'Avatar erstellt');else save();toast('Avatar gespeichert ✓');go('home')}};
 BADGES.push(['avtier','Tierisch gut','Avatar als Tier gespeichert','b',()=>!!(S.av&&S.av.v===2&&S.av.type!=='mensch')]);
 
 /* ================= v17: TASCHENRECHNER, VERKÜRZUNG, NOTEN ================= */
@@ -6703,10 +6771,152 @@ OPEN.push(
 {ar:'wiso',q:'Nenne die Organe der EU und ihre Aufgaben und erkläre den Unterschied zwischen Verordnung und Richtlinie an einem Beispiel.',k:['Parlament (direkt gewählt) und Rat der EU beschließen Gesetze','Kommission schlägt Gesetze vor und überwacht, Europäischer Rat legt Leitlinien fest','EuGH legt Recht aus, EZB macht Geldpolitik','Verordnung gilt direkt (z. B. DSGVO), Richtlinie muss national umgesetzt werden (z. B. Maschinenrichtlinie)']}
 );
 
+/* ================= v21: Aufräumen, Menü neu, Start = Dashboard, Profil-Tabs, Zeugnisnoten ================= */
+I.spark='<path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z" fill="currentColor"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" fill="currentColor"/>';
+
+/* ---- Menü ---- */
+MENU.length=0;
+MENU.push(['',[['home','star','Start'],['learn:lf','route','Lernfelder & Themen'],['extras','spark','Extras'],['exam','cap','Prüfung simulieren'],['bh','pen','Berichtsheft'],['info','grade','Meine Ausbildung'],['profile','user','Profil']]]);
+function cur21(){const v=view,tx=()=>{const t=ctx&&ctx.t&&getT(ctx.t);return t&&t.x};
+ if(['home','dash','avatar'].includes(v))return'home';
+ if(['topic','lesson','quiz','result','sheet'].includes(v))return tx()?'extras':'learn:lf';
+ if(['learn','lf'].includes(v))return'learn:lf';
+ if(v==='drill')return ctx&&ctx.mode==='mix'?'learn:lf':'exam';
+ if(['vok','vokd','vokq','vokg','games','game','extras'].includes(v))return'extras';
+ if(['exam','xrun','xcheck','xres'].includes(v))return'exam';
+ if(['bh','bhw','bhp'].includes(v))return'bh';
+ if(['info','noten'].includes(v))return'info';
+ if(['profile','career','track'].includes(v))return'profile';return v}
+drawMenu=function(){const c=cur21();$('dlist').innerHTML=MENU.map(([h,it])=>`${h?`<h4>${h}</h4>`:''}${it.map(([k,ic,n])=>`<button data-dgo="${k}" ${c===k?'aria-current="true"':''}>${ico(ic,20)}<span>${n}</span></button>`).join('')}`).join('')};
+
+/* ---- Lernfelder & Themen: ohne Lernzettel-Tab, ohne Extras ---- */
+ljBar=function(){if(learnLJ===4)learnLJ=0;return`<div class="seg ljseg" role="group" aria-label="Lehrjahr">${[[0,'Alle'],[1,'1. Lehrjahr'],[2,'2. Lehrjahr'],[3,'3. Lehrjahr']].map(([v,n])=>`<button data-lj="${v}" aria-pressed="${learnLJ===v}">${n}</button>`).join('')}</div>`};
+tfMatch=function(t){return!t.x&&(TF.g==='all'||TF.g==='extra'||GWOF[t.id]===TF.g)};
+{const i=GW.findIndex(g=>g[0]==='extra');if(i>=0)GW.splice(i,1)}
+{const _learn21=learn;learn=function(){if(learnTab==='sheet')learnTab='lf';_learn21();
+ const sb=app.querySelector('[data-ltab=sheet]');if(sb)sb.remove();
+ const h=app.querySelector('.ph h1');if(h)h.textContent='Lernfelder & Themen';const p=app.querySelector('.ph p');if(p)p.textContent='Lektionen nach Rahmenlehrplan und nach Themen sortiert. Lernzettel findest du direkt im Lernfeld und im Thema.';
+ if(learnTab==='quiz')for(const b of app.querySelectorAll('[data-qz]')){const t=getT(b.dataset.qz);if(t&&t.x)b.remove()}}}
+
+/* ---- Lernzettel direkt im Thema und in Lektionen ---- */
+{const _topic21=topic;topic=function(){_topic21();const t=getT(ctx.t);const s=app.querySelector('.tsum');if(!t||!s)return;
+ s.insertAdjacentHTML('afterend',`<div class="lzrow"><button class="btn2" data-lzt="${t.id}">${ico('check',16)} Lernzettel zu ${esc17(t.name)}</button></div>`);
+ app.querySelector('[data-lzt]').onclick=()=>go('sheet',{t:t.id})}}
+{const _lesson21=lesson;lesson=function(){_lesson21();const t=getT(ctx.t);if(!t)return;const ph=app.querySelector('.ph .wrap>div')||app.querySelector('.lhead');if(!ph||app.querySelector('.lzmini'))return;
+ ph.insertAdjacentHTML('beforeend',`<button class="lzmini" data-lzl="${t.id}">${ico('check',14)} Lernzettel</button>`);app.querySelector('[data-lzl]').onclick=()=>go('sheet',{t:t.id})}}
+
+/* ---- Extras ---- */
+function extras(){const xs=T.filter(t=>t.x),en=(EN||[]).reduce((a,d)=>a+d.w.length,0),sure=Object.values(S.vok||{}).filter(v=>v>=3).length,gs=(typeof G!=='undefined'?G.length:30);
+ const tile=t=>{const d=topicDone(t),n=t.L.length;return`<button class="tile ${d===n?'full':''}" data-topic="${t.id}" style="--tc:${t.col}"><div class="ic" style="background:${t.col}">${ico(t.ic,28)}</div><h3>${t.name}</h3><p>${t.sub}</p><div class="prog"><div class="bar"><b style="width:${n?d/n*100:0}%"></b></div>${d} von ${n} Lektionen</div></button>`};
+ app.innerHTML=phead(null,'Extras','Englisch, Lernspiele und Zusatzwissen, das über den Rahmenlehrplan hinausgeht.')+`<section><div class="wrap">
+ <div class="xbig"><button class="xcard" data-go="vok" style="--ac:#2563eb"><span class="xi">${ico('globe',30)}</span><span><b>Englisch</b><small>${en} Vokabeln · ${sure} sicher · Grammatik</small></span></button>
+ <button class="xcard" data-go="games" style="--ac:#c026d3"><span class="xi">${ico('pad',30)}</span><span><b>Lernspiele</b><small>${gs} Spiele zum Wiederholen</small></span></button></div>
+ <h2 class="xh">Zusatzwissen</h2><div class="tiles">${xs.map(tile).join('')}</div></div></section>`}
+
+/* ---- Start = Dashboard ---- */
+{const _dash21=dash,_home21=home;
+ home=function(){_dash21();const dw=app.querySelector('section .wrap');const parts=dw?[...dw.children]:[];
+  _home21();const sec=app.querySelector('.qtiles')&&app.querySelector('.qtiles').parentElement;
+  if(sec){const q=sec.querySelector('.qtiles'),dm=sec.querySelector('.dmini');parts.forEach(p=>{if(p.classList.contains('dgrid')){for(const c of [...p.children]){const h=c.querySelector('h2');if(h&&/^Level/.test(h.textContent.trim()))c.remove()}}q.before(p)});if(q)q.remove();if(dm)dm.remove()}
+  const av=app.querySelector('.avhome');if(av){av.title='Avatar bearbeiten';av.insertAdjacentHTML('beforeend',`<span class="aved">${ico('pen',12)}</span>`)}};
+ dash=function(){go('home')}}
+
+/* ---- Profil mit Tabs: Profil, Karriere, Abzeichen ---- */
+let profTab='ich',bhHash='';
+{const _bh21=bh;bh=function(){_bh21();if(bhHash){const f=$('fbf');if(f)f.src='bericht.html#'+bhHash;bhHash=''}}}
+{const _prof21=profile,_car21=career;
+ career=function(){profTab='kar';go('profile')};
+ profile=function(){if(profTab==='kar')_car21();else _prof21();
+  const ph=app.querySelector('.ph');if(ph)ph.outerHTML=phead(null,'Profil','Einstellungen, Karriere und Abzeichen an einem Ort.');
+  const tabs=[['ich','user','Profil'],['kar','route','Karriere'],['abz','award','Abzeichen']];
+  app.querySelector('.ph').insertAdjacentHTML('afterend',`<section class="ptabs"><div class="wrap"><div class="ltabs">${tabs.map(([v,ic,n])=>`<button data-ptab="${v}" aria-pressed="${profTab===v}">${ico(ic,18)}${n}</button>`).join('')}</div></div></section>`);
+  for(const b of app.querySelectorAll('[data-ptab]'))b.onclick=()=>{profTab=b.dataset.ptab;profile();scrollTo(0,0)};
+  if(profTab==='abz'){const ac=app.querySelector('.avcard');if(ac)ac.remove();return}
+  if(profTab==='kar')return;
+  const ac=app.querySelector('.avcard'),acH=ac?ac.outerHTML:'';const secs=[...app.querySelectorAll('section')].filter(s=>!s.classList.contains('ptabs'));secs.forEach(s=>s.remove());
+  const b=abBeg(),fromBh=!!(S.fbs&&S.fbs.beginn);
+  app.insertAdjacentHTML('beforeend',`<section><div class="wrap">${acH}
+  <div class="pset"><h2>Ausbildung</h2>
+   <label class="pf"><span>Ausbildungsbeginn</span><input type="date" id="pabeg" value="${b}" ${fromBh?'disabled':''}></label>${fromBh?'<p class="hint">Der Beginn kommt aus deinem Berichtsheft. Ändern kannst du ihn dort in den Einstellungen.</p>':''}
+   <label class="pf"><span>Ausbildungsdauer</span><select id="padur">${ADUR.map(([m,n])=>`<option value="${m}" ${m===abDur()?'selected':''}>${n}</option>`).join('')}</select></label>
+   <button class="btn2" data-go="info">${ico('grade',16)} Noten und Verkürzung prüfen</button></div>
+  <div class="pset"><h2>Berichtsheft</h2><p class="hint" style="margin-top:0">Kopfdaten, Ausbildungsbetrieb, Arbeitstage, Erinnerung und Backup.</p><button class="btn2" id="pbh">${ico('pen',16)} Berichtsheft-Einstellungen öffnen</button></div>
+  <div class="pset"><h2>Dein Fortschritt</h2><div class="pstat"><span><b>${level(S.xp)}</b>Level</span><span><b>${S.xp.toLocaleString('de-DE')}</b>XP</span><span><b>${S.badges.length}</b>Abzeichen</span><span><b>${Object.keys(S.best).filter(passed).length}</b>Lektionen</span></div></div>
+  </div></section>`);
+  const pa=$('pabeg');if(pa)pa.onchange=()=>{if(/^\d{4}-\d\d-\d\d$/.test(pa.value)){S.abeg=pa.value;save();toast('Beginn gespeichert ✓')}};
+  $('padur').onchange=e=>{S.adur=+e.target.value;save();toast(e.target.value==='36'?'Reguläre Dauer eingestellt':'Verkürzung gespeichert ✓')};
+  $('pbh').onclick=()=>{bhHash='einstellungen';go('bh')}}}
+
+/* ---- Meine Ausbildung: Zeugnisnoten und Verkürzung ---- */
+const ZART=[['hj','Halbjahreszeugnis'],['jz','Jahreszeugnis'],['az','Abschlusszeugnis']];
+const ZSCHUL=[['','Bitte wählen',0],['ha','Erster Schulabschluss (Hauptschule)',0],['msa','Mittlerer Schulabschluss',6],['fhr','Fachhochschulreife',12],['abi','Abitur',12],['ausb','Abgeschlossene Berufsausbildung',12]];
+const zFach=lj=>[...LF.filter(f=>!lj||f.lj===lj).map(f=>['LF'+f.n,'LF '+f.n+' · '+f.t]),['wiso','Wirtschafts- und Sozialkunde'],['eng','Englisch'],['deu','Deutsch / Kommunikation'],['pol','Politik / Gesellschaft'],['spo','Sport']];
+const zRel=k=>/^LF/.test(k)||k==='wiso';
+const zAvg=(z,rel)=>{const v=Object.entries(z.f||{}).filter(([k,n])=>n!=null&&(!rel||zRel(k))).map(x=>x[1]);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+const z2=n=>n==null?'–':(Math.round(n*100)/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const zSort=()=>(S.zeug||[]).slice().sort((a,b)=>a.lj-b.lj||ZART.findIndex(x=>x[0]===a.art)-ZART.findIndex(x=>x[0]===b.art)||String(a.d).localeCompare(b.d));
+let zEdit=null;
+function zeugHTML(){S.zeug=S.zeug||[];const zs=zSort(),last=zs[zs.length-1],la=last?zAvg(last,true):null,laAll=last?zAvg(last):null;
+ const allRel=zs.map(z=>zAvg(z,true)).filter(x=>x!=null),gAvg=allRel.length?allRel.reduce((a,b)=>a+b,0)/allRel.length:null;
+ const okN=la!=null&&la<2.5,bet=!!S.zbet,sch=ZSCHUL.find(x=>x[0]===(S.zschul||''))||ZSCHUL[0];
+ const beg=abBeg(),D=36;let restTxt='';if(beg){const end=addM(new Date(beg+'T12:00:00'),D),now=new Date(),mLeft=Math.round((end-now)/864e5/30.4);restTxt=mLeft>0?`Bis zum regulären Ende sind es noch etwa ${mLeft} Monate.`:''}
+ const vz=sch[2];const canV=vz>0&&beg?(()=>{const end=addM(new Date(beg+'T12:00:00'),36-vz);return(end-new Date())/864e5>=365})():vz>0;
+ const chk=(ok,t)=>`<li class="${ok?'ok':'no'}">${ok?ico('check',16):'✕'}<span>${t}</span></li>`;
+ const form=zEdit?zForm():'';
+ return`<div class="zsum"><div class="zbig"><small>Letztes Zeugnis${last?' · '+esc17(zTitle(last)):''}</small><b style="color:${la==null?'var(--mute)':nCol(la)}">${z2(la)}</b><span>Schnitt der prüfungsrelevanten Fächer (Lernfelder und WiSo)</span></div>
+  <div class="zmini"><span><b>${z2(laAll)}</b>alle Fächer</span><span><b>${z2(gAvg)}</b>über alle Zeugnisse</span><span><b>${zs.length}</b>Zeugnisse</span></div></div>
+ ${form||`<button class="btn" id="zadd" style="margin:14px 0 4px">${ico('pen',18)} Zeugnis eintragen</button>`}
+ <div class="vcheck"><h2>Kann ich verkürzen?</h2>
+  <div class="vbox ${okN&&bet?'good':''}"><h3>Vorzeitige Zulassung zur Abschlussprüfung <small>§ 45 Abs. 1 BBiG · bis zu 6 Monate früher</small></h3><ul class="vlist">
+   ${chk(okN,la==null?'Noch kein Zeugnis eingetragen':`Berufsschule: Schnitt ${z2(la)} in den prüfungsrelevanten Fächern ${okN?'ist besser als 2,49':'muss besser als 2,49 sein'}`)}
+   <li class="${bet?'ok':'no'}"><label class="vcb"><input type="checkbox" id="zbet" ${bet?'checked':''}><span>Mein Betrieb bestätigt überdurchschnittliche Leistungen</span></label></li></ul>
+   <p class="vres">${okN&&bet?'Gute Nachricht: Du erfüllst die üblichen Voraussetzungen und kannst die vorzeitige Zulassung beantragen.':'Noch nicht alle Voraussetzungen erfüllt.'} Den Antrag stellst du frühestens 8 Wochen vor und spätestens zum Anmeldeschluss des Prüfungstermins. Maßgeblich ist das letzte Zeugnis vor der Prüfung.</p></div>
+  <div class="vbox ${canV?'good':''}"><h3>Verkürzung wegen Vorbildung <small>§ 8 Abs. 1 BBiG</small></h3>
+   <label class="pf"><span>Dein höchster Abschluss</span><select id="zschul">${ZSCHUL.map(([k,n])=>`<option value="${k}" ${k===(S.zschul||'')?'selected':''}>${n}</option>`).join('')}</select></label>
+   <p class="vres">${!sch[0]?'Wähle deinen Abschluss aus.':vz?`Möglich ist eine Verkürzung um bis zu <b>${vz} Monate</b>. Nach der Verkürzung muss noch mindestens 1 Jahr Ausbildung übrig sein, deshalb früh beantragen (bei 6 Monaten spätestens 18 Monate vor dem regulären Ende). ${restTxt}${!canV&&beg?' Für dich ist es dafür wahrscheinlich schon zu spät.':''}`:'Mit diesem Abschluss gibt es in der Regel keine Verkürzung wegen Vorbildung. Die vorzeitige Zulassung oben ist aber möglich.'}</p>
+   ${vz&&canV?`<button class="btn2" id="zuse">Verkürzung um ${vz} Monate als Ausbildungsdauer übernehmen</button>`:''}</div>
+  <p class="hint">Die Regeln stammen aus dem BBiG und den Richtlinien der IHKs. Einzelne IHKs können abweichen. Den Antrag stellst du gemeinsam mit deinem Betrieb bei deiner IHK.</p></div>
+ <h2 class="xh">Deine Zeugnisse</h2>${zs.length?zs.map(z=>{const a=zAvg(z,true);return`<div class="zcard"><div class="zh"><div><b>${esc17(zTitle(z))}</b><small>${z.d?new Date(z.d+'T12:00:00').toLocaleDateString('de-DE'):''}</small></div><span class="zav" style="background:${a==null?'var(--line)':nCol(a)}">${z2(a)}</span></div><div class="zch">${Object.entries(z.f).filter(x=>x[1]!=null).map(([k,n])=>`<span class="${zRel(k)?'':'nr'}">${esc17(zName(k))} <b>${nFmt(n)}</b></span>`).join('')}</div><div class="zact"><button class="btn2" data-zed="${z.id}">Bearbeiten</button><button class="btn2" data-zdel="${z.id}">Löschen</button></div></div>`}).join(''):'<p class="hint">Trage dein erstes Zeugnis ein. Der Schnitt und der Verkürzungs-Check rechnen dann automatisch.</p>'}`}
+const zName=k=>(zFach(0).find(x=>x[0]===k)||[0,k])[1].replace(/^(LF \d+) · .*/,'$1');
+const zTitle=z=>`${z.lj}. Lehrjahr · ${(ZART.find(x=>x[0]===z.art)||ZART[0])[1]}`;
+function zForm(){const z=zEdit,fs=zFach(z.lj);return`<div class="zform"><h2>${z.id?'Zeugnis bearbeiten':'Zeugnis eintragen'}</h2>
+ <div class="zrow"><label class="pf"><span>Lehrjahr</span><select id="zlj">${[1,2,3].map(n=>`<option value="${n}" ${z.lj===n?'selected':''}>${n}. Lehrjahr</option>`).join('')}</select></label>
+ <label class="pf"><span>Art</span><select id="zart">${ZART.map(([k,n])=>`<option value="${k}" ${z.art===k?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="pf"><span>Datum</span><input type="date" id="zd" value="${z.d||''}"></label></div>
+ <p class="hint">Noten von 1 bis 6, auch 2,5 oder 2+ gehen. Fächer ohne Note leer lassen.</p>
+ <div class="zfl">${fs.map(([k,n])=>`<label class="zfi"><span>${esc17(n)}</span><input inputmode="decimal" data-zf="${k}" value="${z.f[k]!=null?nFmt(z.f[k]):''}" placeholder="–" maxlength="4"></label>`).join('')}</div>
+ <div class="zact"><button class="btn" id="zsave">${ico('check',18)} Speichern</button><button class="btn2" id="zcancel">Abbrechen</button></div></div>`}
+function zBind(){const re=()=>info();
+ const a=$('zadd');if(a)a.onclick=()=>{const zs=zSort(),l=zs[zs.length-1];zEdit={id:'',lj:l?(l.art==='hj'?l.lj:Math.min(3,l.lj+1)):1,art:l&&l.art==='hj'?'jz':'hj',d:new Date().toISOString().slice(0,10),f:{}};re()};
+ const c=$('zcancel');if(c)c.onclick=()=>{zEdit=null;re()};
+ for(const id of['zlj','zart']){const e=$(id);if(e)e.onchange=()=>{zKeep();zEdit.lj=+$('zlj').value;zEdit.art=$('zart').value;const ok=zFach(zEdit.lj).map(x=>x[0]);for(const k in zEdit.f)if(!ok.includes(k))delete zEdit.f[k];re()}}
+ const sv=$('zsave');if(sv)sv.onclick=()=>{zKeep(true);if(zKeep.bad)return toast('Bitte Noten zwischen 1 und 6 eingeben');if(!Object.values(zEdit.f).some(v=>v!=null))return toast('Trag mindestens eine Note ein');
+  S.zeug=S.zeug||[];const neu=!zEdit.id;if(neu){zEdit.id='z'+Date.now().toString(36);S.zeug.push(zEdit)}else{const i=S.zeug.findIndex(x=>x.id===zEdit.id);if(i>=0)S.zeug[i]=zEdit}
+  zEdit=null;if(neu)addXP(15,'Zeugnis eingetragen');else save();toast('Zeugnis gespeichert ✓');re()};
+ for(const b of app.querySelectorAll('[data-zed]'))b.onclick=()=>{const z=S.zeug.find(x=>x.id===b.dataset.zed);if(z){zEdit=JSON.parse(JSON.stringify(z));re();setTimeout(()=>{const f=app.querySelector('.zform');f&&f.scrollIntoView({block:'start'})},30)}};
+ for(const b of app.querySelectorAll('[data-zdel]'))b.onclick=()=>{if(b.dataset.armed){S.zeug=S.zeug.filter(x=>x.id!==b.dataset.zdel);save();toast('Zeugnis gelöscht');re()}else{b.dataset.armed=1;b.textContent='Wirklich löschen?'}};
+ const zb=$('zbet');if(zb)zb.onchange=()=>{S.zbet=zb.checked;save();re()};
+ const zs=$('zschul');if(zs)zs.onchange=()=>{S.zschul=zs.value;save();re()};
+ const zu=$('zuse');if(zu)zu.onclick=()=>{const vz=(ZSCHUL.find(x=>x[0]===S.zschul)||[0,0,0])[2];S.adur=Math.max(18,36-vz);save();toast('Ausbildungsdauer angepasst ✓');re()}}
+function zKeep(strict){if(!zEdit)return;zKeep.bad=false;const d=$('zd');if(d&&d.value)zEdit.d=d.value;const lj=$('zlj');if(lj)zEdit.lj=+lj.value;const ar=$('zart');if(ar)zEdit.art=ar.value;
+ for(const i of app.querySelectorAll('[data-zf]')){const v=i.value.trim();if(!v){delete zEdit.f[i.dataset.zf];continue}const n=nParse(v);if(n==null){if(strict)zKeep.bad=true;continue}zEdit.f[i.dataset.zf]=n}}
+{const _info21=info;info=function(){const want=infoTab;if(want==='noten')infoTab='ueb';_info21();infoTab=want;
+ const h=app.querySelector('.ph h1');if(h)h.textContent='Meine Ausbildung';const p=app.querySelector('.ph p');if(p)p.textContent='Deine Ausbildung auf einen Blick: Zeitplan, Zeugnisnoten, Verkürzung und alles zur Abschlussprüfung.';
+ const lt=app.querySelector('.ltabs');if(!lt)return;
+ lt.children[0].insertAdjacentHTML('afterend',`<button data-itab="noten" aria-pressed="${infoTab==='noten'}">${ico('grade',18)}Noten</button>`);
+ for(const b of lt.querySelectorAll('[data-itab]')){b.setAttribute('aria-pressed',String(b.dataset.itab===infoTab));b.onclick=()=>{infoTab=b.dataset.itab;zEdit=null;info()}}
+ if(infoTab==='noten'){const body=lt.nextElementSibling;if(body){body.innerHTML=zeugHTML();zBind()}}}}
+notenTeaser=function(){const zs=zSort(),l=zs[zs.length-1],a=l?zAvg(l,true):null;return`<button class="cont nteaser" id="ntz"><span class="lbl">Noten</span><div class="hd"><div class="ic" style="background:#0f766e">${ico('grade',28)}</div><div><h3>${a!=null?'Dein Zeugnisschnitt: '+z2(a):'Zeugnisnoten eintragen'}</h3><small>${a!=null?(a<2.5?'Damit kannst du die vorzeitige Zulassung prüfen':'Schnitt, Verlauf und Verkürzungs-Check'):'Schnitt berechnen und prüfen, ob du verkürzen kannst'}</small></div></div></button>`};
+document.addEventListener('click',e=>{if(e.target.closest('#ntz')){infoTab='noten';zEdit=null;info();scrollTo(0,0)}});
+noten=function(){infoTab='noten';go('info')};
+
+/* ---- Avatar-Hinweis im Profil ---- */
+{const _p2=profile;profile=function(){_p2();const ac=app.querySelector('.avcard');if(!ac)return;const b=ac.querySelector('[data-go=avatar]');if(b)b.outerHTML=`<small class="avhint">${ico('pen',12)} Bearbeiten kannst du deinen Avatar auf der Startseite: Tippe dort auf dein Bild.</small>`}}
+
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}
  const tp=e.target.closest('[data-topic]');if(tp)return go('topic',{t:tp.dataset.topic});
- const bk=e.target.closest('[data-back]');if(bk){clearInterval(gt);document.onkeydown=null;if(['lesson','quiz','result'].includes(view))return curLF?go('lf',{lf:curLF}):go('topic',{t:ctx.t});if(view==='lf'||view==='cards')return go('learn');if(view==='game')return go('games');if(view==='track'||view==='profile')return go('career');if(view==='bhw'||view==='bhp')return go('bh');if(view==='exam')return go('info');if(view==='topic'||view==='sheet')return go('learn');if(view==='vokd'||view==='vokq'||view==='vokg')return go('vok');return go('home')}});
+ const bk=e.target.closest('[data-back]');if(bk){clearInterval(gt);document.onkeydown=null;if(['lesson','quiz','result'].includes(view))return curLF?go('lf',{lf:curLF}):go('topic',{t:ctx.t});if(view==='lf'||view==='cards')return go('learn');if(view==='game')return go('games');if(view==='track')return go('profile');if(view==='profile'||view==='avatar'||view==='extras')return go('home');if(view==='bhw'||view==='bhp')return go('bh');if(view==='exam')return go('home');if(view==='sheet')return go('topic',{t:ctx.t});if(view==='topic'){const tt=getT(ctx.t);return tt&&tt.x?go('extras'):go('learn')}if(view==='vokd'||view==='vokq'||view==='vokg')return go('vok');if(view==='vok'||view==='games')return go('extras');return go('home')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('on')});
 render();
 }
