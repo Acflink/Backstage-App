@@ -987,6 +987,8 @@ body[data-view="game"] .hzsvg{margin-left:-8px;margin-right:-8px;width:calc(100%
 .chest29 em{white-space:nowrap}.chest29{flex-wrap:wrap}
 .dg29{margin-bottom:12px!important}
 
+.vis.x3{padding:10px 8px}
+
 </style>
 </head>
 <body>
@@ -8932,6 +8934,847 @@ const wireDg29=()=>{const b=$('dgset');if(b)b.onclick=()=>{const o=[1,3,5],i=o.i
  else if(R.goal){try{sfx28('pass')}catch(e){}}
  const nx=$('nxl');if(nx&&ctx.sc>=.8){nx.classList.add('pulse29');nx.innerHTML='Nächste Lektion →'}}}
 function chestSVG29(){return`<svg viewBox="-10 -24 140 124" width="160" height="142" aria-hidden="true"><g class="lid"><path d="M14 44 Q14 16 60 16 Q106 16 106 44Z" fill="#7c3aed" stroke="#3b0764" stroke-width="3"/><path d="M14 44 H106" stroke="#ffd23f" stroke-width="5"/></g><rect x="14" y="44" width="92" height="46" rx="6" fill="#6d28d9" stroke="#3b0764" stroke-width="3"/><rect x="52" y="40" width="16" height="20" rx="3" fill="#ffd23f" stroke="#a16207" stroke-width="2"/><path d="M14 62 H106" stroke="#ffd23f" stroke-width="4"/><g class="glow">${[0,1,2,3,4,5,6].map(i=>`<path d="M60 40 L${60+Math.cos(-Math.PI*(i+1)/8)*60} ${40+Math.sin(-Math.PI*(i+1)/8)*44}" stroke="#ffd23f" stroke-width="3" opacity=".7"/>`).join('')}</g></svg>`}
+
+/* x30.js – Extra-Wissen-Ausbau. Eigener Block, vor EVENTS einfügen. */
+{
+/* ===== x30: Extra-Wissen ausgebaut (Grafik-Bausteine) ===== */
+const X3C=['#7c3aed','#0e7490','#e11d48','#16a34a','#d97706','#2563eb','#c026d3','#475569'];
+const x3fig=(b,h,cap)=>`<figure class="vis x3"><svg viewBox="0 0 340 ${h}" role="img" aria-label="${(cap||'').replace(/"/g,'')}">${b}</svg>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+function x3lines(s,max){const w=String(s).replace(/\u00ad/g,'\u00ad ').replace(/(\S{4,}-)(?=\S{3,})/g,'$1\u00ad ').split(' '),out=[];let c='';const j=(a,b)=>a.endsWith('\u00ad')?a.slice(0,-1)+b:a+' '+b;for(const x of w){if(c&&j(c,x).length>max){out.push(c.endsWith('\u00ad')?(c.slice(0,-1).endsWith('-')?c.slice(0,-1):c.slice(0,-1)+'-'):c);c=x}else c=c?j(c,x):x}if(c)out.push(c.replace(/\u00ad$/,''));return out}
+function x3t(x,y,s,o={}){let sz=o.s||13;const ls=x3lines(s,o.m||99);if(o.W){const L=Math.max(...ls.map(l=>[...l].length));const k=(o.f==='Archivo'?.66:.6);if(L*sz*k>o.W)sz=Math.max(9,o.W/(L*k))}const lh=o.lh?o.lh*sz/(o.s||13):sz*1.2,st=`font:${o.w||600} ${sz}px ${o.f||'Inter'};${o.c?'fill:'+o.c+';':''}`;
+ const y0=o.mid?y-(ls.length-1)*lh/2:y;return`<text x="${x}" y="${y0}" text-anchor="${o.a||'middle'}" style="${st}">${ls.map((l,i)=>`<tspan x="${x}" dy="${i?lh:0}">${l}</tspan>`).join('')}</text>`}
+const x3arr=(x1,y1,x2,y2,c='var(--lila)')=>{const a=Math.atan2(y2-y1,x2-x1),h=7;return`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="3"/><path d="M${x2} ${y2}l${(-h*Math.cos(a-.5)).toFixed(1)} ${(-h*Math.sin(a-.5)).toFixed(1)}M${x2} ${y2}l${(-h*Math.cos(a+.5)).toFixed(1)} ${(-h*Math.sin(a+.5)).toFixed(1)}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`};
+const X3={
+/* Kette/Ablauf: items = 'Text' oder ['🎛️','Text'] */
+flow(items,cap){const n=items.length;const it=items.map(x=>Array.isArray(x)?x:['',x]);
+ if(n<=4){const g=16,w=(332-g*(n-1))/n,h=it.some(x=>x[0])?92:64;let b='';it.forEach(([e,t],i)=>{const x=4+i*(w+g);b+=`<rect x="${x}" y="8" width="${w}" height="${h}" rx="14" fill="${i===n-1?'var(--lila)':'var(--soft)'}" stroke="var(--lila)" stroke-width="2"/>`;
+  if(e)b+=`<text x="${x+w/2}" y="${8+32}" text-anchor="middle" style="font-size:24px">${e}</text>`;
+  b+=x3t(x+w/2,e?8+64:8+h/2+4,t,{s:14,lh:16,W:w-8,m:Math.max(7,Math.floor(w/8.5)),mid:true,w:700,c:i===n-1?'#fff':''});if(i<n-1)b+=x3arr(x+w+1,8+h/2,x+w+g-1,8+h/2)});return x3fig(b,h+16,cap)}
+ let b='',y=6;it.forEach(([e,t],i)=>{b+=`<rect x="20" y="${y}" width="300" height="34" rx="10" fill="${i===n-1?'var(--lila)':'var(--soft)'}" stroke="var(--lila)" stroke-width="2"/>`;if(e)b+=`<text x="40" y="${y+23}" text-anchor="middle" style="font-size:17px">${e}</text>`;b+=x3t(e?60:170,y+23,t,{s:15,a:e?'start':'middle',w:700,c:i===n-1?'#fff':''});if(i<n-1)b+=x3arr(170,y+35,170,y+49);y+=50});return x3fig(b,y-8,cap)},
+/* nummerierte Schritte */
+steps(items,cap){let b='',y=8;items.forEach((t,i)=>{const ls=x3lines(t,30),h=Math.max(38,ls.length*20+14);b+=`<circle cx="24" cy="${y+h/2}" r="15" fill="${X3C[i%8]}"/>`+x3t(24,y+h/2+5,String(i+1),{s:15,w:800,f:'Archivo',c:'#fff'})+`<rect x="46" y="${y}" width="288" height="${h}" rx="10" fill="var(--soft)"/>`+x3t(58,y+h/2+5,t,{s:16,a:'start',m:30,mid:true,lh:20,W:268});if(i<items.length-1)b+=`<path d="M24 ${y+h/2+16}V${y+h+8+h/2-16}" stroke="var(--line)" stroke-width="3"/>`;y+=h+8});return x3fig(b,y,cap)},
+/* Vergleich zweier Seiten: a={t,c,i:[...]} */
+cmp(a,c2,cap){const col=(o,x,cl)=>{let b=`<rect x="${x}" y="4" width="162" height="34" rx="10" fill="${o.c||cl}"/>`+x3t(x+81,27,o.t,{s:16,w:800,c:'#fff'});let y=50;for(const t of o.i){const ls=x3lines(t,17);b+=`<circle cx="${x+10}" cy="${y-4}" r="4" fill="${o.c||cl}"/>`+x3t(x+20,y,t,{s:14,a:'start',m:17,lh:17,W:140});y+=ls.length*17+10}return[b,y]};
+ const [b1,y1]=col(a,4,X3C[0]),[b2,y2]=col(c2,174,X3C[1]);return x3fig(b1+b2+`<path d="M170 44V${Math.max(y1,y2)-6}" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>`,Math.max(y1,y2),cap)},
+/* Balken: rows=[[label,wert,anzeige,farbe?]] */
+bars(rows,cap,max){max=max||Math.max(...rows.map(r=>r[1]));let b='',y=8;rows.forEach((r,i)=>{const w=Math.max(4,r[1]/max*210),v=String(r[2]!=null?r[2]:r[1]),inn=118+w+8+v.length*8>336;b+=x3t(110,y+18,r[0],{s:13.5,a:'end',m:15,mid:true,lh:15,W:106})+`<rect x="118" y="${y+4}" width="${w}" height="22" rx="6" fill="${r[3]||X3C[i%8]}"/>`+(inn?x3t(118+w-6,y+20,v,{s:12.5,a:'end',w:800,c:'#fff',W:w-10}):x3t(118+w+6,y+21,v,{s:13.5,a:'start',w:800}));y+=34});return x3fig(b,y+4,cap)},
+/* Stufenplan / Ampel: rows=[[stufe,titel,text,farbe]] */
+scale(rows,cap){let b='',y=6;rows.forEach(r=>{const ls=x3lines(r[2],27),h=Math.max(50,ls.length*17+32);b+=`<rect x="4" y="${y}" width="92" height="${h}" rx="10" fill="${r[3]}"/>`+x3t(50,y+h/2+5,r[0],{s:14,w:800,m:10,mid:true,c:'#fff',lh:16,W:84})+`<rect x="100" y="${y}" width="236" height="${h}" rx="10" fill="var(--soft)"/>`+x3t(110,y+20,r[1],{s:14.5,w:800,a:'start'})+x3t(110,y+39,r[2],{s:13.5,a:'start',m:27,lh:17});y+=h+6});return x3fig(b,y,cap)},
+/* Symbol-Kacheln: items=[['🎧','Text'],...] */
+grid(items,cap,cols){cols=cols||(items.length%3===0||items.length>6?3:2);const g=8,w=(332-g*(cols-1))/cols,h=92;let b='';items.forEach(([e,t],i)=>{const x=4+(i%cols)*(w+g),y=4+Math.floor(i/cols)*(h+g);b+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/><text x="${x+w/2}" y="${y+36}" text-anchor="middle" style="font-size:26px">${e}</text>`+x3t(x+w/2,y+66,t,{s:14,w:700,W:w-10,m:Math.floor(w/8.3),mid:true,lh:16})});const r=Math.ceil(items.length/cols);return x3fig(b,r*(h+g)+4,cap)},
+/* Zeitstrahl: items=[[zeit,text]] */
+time(items,cap){const n=items.length,s=250/(n-1||1);let b=`<path d="M45 70H295" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>`;items.forEach(([t,l],i)=>{const x=45+i*s,up=i%2===0;b+=`<circle cx="${x}" cy="70" r="9" fill="${X3C[i%8]}"/>`+x3t(x,up?50:96,t,{s:13,w:800,f:'Archivo',c:X3C[i%8],W:Math.min(86,2*s-6)})+x3t(x,up?16:114,l,{s:13,W:Math.min(86,2*s-6),m:Math.max(9,Math.floor(Math.min(86,2*s-6)/7.5)),lh:15,mid:false})});return x3fig(b,140,cap)},
+/* große Zahlen: items=[[zahl,text,farbe?]] */
+stats(items,cap){const n=items.length,g=8,w=(332-g*(n-1))/n;let b='';items.forEach(([z,t,c],i)=>{const x=4+i*(w+g);b+=`<rect x="${x}" y="4" width="${w}" height="96" rx="14" fill="${c||X3C[i%8]}"/>`+x3t(x+w/2,46,z,{s:n>3?20:24,w:900,f:'Archivo',c:'#fff',W:w-12})+x3t(x+w/2,72,t,{s:13,w:600,W:w-10,m:Math.floor(w/7.5),c:'#fff',lh:15})});return x3fig(b,104,cap)},
+/* Richtig/Falsch-Paare: rows=[['✔ ...','✘ ...']] */
+dodont(rows,cap){let b=`<rect x="4" y="4" width="162" height="28" rx="8" fill="#16a34a"/><rect x="174" y="4" width="162" height="28" rx="8" fill="#e11d48"/>`+x3t(85,23,'✔ So ja',{s:14,w:800,c:'#fff'})+x3t(255,23,'✘ So nicht',{s:14,w:800,c:'#fff'});let y=40;rows.forEach(([a,c])=>{const h=Math.max(x3lines(a,18).length,x3lines(c,18).length)*17+16;b+=`<rect x="4" y="${y}" width="162" height="${h}" rx="8" fill="#16a34a22"/><rect x="174" y="${y}" width="162" height="${h}" rx="8" fill="#e11d4822"/>`+x3t(12,y+21,a,{s:14,a:'start',m:18,lh:17,W:148})+x3t(182,y+21,c,{s:14,a:'start',m:18,lh:17,W:148});y+=h+6});return x3fig(b,y,cap)}
+};
+
+/* ---- neue Symbole ---- */
+Object.assign(I,{
+net:'<circle cx="12" cy="5" r="3" fill="currentColor"/><circle cx="5" cy="19" r="3" fill="currentColor"/><circle cx="19" cy="19" r="3" fill="currentColor"/><path d="M12 8v4M12 12L5 16M12 12l7 4" stroke="currentColor" stroke-width="2.2" fill="none"/>',
+clock:'<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M12 7v5l3.5 2.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+batt:'<rect x="3" y="7" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M21 10v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12 8.5l-3 4h3l-1.5 3 4-4.5h-3l1.5-2.5z" fill="currentColor"/>',
+wind:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+hoist:'<path d="M3 4h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="8" r="3" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M12 11v5M9 16h6l-1 5h-4z" stroke="currentColor" stroke-width="2" fill="currentColor"/>',
+heart:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="currentColor"/><path d="M6 12h3l1.5-2.5 2 5 1.5-2.5h4" stroke="#fff" stroke-width="1.6" fill="none"/>',
+truck:'<path d="M2 6h12v10H2zM14 9h4l3 3v4h-7z" fill="currentColor"/><circle cx="6" cy="18" r="2.2" fill="currentColor" stroke="#fff" stroke-width="1.2"/><circle cx="17" cy="18" r="2.2" fill="currentColor" stroke="#fff" stroke-width="1.2"/>'
+});
+const X30NEW=[];
+/* ================= Lichtnetzwerke ================= */
+X30NEW.push({id:'lnet',x:1,name:'Lichtnetzwerke',ic:'net',col:'#6d28d9',sub:'Art-Net, sACN, RDM, Netzplan fürs Licht',L:[
+{t:'Art-Net und sACN',p:[
+{h:'Warum DMX übers Netzwerk?',b:'<p>Ein <b>DMX-Universum</b> hat 512 Kanäle und braucht eine eigene Leitung. Große Rigs haben schnell 20, 50 oder mehr Universen. Über <b>Ethernet</b> laufen viele Universen gleichzeitig durch ein Kabel. Am Ende macht ein <b>Node</b> wieder klassisches DMX daraus.</p>'+X3.flow([['🎛️','Pult'],['🔀','Switch'],['📦','Node'],['💡','Geräte']],'Das Pult schickt Universen übers Netz, der Node wandelt zurück in DMX'),merke:'Ein Netzwerkkabel trägt viele DMX-Universen.'},
+{h:'Art-Net',b:'<ul><li><b>Herkunft</b>: Firma Artistic Licence, seit 1998, frei nutzbar</li><li><b>Version</b>: aktuell Art-Net 4</li><li><b>Transport</b>: UDP, Port 6454</li><li><b>Zählung</b>: Universen beginnen bei <b>0</b></li></ul><p>Früher schickte Art-Net alles per <b>Broadcast</b> an alle Geräte. Heute sucht das Pult die Nodes mit <b>ArtPoll</b> und schickt jedem nur seine Universen (Unicast).</p>',tip:'Universum 0 oder 1? Hersteller zählen unterschiedlich. Bei „kein Licht“ zuerst den Versatz um eins prüfen.'},
+{h:'sACN (E1.31)',b:'<ul><li><b>Standard</b>: ANSI E1.31 der ESTA, herstellerunabhängig</li><li><b>Transport</b>: UDP, Port 5568</li><li><b>Universen</b>: 1 bis 63.999</li><li><b>Multicast</b>: jedes Universum hat eine eigene Gruppenadresse, z. B. 239.255.0.1 für Universum 1</li><li><b>Priorität</b>: 0 bis 200, Standard 100</li></ul>',merke:'sACN zählt ab 1 und kennt Prioritäten.'},
+{h:'Art-Net und sACN im Vergleich',b:'<p>Beide Protokolle machen dasselbe: DMX-Daten im Netzwerk transportieren. Viele Pulte und Nodes können beides.</p>'+X3.cmp({t:'Art-Net',i:['Artistic Licence','Port 6454','Universen ab 0','Unicast oder Broadcast','RDM möglich']},{t:'sACN',i:['ESTA-Standard E1.31','Port 5568','Universen ab 1','Multicast','Prioritäten 0–200']},'Gleiche Aufgabe, andere Regeln')},
+{h:'Multicast braucht den richtigen Switch',b:'<p>Bei sACN-Multicast meldet sich jedes Gerät für „seine“ Universen an. Damit das klappt, braucht der Switch <b>IGMP-Snooping</b> und im Netz einen <b>IGMP-Querier</b>. Ein einfacher Switch ohne diese Funktionen schickt alle Universen an alle Ports, so als wäre es Broadcast.</p>'+X3.dodont([['Managed Switch mit IGMP-Snooping','Billig-Switch aus dem Büro'],['Ein Querier im Netz','Kein Querier: Multicast flutet alles']],'Bei vielen Universen entscheidet der Switch'),tip:'Kleine Nodes mit 10-Mbit-Ports gehen unter, wenn sie alle Universen abbekommen.'},
+{h:'Priorität als Backup',b:'<p>Bei sACN nimmt der Empfänger immer die Quelle mit der <b>höchsten Priorität</b>. Fällt sie aus, übernimmt die nächste. So läuft ein Backup-Pult automatisch mit.</p>'+X3.bars([['Hauptpult',120,'Prio 120'],['Backup-Pult',100,'Prio 100','#94a3b8']],'Fällt das Hauptpult aus, übernimmt das Backup',200)}],
+Q:[
+{q:'Wie viele Kanäle hat ein DMX-Universum?',a:['512','256','1024','128'],e:'Ein Universum umfasst 512 Kanäle.'},
+{q:'Was macht ein DMX-Node?',a:['Er wandelt Netzwerkdaten in DMX-Signale um','Er dimmt Scheinwerfer','Er speichert Cues','Er misst den Strom'],e:'Nodes sind die Brücke zwischen Ethernet und DMX.'},
+{q:'Bei welcher Zahl beginnt Art-Net die Universen zu zählen?',a:['0','1','10','512'],e:'Art-Net zählt ab 0, sACN ab 1.'},
+{q:'Welches Protokoll ist der ESTA-Standard E1.31?',a:['sACN','Art-Net','MIDI','Dante'],e:'sACN = Streaming ACN, ANSI E1.31.'},
+{q:'Wie verteilt sACN die Universen standardmäßig?',a:['Per Multicast','Nur per Broadcast','Per Funk','Über USB'],e:'Jedes Universum hat eine eigene Multicast-Gruppe.'},
+{q:'Was braucht ein Switch für sACN-Multicast?',a:['IGMP-Snooping','Einen Dimmer','Ein Funkmodul','PoE auf allen Ports'],e:'Ohne IGMP-Snooping wird Multicast an alle Ports geschickt.'},
+{q:'Welche sACN-Priorität ist Standard?',a:['100','0','200','512'],e:'Der Bereich geht von 0 bis 200, Standard ist 100.'},
+{q:'Was passiert bei sACN, wenn die Quelle mit der höchsten Priorität ausfällt?',a:['Die Quelle mit der nächsthöheren Priorität übernimmt','Alle Lampen gehen auf 100 %','Das Netz stürzt ab','Nichts, das Licht bleibt aus'],e:'So lassen sich Backup-Pulte einrichten.'}]},
+{t:'RDM: Geräte aus der Ferne einstellen',p:[
+{h:'Was ist RDM?',b:'<p><b>RDM</b> heißt Remote Device Management (Standard ANSI E1.20). Über dieselbe DMX-Leitung sprechen Pult und Gerät <b>in beide Richtungen</b>. Du musst nicht mehr auf die Leiter, um eine Adresse zu ändern.</p>'+X3.grid([['🔢','Adresse setzen'],['⚙️','Modus wählen'],['🌡️','Temperatur lesen'],['⏱️','Betriebs­stunden'],['⚠️','Fehler melden'],['🔦','Identify']],'Was RDM kann')},
+{h:'Jedes Gerät hat eine UID',b:'<p>Jedes RDM-Gerät hat eine weltweit eindeutige <b>UID</b> aus Hersteller-ID und Seriennummer. Bei der <b>Discovery</b> sucht das Pult alle Geräte auf der Leitung und listet sie mit ihrer UID auf.</p>',merke:'UID = Ausweisnummer des Geräts.'},
+{h:'Was RDM braucht',b:'<p>RDM funktioniert nur, wenn der Rückweg frei ist. Alte DMX-Splitter und Booster lassen Daten nur in eine Richtung durch.</p>'+X3.dodont([['RDM-fähige Splitter','Alte Einweg-Splitter'],['Abschlusswiderstand 120 Ω am Linienende','Offenes Linienende'],['Geräte mit RDM-Unterstützung','Uralt-Geräte ohne RDM']],'Checkliste für funktionierendes RDM')},
+{h:'Identify',b:'<p>Mit <b>Identify</b> blinkt oder bewegt sich das gewählte Gerät. So findest du es im Rig schnell wieder. Danach direkt beschriften: Gerätenummer, Adresse, Universum.</p>',tip:'Identify ist auch perfekt, um nach dem Aufbau den Patch zu kontrollieren.'},
+{h:'RDM im Netzwerk',b:'<p>Art-Net kann RDM durch das Netzwerk „tunneln“, wenn Node und Pult das unterstützen. Reines sACN überträgt nur Lichtwerte, kein RDM. Für RDM über IP gibt es den Standard <b>RDMnet</b> (E1.33), der aber selten genutzt wird.</p>'+X3.cmp({t:'Art-Net',i:['RDM über Node möglich']},{t:'sACN',i:['Nur Lichtwerte, kein RDM']},'RDM über das Netz')},
+{h:'Vorsicht in der Show',b:'<p>RDM-Abfragen laufen zwischen den Lichtdaten. Manche Geräte reagieren darauf mit kleinen Rucklern oder Flackern. Deshalb: Einrichten mit RDM, in der Show <b>RDM ausschalten</b>.</p>',merke:'Einrichten mit RDM, Show ohne RDM.'}],
+Q:[
+{q:'Wofür steht RDM?',a:['Remote Device Management','Real DMX Mode','Rapid Dimmer Modulation','Remote Data Monitor'],e:'RDM ist ANSI E1.20.'},
+{q:'Was ist das Besondere an RDM?',a:['Daten fließen in beide Richtungen','Es braucht Glasfaser','Es funktioniert nur per Funk','Es ersetzt den Strom'],e:'Pult und Gerät können sich austauschen.'},
+{q:'Was ist eine UID?',a:['Eine eindeutige Kennung jedes RDM-Geräts','Eine DMX-Adresse','Ein Universum','Ein Kabeltyp'],e:'UID = Hersteller-ID plus Seriennummer.'},
+{q:'Was macht die Identify-Funktion?',a:['Das Gerät blinkt oder bewegt sich, damit man es findet','Das Gerät wird gelöscht','Das Gerät bekommt eine neue IP','Der Patch wird gespeichert'],e:'Ideal zum Wiederfinden und Beschriften.'},
+{q:'Warum funktioniert RDM hinter einem alten Splitter oft nicht?',a:['Der Splitter lässt Daten nur in eine Richtung durch','Der Splitter ist zu leise','Der Splitter braucht Art-Net','RDM braucht keinen Splitter'],e:'RDM braucht einen freien Rückweg.'},
+{q:'Welcher Wert gehört als Abschluss ans Ende einer DMX-Linie?',a:['120 Ω','10 Ω','1 kΩ','Kein Widerstand'],e:'Der Abschlusswiderstand verhindert Reflexionen.'},
+{q:'Welches Netzwerkprotokoll überträgt von sich aus kein RDM?',a:['sACN','Art-Net mit RDM-Node','RDMnet','Keins davon'],e:'sACN überträgt nur Lichtwerte.'},
+{q:'Was empfiehlt sich während der Show?',a:['RDM ausschalten','RDM-Discovery dauernd laufen lassen','Alle Adressen neu setzen','Identify einschalten'],e:'RDM-Abfragen können Ruckler verursachen.'}]},
+{t:'Ein Lichtnetz planen',p:[
+{h:'IP-Adressen fürs Licht',b:'<p>Alle Geräte im Lichtnetz brauchen eine <b>eigene IP-Adresse</b> im <b>gleichen Subnetz</b>. Art-Net-Geräte kommen ab Werk oft mit Adressen aus <b>2.x.x.x</b> oder <b>10.x.x.x</b> und Maske 255.0.0.0. Viele Firmen nutzen eigene, feste Adresspläne.</p>',merke:'Gleiches Subnetz, keine doppelte IP.'},
+{h:'Ein Adressplan',b:'<p>Ein fester Plan spart Suchen. Jede Geräteart bekommt einen eigenen Bereich.</p>'+X3.grid([['🎛️','Pulte .1–.9'],['🛟','Backup .10–.19'],['📦','Nodes .20–.49'],['🖥️','Medienserver .50–.69'],['💻','Laptops .100–.149'],['🚫','Rest frei lassen']],'Beispiel für einen Adressplan im letzten Block der IP'),tip:'Den Adressplan ausdrucken und ans Pult kleben.'},
+{h:'Der richtige Switch',b:'<ul><li><b>Managed</b> mit IGMP-Snooping für sACN</li><li><b>VLANs</b> trennen Licht, Ton und Video auf derselben Hardware</li><li>Kupfer (Cat-Kabel) bis <b>100 m</b>, darüber <b>Glasfaser</b></li><li>Switch mit Netzteil-Redundanz oder USV</li></ul>'+X3.flow([['🎛️','FOH'],['🔆','Glasfaser'],['🔀','Bühnen-Switch'],['📦','Nodes']],'Lange Strecken vom FOH zur Bühne laufen über Glasfaser')},
+{h:'Redundanz',b:'<p>Fällt das Netz aus, darf die Show nicht sofort dunkel sein.</p>'+X3.grid([['🛟','Backup-Pult im Netz'],['🔁','Zweiter Netzweg'],['⏸️','Node hält letzten Zustand'],['🔋','USV für Switches']],'Bausteine für ein ausfallsicheres Lichtnetz',2),merke:'Hold Last Look: Der Node hält die letzten Werte, wenn das Signal fehlt.'},
+{h:'Universen dokumentieren',b:'<p>Jeder Node-Ausgang bekommt ein festes Universum. Kabel und Ports werden beschriftet. In den Plan gehört: Node, Port, Universum, angeschlossene Geräte, Adressbereich.</p>'+X3.steps(['Node 1 Port A: Universum 1, Frontlicht','Node 1 Port B: Universum 2, Moving Heads links','Node 2 Port A: Universum 3, Moving Heads rechts','Node 2 Port B: Universum 4, LED-Bars Backdrop'],'Beispiel einer Universumsliste')},
+{h:'Fehlersuche im Lichtnetz',b:X3.steps(['Link-LED am Port leuchtet?','Gerät per Ping erreichbar?','IP und Subnetz passen?','Universum richtig, Versatz 0 oder 1?','Gleiches Protokoll (Art-Net oder sACN)?','Node-Port als Ausgang eingestellt?'],'Von unten nach oben prüfen: erst Kabel, dann Netz, dann Einstellungen'),tip:'Ein Laptop mit sACN- oder Art-Net-Viewer zeigt, welche Universen wirklich im Netz sind.'}],
+Q:[
+{q:'Was muss für alle Geräte im Lichtnetz gelten?',a:['Eigene IP-Adresse im gleichen Subnetz','Alle haben dieselbe IP','Jedes Gerät braucht ein eigenes Subnetz','IP-Adressen sind egal'],e:'Doppelte IPs führen zu Ausfällen.'},
+{q:'Aus welchem Bereich stammen Art-Net-Werksadressen oft?',a:['2.x.x.x oder 10.x.x.x','127.0.0.1','8.8.8.8','255.255.255.255'],e:'Mit Maske 255.0.0.0.'},
+{q:'Bis zu welcher Länge reicht ein Cat-Netzwerkkabel?',a:['100 m','10 m','500 m','2 km'],e:'Darüber nimmt man Glasfaser.'},
+{q:'Wozu dienen VLANs?',a:['Sie trennen Netze auf derselben Hardware','Sie dimmen Licht','Sie verstärken WLAN','Sie ersetzen Kabel'],e:'Licht, Ton und Video bleiben getrennt.'},
+{q:'Was bedeutet „Hold Last Look“ an einem Node?',a:['Er hält bei Signalverlust die letzten Werte','Er schaltet alles aus','Er blinkt','Er speichert ein Foto'],e:'So bleibt die Bühne beleuchtet.'},
+{q:'Was gehört in eine Universumsliste?',a:['Node, Port, Universum und Geräte','Nur die Uhrzeit','Nur die Kabelfarbe','Die Gage der Band'],e:'So findet jeder schnell die richtige Leitung.'},
+{q:'Was prüfst du bei der Fehlersuche zuerst?',a:['Kabel und Link-LED','Die Farbe der Scheinwerfer','Die Showdatei','Das Wetter'],e:'Von unten nach oben: erst Physik, dann Einstellungen.'},
+{q:'Wofür ist ein Art-Net- oder sACN-Viewer nützlich?',a:['Er zeigt, welche Universen im Netz ankommen','Er misst Lux','Er druckt Pläne','Er ersetzt das Pult'],e:'So sieht man, ob Daten wirklich da sind.'}]}]});
+
+/* ================= Timecode & Showsteuerung ================= */
+X30NEW.push({id:'tcode',x:1,name:'Timecode & Showsteuerung',ic:'clock',col:'#0f766e',sub:'SMPTE, LTC, MTC, MIDI, OSC, sichere Abläufe',L:[
+{t:'SMPTE-Timecode',p:[
+{h:'Was ist Timecode?',b:'<p><b>Timecode</b> ist eine laufende Zeitangabe, die jedem einzelnen Bild (Frame) eine Adresse gibt: <b>Stunden : Minuten : Sekunden : Frames</b>. Licht, Video, Ton und Pyro lesen dieselbe Zeit und lösen ihre Cues exakt gleichzeitig aus.</p>'+X3.flow([['🎵','Playback'],['⏱️','Timecode'],['💡','Licht'],['🎬','Video']],'Eine Zeitquelle, alle Gewerke synchron'),merke:'Timecode = HH:MM:SS:FF.'},
+{h:'Bildraten',b:'<p>Wie viele Frames pro Sekunde gezählt werden, hängt vom Einsatz ab. Alle Geräte einer Show müssen <b>dieselbe Bildrate</b> nutzen.</p>'+X3.stats([['24','Kino'],['25','Europa (PAL)'],['29,97','USA, Drop Frame'],['30','USA, Musik']],'Gängige Bildraten in fps'),tip:'In Europa ist 25 fps der Normalfall. Steht irgendwo 30 fps, nachfragen!'},
+{h:'LTC: Timecode als Ton',b:'<p><b>LTC</b> (Linear Timecode) ist ein Audiosignal. Es klingt wie ein schrilles Modem-Kreischen und läuft über ganz normale Audiokabel oder eine Spur im Playback.</p>'+X3.dodont([['Direkter Weg, sauberer Pegel','Durch Kompressor oder Effekt'],['Eigene Spur im Playback','Auf die PA geben'],['Pegel vorher testen','Zu leise, zu laut übersteuert']],'LTC verträgt keine Bearbeitung'),merke:'LTC nie durch Effekte oder Kompressoren schicken.'},
+{h:'MTC: Timecode über MIDI',b:'<p><b>MTC</b> (MIDI Timecode) transportiert dieselbe Zeit als MIDI-Nachrichten, über MIDI-Kabel, USB oder Netzwerk-MIDI. Praktisch, wenn Rechner und Software direkt miteinander sprechen.</p>'+X3.cmp({t:'LTC',i:['Audiosignal','Audiokabel, XLR','robust über lange Wege']},{t:'MTC',i:['MIDI-Nachrichten','MIDI, USB, Netzwerk','gut zwischen Rechnern']},'Zwei Wege für dieselbe Zeit')},
+{h:'Chase und Freewheel',b:'<ul><li><b>Chase</b>: Der Empfänger folgt dem ankommenden Timecode, auch bei Sprüngen.</li><li><b>Freewheel</b>: Bei kurzen Aussetzern läuft der Empfänger einige Frames selbst weiter, statt sofort zu stoppen.</li></ul>'+X3.time([['00:00','Start'],['01:12','Aussetzer'],['01:13','läuft weiter'],['01:14','Signal da']],'Freewheel überbrückt kurze Lücken')},
+{h:'Typische Fallen',b:X3.steps(['Bildrate überall gleich einstellen','Show nicht bei 00:00:00:00 starten, sondern z. B. bei 01:00:00:00','Nur EINE Timecode-Quelle (Master)','Pegel und Kabel vor der Probe testen','Offset dokumentieren, wenn Geräte versetzt starten'],'Checkliste Timecode-Show'),tip:'Ein Start bei 01:00:00:00 verhindert, dass der Vorlauf vor Mitternacht „rückwärts“ auf 23:59 springt.'}],
+Q:[
+{q:'Wie ist SMPTE-Timecode aufgebaut?',a:['Stunden:Minuten:Sekunden:Frames','Tag:Monat:Jahr','Volt:Ampere:Watt','Kanal:Universum'],e:'Jeder Frame bekommt eine Adresse.'},
+{q:'Welche Bildrate ist in Europa üblich?',a:['25 fps','30 fps','29,97 fps','60 fps'],e:'25 fps passt zur europäischen Videonorm.'},
+{q:'Was ist LTC?',a:['Timecode als Audiosignal','Timecode über WLAN','Ein Lichtpult','Eine Kabelart'],e:'Linear Timecode läuft über Audiokabel.'},
+{q:'Warum darf LTC nicht durch einen Kompressor laufen?',a:['Das Signal wird verfälscht und nicht mehr gelesen','Es wird zu leise für die PA','Der Kompressor geht kaputt','Es wird sonst zu MTC'],e:'LTC braucht ein unbearbeitetes Signal.'},
+{q:'Worüber läuft MTC?',a:['Über MIDI, USB oder Netzwerk-MIDI','Nur über DMX','Über Strom','Über Glasfaser-Audio'],e:'MTC = MIDI Timecode.'},
+{q:'Was bedeutet „Freewheel“?',a:['Der Empfänger überbrückt kurze Aussetzer selbst','Der Empfänger stoppt sofort','Die Show startet neu','Das Playback läuft rückwärts'],e:'So führen kurze Lücken nicht zum Stopp.'},
+{q:'Warum startet man eine Timecode-Show oft bei 01:00:00:00?',a:['Damit der Vorlauf nicht unter null springt','Weil es Vorschrift ist','Weil Pulte nicht bei null starten','Wegen der GEMA'],e:'Vorlauf und Pre-Roll bleiben positiv.'},
+{q:'Wie viele Timecode-Quellen sollte eine Show haben?',a:['Eine (Master)','Für jedes Gewerk eine','Mindestens drei','Keine'],e:'Zwei Quellen führen zu Sprüngen und Chaos.'}]},
+{t:'MIDI und OSC',p:[
+{h:'MIDI kurz erklärt',b:'<p><b>MIDI</b> gibt es seit 1983. Es überträgt Befehle statt Ton: Note an, Programmwechsel, Regler.</p>'+X3.stats([['1983','erfunden'],['16','Kanäle'],['0–127','Wertebereich']],'MIDI in Zahlen'),merke:'MIDI überträgt Steuerbefehle, keinen Ton.'},
+{h:'Nachrichten, die du kennen solltest',b:'<ul><li><b>Note On / Off</b>: Taste gedrückt oder losgelassen</li><li><b>Program Change</b>: Szene oder Preset wechseln</li><li><b>Control Change</b>: Fader oder Drehregler, Wert 0–127</li><li><b>MIDI Show Control (MSC)</b>: GO, STOP, RESUME für Licht- und Showtechnik</li></ul>',tip:'Viele Lichtpulte lassen sich per MSC oder Note-Befehl „GO“ drücken.'},
+{h:'OSC',b:'<p><b>OSC</b> (Open Sound Control) schickt Befehle über das <b>Netzwerk</b>. Die Befehle sind lesbare Adressen, z. B. <b>/cue/12/go</b>. Werte können sehr fein sein, nicht nur 0–127.</p>'+X3.flow([['💻','QLab'],['📨','/cue/12/go'],['🎛️','Lichtpult']],'Ein OSC-Befehl startet einen Cue an einem anderen Gerät')},
+{h:'MIDI oder OSC?',b:X3.cmp({t:'MIDI',i:['Standard seit 1983','Werte 0–127','Kabel, USB, Netz','fast jedes Gerät kann es']},{t:'OSC',i:['läuft im Netzwerk','frei benennbare Adressen','feine Werte','Software wie QLab, Resolume']},'Beide steuern, OSC ist flexibler')},
+{h:'GO per Hand oder per Timecode?',b:'<p>Im <b>Theater</b> sagt die Inspizienz jeden Cue an, die Technik drückt GO. Bei Konzerten mit Click-Track und Playback läuft vieles <b>per Timecode</b>. Oft gibt es beides: feste Stellen per Timecode, flexible Stellen per Hand.</p>'+X3.cmp({t:'Manuell',i:['flexibel','reagiert auf Darsteller','braucht Ansagen']},{t:'Timecode',i:['exakt gleich jeden Abend','braucht festes Playback','wenig Spielraum']},'Zwei Arten, Cues auszulösen')},
+{h:'Master und Empfänger',b:'<p>Bei jeder Steuerung gilt: Es gibt <b>einen Master</b>, der den Takt vorgibt. Alle anderen Geräte sind Empfänger. Zwei Master gleichzeitig führen zu doppelten Cues oder Sprüngen.</p>',merke:'Ein Master, viele Empfänger.'}],
+Q:[
+{q:'Was überträgt MIDI?',a:['Steuerbefehle','Tonsignale in CD-Qualität','Strom','Videobilder'],e:'MIDI sagt Geräten, was sie tun sollen.'},
+{q:'Wie viele Kanäle hat MIDI?',a:['16','8','512','128'],e:'MIDI hat 16 Kanäle.'},
+{q:'Welchen Wertebereich hat ein MIDI-Control-Change?',a:['0 bis 127','0 bis 255','1 bis 512','0 bis 1000'],e:'7 Bit ergeben 128 Werte.'},
+{q:'Wofür steht MSC?',a:['MIDI Show Control','Main Sound Console','Multi Stage Cable','Media Server Cue'],e:'MSC kennt Befehle wie GO und STOP.'},
+{q:'Worüber läuft OSC?',a:['Über das Netzwerk','Nur über MIDI-Kabel','Über DMX','Über Funkmikrofone'],e:'OSC nutzt in der Regel UDP im Netzwerk.'},
+{q:'Was ist ein Beispiel für eine OSC-Adresse?',a:['/cue/12/go','C4 Note On','Universum 3','192.168.1.1:80'],e:'OSC-Adressen sind frei lesbar.'},
+{q:'Wer sagt im Theater die Cues an?',a:['Die Inspizienz','Der Kassierer','Die Garderobe','Die Band'],e:'Die Inspizienz koordiniert den Ablauf.'},
+{q:'Was passiert bei zwei Mastern gleichzeitig?',a:['Es kommt zu doppelten Cues oder Sprüngen','Die Show läuft doppelt so schnell','Nichts','Das Licht wird heller'],e:'Es darf nur einen Taktgeber geben.'}]},
+{t:'Show-Steuerung sicher betreiben',p:[
+{h:'Eigenes Show-Netz',b:'<p>Steuerdaten laufen in einem <b>eigenen Netzwerk</b> ohne Internet. Kein fremder Laptop, kein Gäste-WLAN, keine automatischen Updates.</p>'+X3.dodont([['Getrenntes Show-Netz','Show im Hotel-WLAN'],['Updates vor der Tour','Updates am Showtag'],['Feste IP-Adressen','Zufällige Adressen per DHCP']],'Regeln für das Show-Netz')},
+{h:'Redundanz',b:'<p>Wichtige Rechner laufen doppelt: Ein <b>Hauptsystem</b> und ein <b>Backup</b>, das alle Cues mitbekommt. Fällt das Hauptsystem aus, schaltet man um, möglichst ohne Unterbrechung.</p>'+X3.flow([['🖥️','Main'],['🔀','Umschalter'],['🖥️','Backup']],'Main und Backup laufen synchron'),merke:'Was die Show stoppen kann, gibt es zweimal.'},
+{h:'Ansagen und GO',b:X3.steps(['„Achtung Licht 12“ (Standby)','Technik bestätigt: „Licht 12 steht“','„Licht 12 … GO“','Cue läuft, nächster Standby'],'So läuft eine Cue-Ansage'),tip:'Erst bei „GO“ drücken, nie schon beim Standby.'},
+{h:'Proben mit Timecode',b:'<p>Beim Proben springt man an bestimmte Stellen, statt die ganze Show abzuspielen. Dafür braucht man eine <b>Liste mit Timecode-Positionen</b>, z. B. Song 3 = 01:14:20:00. Abschnitte lassen sich in einer Schleife wiederholen.</p>'},
+{h:'Gefährliches nie blind automatisch',b:'<p>Pyro, Flammen, Motoren und bewegte Bühnenteile dürfen nicht nur vom Timecode ausgelöst werden. Eine <b>verantwortliche Person</b> muss Sicht auf den Gefahrenbereich haben und freigeben, mit einem <b>Not-Halt</b> in Reichweite.</p>'+X3.flow([['⏱️','Timecode'],['👁️','Freigabe Mensch'],['🔥','Effekt']],'Der Mensch ist immer im Ablauf'),merke:'Bei Gefahr: Mensch gibt frei, Not-Halt bereit.'},
+{h:'Checkliste vor der Show',b:X3.grid([['🔌','Kabel & Netz'],['⏱️','Bildrate gleich'],['🖥️','Backup läuft'],['🔋','USV an'],['📋','Cue-Liste aktuell'],['🛑','Not-Halt getestet']],'Kurz vor dem Einlass prüfen')}],
+Q:[
+{q:'Warum gehört die Show-Steuerung in ein eigenes Netzwerk?',a:['Damit fremde Geräte und Updates nicht stören','Weil es billiger ist','Damit das Publikum mitspielen kann','Weil WLAN schneller ist'],e:'Ein getrenntes Netz ist stabil und sicher.'},
+{q:'Wann installiert man Software-Updates?',a:['Vor der Tour, mit Test','Am Showtag kurz vor Einlass','Während der Show','Nie testen'],e:'Updates können Fehler bringen.'},
+{q:'Was ist ein Backup-System?',a:['Ein zweites System, das alle Cues mitläuft','Ein Ersatzkabel','Ein USB-Stick','Ein Notausgang'],e:'Es übernimmt bei Ausfall.'},
+{q:'Wann drückt man bei einer Cue-Ansage auf GO?',a:['Erst beim Wort „GO“','Schon beim Standby','Wenn man Lust hat','Nach dem Applaus'],e:'Standby heißt nur: bereit machen.'},
+{q:'Wofür braucht man beim Proben eine Liste mit Timecode-Positionen?',a:['Um gezielt an Stellen zu springen','Um Strom zu sparen','Für die GEMA','Um die Lautstärke zu messen'],e:'So probt man einzelne Abschnitte.'},
+{q:'Was gilt für Pyro und Motoren in einer Timecode-Show?',a:['Eine Person mit Sicht gibt frei, Not-Halt bereit','Sie laufen nur per Timecode','Sie brauchen keine Aufsicht','Sie starten immer automatisch'],e:'Der Mensch bleibt im Ablauf.'},
+{q:'Was gehört in die Checkliste kurz vor Einlass?',a:['Bildrate, Backup, USV, Not-Halt','Nur die Garderobe','Die Ticketpreise','Das Catering'],e:'So startet die Show ohne Überraschung.'},
+{q:'Was bedeutet „Standby“ bei einer Ansage?',a:['Bereit machen, noch nicht auslösen','Sofort auslösen','Pause','Show beendet'],e:'Erst bei GO wird ausgelöst.'}]}]});
+
+/* ================= Mobile Stromversorgung ================= */
+X30NEW.push({id:'strom',x:1,name:'Mobile Stromversorgung',ic:'batt',col:'#b45309',sub:'Aggregate, Lastverteilung, Akkus und USV',L:[
+{t:'Stromaggregate',p:[
+{h:'Wann ein Aggregat?',b:X3.grid([['🌳','Open Air ohne Netz'],['🏟️','Zu wenig Hausstrom'],['🛟','Ersatz- und Notstrom'],['🚚','Kurze Einsätze, Promotion']],'Typische Einsätze für ein Aggregat',2)},
+{h:'kVA und kW',b:'<p>Aggregate werden in <b>kVA</b> (Scheinleistung) angegeben. Nutzbare Wirkleistung in kW ist kleiner: <b>P = S · cos φ</b>. Viele Aggregate rechnen mit cos φ = 0,8.</p>'+X3.stats([['100 kVA','Scheinleistung'],['× 0,8','cos φ'],['80 kW','Wirkleistung','#16a34a']],'Beispiel: 100-kVA-Aggregat'),merke:'kW = kVA · cos φ.'},
+{h:'Richtig dimensionieren',b:'<p>Zu klein: Überlast und Einbrüche beim Einschalten. Zu groß: Das Aggregat läuft im Teillastbetrieb, verbraucht viel Diesel für wenig Leistung und kann verrußen. Am wirtschaftlichsten läuft es im mittleren bis oberen Lastbereich.</p>'+X3.scale([['unter 30 %','Zu wenig Last','Viel Diesel pro kWh, Verrußen möglich','#d97706'],['ca. 60–80 %','Guter Bereich','Effizient, Reserve für Spitzen','#16a34a'],['über 90 %','Am Limit','Kaum Reserve für Einschaltströme','#e11d48']],'Last am Aggregat')},
+{h:'Schutzmaßnahmen',b:'<p>Welche Schutzmaßnahme gilt (z. B. Erdung, Potentialausgleich, Isolationsüberwachung), legt eine <b>Elektrofachkraft</b> fest. Endstromkreise bekommen einen <b>RCD mit 30 mA</b>.</p>'+X3.steps(['Elektrofachkraft legt Netzform und Schutz fest','Erdung und Potentialausgleich nach Vorgabe','RCD 30 mA in den Endstromkreisen','Täglich: Sichtprüfung und RCD-Prüftaste'],'Vor dem Einschalten'),tip:'Die meisten Fehler entstehen an Anschlussleitungen. Kabel kurz halten und kontrollieren.'},
+{h:'Aufstellen',b:X3.dodont([['Abgase weg von Publikum und Zelten','Neben dem Zelteingang'],['Auffangwanne, Feuerlöscher','Auf Rasen ohne Schutz'],['Absperrung und Lärmabstand','Frei zugänglich'],['Tanken im Stillstand','Tanken bei laufendem Motor']],'Aufstellort mit Verstand wählen')},
+{h:'Backup für Wichtiges',b:'<p>Fällt das Aggregat aus, ist alles dunkel. Pulte, Medienserver und Netzwerk hängen deshalb an einer <b>USV</b>. Bei großen Events steht oft ein <b>zweites Aggregat</b> bereit oder zwei laufen parallel.</p>',merke:'Wichtige Steuertechnik hängt an einer USV.'}],
+Q:[
+{q:'In welcher Einheit wird die Leistung eines Aggregats meist angegeben?',a:['kVA','kWh','Ah','dB'],e:'kVA ist die Scheinleistung.'},
+{q:'Wie viel Wirkleistung liefert ein 100-kVA-Aggregat bei cos φ = 0,8?',a:['80 kW','100 kW','125 kW','8 kW'],e:'100 kVA · 0,8 = 80 kW.'},
+{q:'Was passiert, wenn ein Aggregat dauerhaft mit sehr wenig Last läuft?',a:['Es verbraucht viel Diesel pro kWh und kann verrußen','Es wird kälter und spart Diesel','Es liefert mehr Leistung','Nichts'],e:'Teillast ist unwirtschaftlich.'},
+{q:'Wer legt die Schutzmaßnahme beim Aggregat fest?',a:['Eine Elektrofachkraft','Der Caterer','Die Band','Der Veranstalter ohne Fachwissen'],e:'Das ist Sache der Elektrofachkraft.'},
+{q:'Welchen Bemessungsfehlerstrom hat der RCD für Endstromkreise?',a:['30 mA','300 mA','3 A','30 A'],e:'30 mA schützen Personen.'},
+{q:'Was prüfst du täglich vor dem Betrieb?',a:['Sichtprüfung und RCD-Prüftaste','Den Ölpreis','Nur die Farbe','Nichts'],e:'Kurzer Check, große Wirkung.'},
+{q:'Wo darf ein Aggregat NICHT stehen?',a:['Direkt am Zelteingang','Abgesperrt mit Abstand','Auf einer Auffangwanne','Mit Feuerlöscher daneben'],e:'Abgase gehören weg von Menschen.'},
+{q:'Woran hängen Pulte und Medienserver zur Sicherheit?',a:['An einer USV','An einem Dimmer','An der Lichterkette','An gar nichts'],e:'Die USV überbrückt Ausfälle.'}]},
+{t:'Lasten verteilen',p:[
+{h:'Drei Phasen gleichmäßig',b:'<p>Bei Drehstrom sollen <b>L1, L2 und L3 möglichst gleich belastet</b> sein. Ungleiche Last (Schieflast) belastet den Neutralleiter und das Aggregat regelt schlechter.</p>'+X3.bars([['L1',28,'28 A','#7c3aed'],['L2',30,'30 A','#e11d48'],['L3',27,'27 A','#0e7490']],'Gut verteilt: alle Phasen ähnlich',40),merke:'Phasen gleichmäßig belasten.'},
+{h:'Ton und Licht trennen',b:'<p>Die Tonanlage bekommt eigene Stromkreise, getrennt von Licht und Motoren. Dimmer, Netzteile und Motoren erzeugen Störungen, die man sonst als <b>Brummen oder Sirren</b> hört.</p>'+X3.grid([['🔊','Ton: eigener Verteiler'],['💡','Licht: eigene Kreise'],['⛓️','Motoren: eigene Kreise'],['🍳','Catering: getrennt']],'Getrennte Kreise je Gewerk',2)},
+{h:'Einschaltströme',b:'<p>Beim Einschalten ziehen Endstufen, LED-Netzteile und Motoren kurz einen viel höheren Strom. Schaltet man alles gleichzeitig ein, fliegt die Sicherung. Darum: <b>gestaffelt einschalten</b>, z. B. mit einem <b>Power-Sequencer</b>.</p>'+X3.time([['1','Pulte, Netz'],['2','Processing'],['3','Endstufen'],['4','Licht']],'Einschalten in Stufen, Ausschalten umgekehrt')},
+{h:'Leistungsbilanz',b:X3.steps(['Alle Verbraucher mit Leistung auflisten','Pro Gewerk addieren','Gleichzeitigkeit abschätzen (nicht alles läuft auf Vollast)','Auf drei Phasen verteilen','Reserve einplanen, z. B. 20 %'],'So entsteht eine Leistungsbilanz'),tip:'Die Leistungsbilanz entscheidet, welches Aggregat oder welcher Anschluss bestellt wird.'},
+{h:'Messen statt raten',b:'<p>Mit einem <b>Zangenstrommessgerät</b> misst du den Strom jeder Phase während der Probe. Große Verteiler zeigen Strom und Spannung oft direkt an. Zeigt eine Phase deutlich mehr, verteilst du um.</p>'},
+{h:'Kabeltrommeln',b:'<p>Aufgerollte Leitungen können die Wärme nicht abgeben. Bei großer Last wird die Trommel heiß, im schlimmsten Fall schmilzt die Isolierung. <b>Kabeltrommeln immer ganz abrollen</b>, wenn viel Strom fließt.</p>'+X3.dodont([['Trommel ganz abgerollt','Volle Trommel unter Last'],['Querschnitt passend zur Last','Dünnes Kabel an großem Verbraucher']],'Wärme muss weg können'),merke:'Kabeltrommel unter Last: ganz abrollen.'}],
+Q:[
+{q:'Was ist Schieflast?',a:['Die drei Phasen sind ungleich belastet','Ein schräg stehendes Aggregat','Zu viel Licht links','Ein gekipptes Podest'],e:'Schieflast belastet den Neutralleiter.'},
+{q:'Warum bekommt die Tonanlage eigene Stromkreise?',a:['Damit Störungen von Dimmern und Motoren kein Brummen erzeugen','Weil Ton mehr Strom braucht als alles andere','Wegen der GEMA','Aus Gewohnheit'],e:'Getrennte Kreise halten den Ton sauber.'},
+{q:'Was hilft gegen hohe Einschaltströme?',a:['Gestaffeltes Einschalten, z. B. mit Power-Sequencer','Alles gleichzeitig einschalten','Dünnere Kabel','Sicherungen überbrücken'],e:'So bleiben die Spitzen klein.'},
+{q:'In welcher Reihenfolge schaltet man eine Tonanlage ein?',a:['Erst Pulte und Processing, zuletzt Endstufen','Erst Endstufen, dann Pult','Alles gleichzeitig','Egal'],e:'Ausschalten in umgekehrter Reihenfolge.'},
+{q:'Was ist der erste Schritt einer Leistungsbilanz?',a:['Alle Verbraucher mit Leistung auflisten','Das Aggregat bestellen','Die Phasen messen','Die Show starten'],e:'Ohne Liste keine Planung.'},
+{q:'Womit misst du den Strom einer Phase im Betrieb?',a:['Mit einem Zangenstrommessgerät','Mit einem Lichtmesser','Mit einem Zollstock','Mit einem Pegelmesser'],e:'Die Zange misst ohne Auftrennen.'},
+{q:'Warum rollt man Kabeltrommeln unter Last ganz ab?',a:['Damit die Wärme abgegeben werden kann','Damit sie schöner aussehen','Damit das Kabel länger wird','Wegen der Farbe'],e:'Sonst droht Überhitzung.'},
+{q:'Welche Reserve ist bei der Leistungsbilanz sinnvoll?',a:['Etwa 20 %','0 %','200 %','Keine Reserve nötig'],e:'Reserve deckt Spitzen und Erweiterungen.'}]},
+{t:'Akkus, Speicher und USV',p:[
+{h:'USV',b:'<p>Eine <b>USV</b> (unterbrechungsfreie Stromversorgung) überbrückt Netzausfälle mit Akkus. Sie hält Pulte, Rechner und Switches am Leben, bis der Strom zurück ist oder sauber heruntergefahren wurde.</p>'+X3.cmp({t:'Online-USV',i:['Gerät hängt immer am Wechselrichter','keine Umschaltzeit','teurer, wärmer']},{t:'Line-Interactive',i:['schaltet bei Ausfall um','kurze Umschaltzeit','günstiger']},'Zwei verbreitete USV-Typen')},
+{h:'Batteriespeicher auf Events',b:'<p>Große mobile <b>Batteriespeicher</b> arbeiten mit dem Aggregat zusammen: Das Aggregat lädt den Speicher und läuft dabei im guten Lastbereich. Nachts oder bei wenig Last versorgt der Speicher allein. Lastspitzen fängt der Speicher ab.</p>'+X3.flow([['⛽','Aggregat'],['🔋','Speicher'],['🎪','Verbraucher']],'Hybrid: weniger Laufzeit, weniger Diesel, leiser')},
+{h:'Laufzeit berechnen',b:'<p>Energie im Akku: <b>Wh = V · Ah</b>. Laufzeit grob: <b>t = Wh : W</b>. In der Praxis gehen durch Wechselrichter und Reserve etwa 10–20 % ab.</p>'+X3.stats([['1.200 Wh','Speicher'],['300 W','Last'],['≈ 4 h','Laufzeit','#16a34a']],'1.200 Wh : 300 W = 4 h (ohne Verluste)'),merke:'Laufzeit = Energie : Leistung.'},
+{h:'Lithium-Akkus sicher nutzen',b:X3.dodont([['Laden unter Aufsicht','Über Nacht unbeaufsichtigt'],['Beschädigte Akkus aussortieren','Aufgeblähte Akkus weiter nutzen'],['Lagern bei ca. 50 % Ladung','Voll geladen monatelang lagern'],['Nicht in Sonne oder Hitze','Im heißen Auto liegen lassen']],'Lithium-Akkus können brennen'),tip:'Funkmikros, Taschenlampen, Akku-Scheinwerfer: alles Lithium. Ladeplatz feuerfest und mit Abstand einrichten.'},
+{h:'Akkus im Flugzeug',b:'<p>Lithium-Akkus sind <b>Gefahrgut</b>. Ersatzakkus und Powerbanks gehören ins <b>Handgepäck</b>, nie in den Koffer.</p>'+X3.scale([['bis 100 Wh','Erlaubt','Im Handgepäck, Pole geschützt','#16a34a'],['100–160 Wh','Mit Zustimmung','Airline muss zustimmen, begrenzte Anzahl','#d97706'],['über 160 Wh','Nicht als Gepäck','Nur als Fracht nach Gefahrgutrecht','#e11d48']],'Grobe Regeln für Passagiere, die Airline entscheidet im Einzelfall')},
+{h:'Solar auf Events',b:'<p>Mobile <b>Solarmodule</b> liefern im Vergleich zum Bedarf einer großen Bühne wenig Leistung. Für kleine Bühnen, Infostände, Ladestationen oder als Ergänzung zum Speicher sind sie aber sinnvoll.</p>',merke:'Solar ergänzt, ersetzt aber selten die Großbühnen-Versorgung.'}],
+Q:[
+{q:'Wofür steht USV?',a:['Unterbrechungsfreie Stromversorgung','Universelle Stromverteilung','Unter-Spannungs-Verteiler','Ultra-Schnell-Verbindung'],e:'Sie überbrückt Stromausfälle.'},
+{q:'Was ist der Vorteil einer Online-USV?',a:['Keine Umschaltzeit','Sie ist am billigsten','Sie braucht keinen Akku','Sie ist kleiner'],e:'Das Gerät hängt immer am Wechselrichter.'},
+{q:'Was bringt ein Batteriespeicher zusammen mit dem Aggregat?',a:['Weniger Laufzeit und Diesel, Lastspitzen werden abgefangen','Mehr Lärm','Mehr Abgase','Gar nichts'],e:'Das Aggregat läuft nur, wenn es effizient ist.'},
+{q:'Wie berechnest du die Energie eines Akkus in Wh?',a:['Spannung mal Kapazität (V · Ah)','Spannung durch Strom','Watt mal Ohm','Ampere plus Volt'],e:'Wh = V · Ah.'},
+{q:'Wie lange läuft ein 1.200-Wh-Speicher grob mit 300 W Last?',a:['Etwa 4 Stunden','Etwa 40 Minuten','Etwa 12 Stunden','Etwa 30 Stunden'],e:'1.200 : 300 = 4.'},
+{q:'Wie lagert man Lithium-Akkus länger?',a:['Bei etwa 50 % Ladung, kühl','Voll geladen in der Sonne','Komplett leer im Auto','Im Wasser'],e:'Teilladung schont den Akku.'},
+{q:'Wohin gehören Powerbanks im Flugzeug?',a:['Ins Handgepäck','In den aufgegebenen Koffer','Ins Instrument-Case im Frachtraum','Egal'],e:'Ersatzakkus gehören nie ins aufgegebene Gepäck.'},
+{q:'Ab welcher Größe darf ein Akku nicht mehr als Passagiergepäck mit?',a:['Über 160 Wh','Über 10 Wh','Über 50 Wh','Gar keine Grenze'],e:'Darüber nur als Gefahrgut-Fracht.'}]}]});
+
+/* ================= Open Air & Wetter ================= */
+X30NEW.push({id:'wetter',x:1,name:'Open Air & Wetter',ic:'wind',col:'#0284c7',sub:'Wind, Gewitter, Regen und Hitze',L:[
+{t:'Wind',p:[
+{h:'Warum Wind so gefährlich ist',b:'<p>Der Winddruck steigt mit dem <b>Quadrat</b> der Windgeschwindigkeit. Doppelt so viel Wind heißt <b>viermal</b> so viel Kraft. Planen, Banner und LED-Wände wirken wie Segel.</p>'+X3.bars([['36 km/h',1,'1-fache Kraft'],['54 km/h',2.25,'2,25-fach'],['72 km/h',4,'4-fache Kraft','#e11d48']],'Kraft auf eine Fläche bei steigendem Wind',4.6),merke:'Doppelte Windgeschwindigkeit = vierfache Kraft.'},
+{h:'Die Beaufort-Skala',b:X3.scale([['Bft 0–3','bis 19 km/h','Leichter Wind, Blätter bewegen sich','#16a34a'],['Bft 4–5','20–38 km/h','Zweige bewegen sich, Staub fliegt','#65a30d'],['Bft 6–7','39–61 km/h','Starker bis steifer Wind, große Äste bewegen sich','#d97706'],['Bft 8+','ab 62 km/h','Stürmisch, Zweige brechen ab','#e11d48']],'Windstärken nach Beaufort, mittlere Geschwindigkeit')},
+{h:'Grenzwerte stehen in der Statik',b:'<p>Jede Bühne, jedes Dach und jeder Traversenturm hat eine <b>statische Berechnung</b> mit einer maximal zulässigen Windgeschwindigkeit. Diese Werte stehen in der Statik oder Betriebsanleitung. Sie gelten mit und ohne Planen unterschiedlich.</p>',tip:'Werte nie schätzen. Die Statik liegt bei jeder Abnahme vor, frag nach den Windgrenzen.'},
+{h:'Ein Stufenplan',b:'<p>Im Sicherheitskonzept steht vorher, was bei welchem Wind passiert. Die Werte kommen aus der Statik, hier ein Beispiel für den Ablauf:</p>'+X3.scale([['Stufe 1','Beobachten','Windmessung im Blick, Team informiert','#16a34a'],['Stufe 2','Fläche reduzieren','Banner und Planen runter, LED-Wand ablassen','#d97706'],['Stufe 3','Bereiche räumen','Bühne und Gefahrenzonen frei machen','#ea580c'],['Stufe 4','Abbruch','Show stoppen, Publikum lenken oder räumen','#e11d48']],'Je höher die Stufe, desto mehr wird abgebaut oder geräumt'),merke:'Maßnahmen und Grenzwerte werden vorher festgelegt, nicht erst im Sturm.'},
+{h:'Richtig messen',b:'<p>Ein <b>Windmesser (Anemometer)</b> sitzt möglichst am höchsten Punkt, z. B. auf dem Bühnendach. Entscheidend sind die <b>Böen</b>, nicht nur der Mittelwert. Dazu kommen Warnungen vom Wetterdienst und eine Wetter-App mit Radar.</p>'+X3.grid([['🌬️','Anemometer oben'],['📈','Böen beachten'],['📲','Unwetter­warnungen'],['📝','Werte protokollieren']],'Messen und dokumentieren',2)},
+{h:'Wer entscheidet?',b:'<p>Wer Maßnahmen auslöst, steht im <b>Sicherheitskonzept</b>, meist Veranstaltungsleitung zusammen mit den Verantwortlichen für Veranstaltungstechnik. Die Technik meldet Messwerte und setzt die Maßnahmen um.</p>',merke:'Zuständigkeiten vorher klären.'}],
+Q:[
+{q:'Wie ändert sich die Windkraft, wenn sich die Windgeschwindigkeit verdoppelt?',a:['Sie wird viermal so groß','Sie verdoppelt sich','Sie bleibt gleich','Sie halbiert sich'],e:'Der Winddruck wächst mit dem Quadrat.'},
+{q:'Welche Beaufort-Stufen gelten als starker bis steifer Wind?',a:['Bft 6–7','Bft 0–1','Bft 2–3','Bft 12'],e:'Etwa 39 bis 61 km/h.'},
+{q:'Wo findest du die maximal zulässige Windgeschwindigkeit einer Bühne?',a:['In der Statik oder Betriebsanleitung','Im Rider der Band','Auf dem Ticket','Nirgends, man schätzt'],e:'Die Werte sind berechnet, nicht geschätzt.'},
+{q:'Was ist eine typische Maßnahme bei steigendem Wind?',a:['Banner und Planen abnehmen','Mehr Banner aufhängen','Lautstärke erhöhen','Nichts tun'],e:'Weniger Fläche, weniger Kraft.'},
+{q:'Wo sollte der Windmesser sitzen?',a:['Möglichst am höchsten Punkt, z. B. auf dem Dach','Im Technikzelt','Am Boden hinter der Bühne','In der Garderobe'],e:'Oben weht es stärker.'},
+{q:'Worauf kommt es bei der Windmessung besonders an?',a:['Auf die Böen','Nur auf den Tagesmittelwert','Auf die Temperatur','Auf die Uhrzeit'],e:'Böen erzeugen Spitzenlasten.'},
+{q:'Wo ist festgelegt, wer bei Wind Maßnahmen auslöst?',a:['Im Sicherheitskonzept','Im Arbeitsvertrag','Auf dem Lieferschein','Im Mischpult'],e:'Zuständigkeiten werden vorher geklärt.'},
+{q:'Warum wirken LED-Wände bei Wind kritisch?',a:['Sie sind große, geschlossene Flächen wie Segel','Sie werden zu hell','Sie brauchen viel Strom','Sie sind zu leicht'],e:'Große Flächen nehmen viel Windlast auf.'}]},
+{t:'Gewitter',p:[
+{h:'Wo Blitze einschlagen',b:'<p>Blitze treffen bevorzugt <b>hohe, leitfähige Punkte</b>: Masten, Traversentürme, Bäume, Bühnendächer. Gefährlich ist auch die Umgebung: <b>Schrittspannung</b> im Boden und <b>Berührungsspannung</b> an Metallteilen.</p>'+X3.grid([['🗼','Masten und Türme'],['🌳','Einzelne Bäume'],['🎪','Metallbühnen'],['⚡','Boden rund um den Einschlag']],'Gefahrenstellen',2)},
+{h:'Die 30-Sekunden-Faustregel',b:'<p>Schall läuft etwa 1 km in 3 Sekunden. Zähle die Sekunden zwischen Blitz und Donner und teile durch 3, dann hast du die Entfernung in km.</p>'+X3.stats([['3 s','≈ 1 km'],['15 s','≈ 5 km','#d97706'],['30 s','≈ 10 km: Schutz suchen','#e11d48']],'Blitz-Donner-Abstand'),merke:'Unter 30 Sekunden: Schutz suchen. Weiter erst 30 Minuten nach dem letzten Donner.'},
+{h:'Abstände halten',b:'<p>Der VDE empfiehlt Mindestabstände, um Überschläge zu vermeiden:</p>'+X3.stats([['1 m','zu Metallbühnen und Zelten mit vielen Ableitungen'],['3 m','zu einzelnen Masten und Bäumen','#e11d48']],'Abstand bei Gewitter'),tip:'Die Durchsage bittet das Publikum, Abstand zu Masten, Bäumen und Metall zu halten und Wiesenflächen zu verlassen.'},
+{h:'Ablauf bei Gewitter',b:X3.steps(['Wetter dauerhaft beobachten, Warndienst oder Meteorologe','Vorwarnung an alle Gewerke','Arbeiten in der Höhe sofort beenden','Durchsage ans Publikum, Schutzbereiche öffnen','Show unterbrechen, Außenbereiche räumen'],'Rechtzeitig handeln')},
+{h:'Nach dem Gewitter',b:'<p>Hat es eingeschlagen, werden <b>Traversen, Anschlagmittel und Ableitungen geprüft</b>, bevor es weitergeht. Nasse Technik wird kontrolliert und erst trocken wieder eingeschaltet.</p>',merke:'Nach Einschlag: erst prüfen, dann weiter.'},
+{h:'So nicht',b:X3.dodont([['Runter von Traverse und Leiter','Weiter auf dem Turm arbeiten'],['Schutz in Gebäude oder Fahrzeug','Unter den Baum stellen'],['Füße zusammen, Abstand zu anderen','Gruppen dicht nebeneinander']],'Verhalten bei Gewitter')}],
+Q:[
+{q:'Wie weit ist ein Gewitter entfernt, wenn zwischen Blitz und Donner 15 Sekunden liegen?',a:['Etwa 5 km','Etwa 15 km','Etwa 1 km','Etwa 50 km'],e:'15 : 3 = 5 km.'},
+{q:'Ab welchem Blitz-Donner-Abstand sollte man Schutz suchen?',a:['Unter 30 Sekunden','Unter 3 Minuten','Erst wenn es regnet','Erst beim Einschlag'],e:'30 Sekunden entsprechen etwa 10 km.'},
+{q:'Wann darf man laut Faustregel wieder raus?',a:['30 Minuten nach dem letzten Donner','Sofort nach dem Regen','Nach 5 Minuten','Am nächsten Tag'],e:'Gewitter können zurückkommen.'},
+{q:'Welchen Abstand empfiehlt der VDE zu einzelnen Masten oder Bäumen?',a:['3 m','10 cm','30 cm','Kein Abstand nötig'],e:'So vermeidet man Überschläge.'},
+{q:'Was ist Schrittspannung?',a:['Spannung im Boden zwischen beiden Füßen nahe einem Einschlag','Spannung im Mikrofon','Netzspannung am Aggregat','Spannung in der Traverse beim Heben'],e:'Darum Füße zusammen.'},
+{q:'Was tust du bei Gewitter auf einer Traverse?',a:['Sofort runter','Schnell fertig arbeiten','Oben warten','Den Helm abnehmen'],e:'Hohe Metallteile ziehen Blitze an.'},
+{q:'Was passiert nach einem Blitzeinschlag in die Bühne?',a:['Traversen, Anschlagmittel und Ableitungen werden geprüft','Es geht sofort weiter','Man schaltet nur das Licht neu ein','Nichts'],e:'Teile können beschädigt sein.'},
+{q:'Wo ist man bei Gewitter gut geschützt?',a:['In Gebäuden mit Blitzschutz oder Fahrzeugen','Unter einem einzelnen Baum','Auf dem Bühnendach','Auf der freien Wiese'],e:'Diese wirken wie ein Faradayscher Käfig.'}]},
+{t:'Regen, Hitze und Kälte',p:[
+{h:'IP-Schutzarten',b:'<p>Der <b>IP-Code</b> zeigt, wie gut ein Gerät geschützt ist. Die erste Ziffer steht für Fremdkörper und Staub, die zweite für Wasser.</p>'+X3.scale([['IP20','Nur innen','Fingerschutz, kein Wasserschutz','#e11d48'],['IP44','Spritzwasser','Spritzwasser von allen Seiten','#d97706'],['IP65','Strahlwasser','Staubdicht, Wasserstrahl','#16a34a'],['IP67','Untertauchen','Staubdicht, kurz unter Wasser','#0284c7']],'Die zweite Ziffer ist der Wasserschutz'),merke:'Draußen mindestens IP44, besser IP65.'},
+{h:'Strom und Wasser',b:X3.dodont([['Steckverbindungen hochlegen','Stecker in der Pfütze'],['CEE mit Klappdeckel, Verteiler IP-geschützt','Haushalts-Mehrfachstecker draußen'],['RCD 30 mA vor allem','Ohne Fehlerstromschutz']],'Wasser und Strom sicher trennen'),tip:'Paletten oder Kabelbrücken halten Verteiler und Verbinder aus dem Wasser.'},
+{h:'Kondenswasser',b:'<p>Kommt kalte Technik in einen warmen Raum, beschlägt sie innen. Schaltet man sie sofort ein, drohen Kurzschlüsse. Geräte erst <b>auf Raumtemperatur kommen lassen</b>, Cases zu, langsam aufwärmen.</p>',merke:'Kalt rein: erst warm werden lassen, dann einschalten.'},
+{h:'Sonne und Hitze',b:'<p>Fällt <b>Sonnenlicht</b> in die Optik eines Moving Heads, bündelt die Linse es wie eine Lupe. Das kann Farbräder, Gobos oder Displays zerstören. Pulte und Laptops überhitzen in praller Sonne.</p>'+X3.grid([['☀️','Optik nicht in die Sonne'],['⛱️','Pult abschatten'],['🌀','Lüfter frei halten'],['🌡️','Temperatur im Blick']],'Technik vor Hitze schützen',2)},
+{h:'Menschen schützen',b:X3.grid([['💧','Viel trinken'],['🧢','Kopf- und Sonnen­schutz'],['⏸️','Pausen im Schatten'],['🧤','Bei Kälte Handschuhe'],['🧥','Wetterfeste Kleidung'],['🆘','Hitzschlag ernst nehmen']],'Arbeitsschutz bei Wetter'),tip:'Kopfschmerz, Übelkeit, Verwirrtheit in der Hitze: sofort Schatten, kühlen, Hilfe holen.'},
+{h:'Wetterschutz-Kit',b:X3.grid([['🧱','Paletten'],['🛡️','Rain Covers'],['👜','Sandsäcke'],['🧻','Handtücher'],['🎒','Planen und Folie'],['📲','Wetter-App']],'Gehört bei Open Air in jeden Truck')}],
+Q:[
+{q:'Wofür steht die zweite Ziffer im IP-Code?',a:['Schutz gegen Wasser','Schutz gegen Diebstahl','Die Leistung','Die Farbe'],e:'Die erste steht für Fremdkörper, die zweite für Wasser.'},
+{q:'Welche Schutzart hält Strahlwasser aus und ist staubdicht?',a:['IP65','IP20','IP40','IP00'],e:'6 = staubdicht, 5 = Strahlwasser.'},
+{q:'Welche Schutzart ist nur für innen geeignet?',a:['IP20','IP65','IP67','IP44'],e:'IP20 bietet keinen Wasserschutz.'},
+{q:'Wie schützt du Steckverbindungen bei Regen?',a:['Hochlegen, z. B. auf Paletten','In die Pfütze legen','Mit Gaffa umwickeln und liegen lassen','Gar nicht'],e:'Verbinder gehören aus dem Wasser.'},
+{q:'Was tust du mit kalter Technik im warmen Raum?',a:['Erst auf Raumtemperatur kommen lassen','Sofort einschalten','Mit dem Föhn trocknen','In den Kühlschrank stellen'],e:'Sonst drohen Kondenswasser und Kurzschluss.'},
+{q:'Warum darf Sonne nicht in die Optik eines Moving Heads fallen?',a:['Die Linse bündelt das Licht und kann Teile verbrennen','Der Scheinwerfer wird heller','Die Farbe wird schöner','Das ist egal'],e:'Wie eine Lupe.'},
+{q:'Was ist ein Warnzeichen für Hitzschlag?',a:['Kopfschmerz, Übelkeit, Verwirrtheit','Gute Laune','Kalte Hände','Hunger'],e:'Dann sofort kühlen und Hilfe holen.'},
+{q:'Welche Schutzart ist für draußen mindestens sinnvoll?',a:['IP44','IP20','IP10','IP00'],e:'Spritzwasserschutz ist das Minimum.'}]}]});
+
+/* ================= Bühnenmaschinerie ================= */
+const X3CW=x3fig(`<path d="M20 14H320" stroke="var(--ink)" stroke-width="6"/><circle cx="80" cy="26" r="11" fill="var(--soft)" stroke="var(--ink)" stroke-width="3"/><circle cx="260" cy="26" r="11" fill="var(--soft)" stroke="var(--ink)" stroke-width="3"/><path d="M80 37V120M91 26H249M260 37V70" stroke="var(--mute)" stroke-width="2.5"/><rect x="20" y="120" width="120" height="8" rx="3" fill="var(--lila)"/><rect x="30" y="128" width="100" height="40" fill="var(--soft)" stroke="var(--lila)" stroke-width="2"/>${x3t(80,153,'Last (Prospekt)',{s:12,w:700})}<rect x="240" y="70" width="40" height="60" rx="4" fill="#475569"/>${[0,1,2,3].map(i=>`<path d="M244 ${80+i*13}h32" stroke="#94a3b8" stroke-width="5"/>`).join('')}${x3t(232,104,'Gegen­gewicht',{s:12,w:800,a:'end',m:8})}<path d="M300 37V170" stroke="#d97706" stroke-width="3" stroke-dasharray="5 4"/>${x3t(300,184,'Handleine',{s:11,w:700,c:'#b45309'})}${x3t(170,10,'Rollenboden',{s:10,w:800,c:'#fff'})}`,190,'Handkonterzug: Last und Gegengewicht halten sich die Waage');
+X30NEW.push({id:'bmasch',x:1,name:'Bühnenmaschinerie',ic:'hoist',col:'#7c2d12',sub:'Bühnenhaus, Züge, Schutzvorhang, Theaterpraxis',L:[
+{t:'Das Bühnenhaus',p:[
+{h:'Aufbau eines Theaters',b:'<p>Hinter der <b>Bühnenöffnung</b> (Portal) liegt die <b>Hauptbühne</b>, daneben Seiten- und Hinterbühnen. Über der Bühne ist die <b>Oberbühne</b> mit dem Schnürboden, darunter die <b>Unterbühne</b>.</p>'+X3.grid([['🎭','Zuschauerraum'],['🖼️','Portal'],['⬛','Hauptbühne'],['↔️','Seiten­bühnen'],['⬆️','Oberbühne'],['⬇️','Unterbühne']],'Die Bereiche eines Bühnenhauses')},
+{h:'Was ist eine Großbühne?',b:'<p>Nach der Muster-Versammlungsstättenverordnung ist eine Bühne eine <b>Großbühne</b>, wenn mindestens eins zutrifft:</p>'+X3.steps(['Szenenfläche hinter der Bühnenöffnung über 200 m²','Oberbühne mehr als 2,5 m über der Bühnenöffnung','Es gibt eine Unterbühne'],'Ein Punkt reicht'),merke:'Großbühnen brauchen z. B. Schutzvorhang und Sprühwasserlöschanlage.'},
+{h:'Der Schutzvorhang',b:'<p>Großbühnen trennt ein <b>Schutzvorhang</b> („Eiserner Vorhang“) vom Zuschauerraum, damit ein Feuer nicht übergreift.</p>'+X3.stats([['≤ 30 s','Schließzeit'],['450 Pa','Druck in beide Richtungen'],['2×','Auslösestellen von Hand']],'Anforderungen laut MVStättVO'),tip:'Er schließt durch sein Eigengewicht. In seiner Schließlinie darf NIE etwas stehen oder liegen.'},
+{h:'Obermaschinerie',b:'<ul><li><b>Schnürboden</b>: Rollenboden ganz oben, hier hängen die Seilrollen</li><li><b>Arbeitsgalerien</b>: Stege an den Seiten für die Bedienung</li><li><b>Ladegalerie</b>: hier werden Gegengewichte geladen</li><li><b>Prospektzüge</b>: lange Stangen für Prospekte, Licht und Deko</li><li><b>Punktzüge</b>: einzelne Seile für punktgenaue Lasten</li></ul>'},
+{h:'Untermaschinerie',b:X3.grid([['⏬','Versenkung'],['⏫','Hubpodium'],['🔄','Drehbühne'],['🛞','Bühnenwagen']],'Bewegliche Teile im Bühnenboden',2),merke:'Offene Versenkungen sind Absturzstellen: immer sichern.'},
+{h:'Theater-Wörter',b:'<ul><li><b>Rampe</b>: vordere Bühnenkante</li><li><b>Gasse</b>: Seitenzugang zwischen den Seitenteilen</li><li><b>Prospekt</b>: großer gemalter Hintergrund</li><li><b>Soffitte</b>: horizontaler Stoffstreifen, verdeckt die Oberbühne</li><li><b>Inspizienz</b>: steuert den Ablauf und sagt Cues an</li></ul>'}],
+Q:[
+{q:'Was ist die Rampe?',a:['Die vordere Bühnenkante','Eine Rollstuhlauffahrt','Der Schnürboden','Ein Lichtpult'],e:'Die Rampe trennt Bühne und Zuschauerraum.'},
+{q:'Ab welcher Szenenfläche ist eine Bühne eine Großbühne?',a:['Über 200 m²','Über 50 m²','Über 20 m²','Über 1.000 m²'],e:'Oder mit Oberbühne über 2,5 m bzw. mit Unterbühne.'},
+{q:'Wie lange darf der Schutzvorhang zum Schließen brauchen?',a:['Höchstens 30 Sekunden','Höchstens 5 Minuten','Genau 2 Sekunden','Beliebig lange'],e:'So steht es in der MVStättVO.'},
+{q:'Wodurch schließt der Schutzvorhang?',a:['Durch sein Eigengewicht','Nur per Motor mit Strom','Per Hand gezogen','Durch Wind'],e:'So funktioniert er auch bei Stromausfall.'},
+{q:'Was ist die Ladegalerie?',a:['Der Ort, an dem Gegengewichte geladen werden','Das Lager für Kostüme','Die Kasse','Die Unterbühne'],e:'Sie liegt hoch an der Bühnenseite.'},
+{q:'Was ist eine Soffitte?',a:['Ein horizontaler Stoffstreifen, der die Oberbühne verdeckt','Ein Scheinwerfer','Ein Bühnenwagen','Eine Versenkung'],e:'Soffitten kaschieren den Blick nach oben.'},
+{q:'Was gehört zur Untermaschinerie?',a:['Versenkungen und Hubpodien','Prospektzüge','Der Schnürboden','Die Arbeitsgalerie'],e:'Sie liegt unter dem Bühnenboden.'},
+{q:'Was darf in der Schließlinie des Schutzvorhangs stehen?',a:['Nichts','Monitorboxen','Kabelbrücken','Deko, wenn sie leicht ist'],e:'Der Vorhang muss jederzeit schließen können.'}]},
+{t:'Züge und Gegengewicht',p:[
+{h:'Das Prinzip Handkonterzug',b:'<p>Beim <b>Handkonterzug</b> hängt die Last an einer Stange. Über Rollen im Schnürboden ist sie mit einem <b>Gewichtskasten</b> verbunden. Sind Last und Gegengewicht gleich schwer, bewegt man den Zug mit wenig Kraft an der Handleine.</p>'+X3CW,merke:'Last und Gegengewicht müssen ausgeglichen sein.'},
+{h:'Beladen und Entladen',b:'<p>Die Reihenfolge ist lebenswichtig. Sonst ist eine Seite viel schwerer und der Zug schießt los.</p>'+X3.cmp({t:'Beladen',c:'#16a34a',i:['1. Last an die Stange','2. Dann Gewichte in den Kasten']},{t:'Entladen',c:'#e11d48',i:['1. Erst Gewichte raus','2. Dann Last abnehmen']},'Merksatz: Last zuerst rauf, Gewicht zuerst raus'),tip:'Vor dem Beladen laut ankündigen. Auf der Ladegalerie und darunter darf niemand ungesichert stehen.'},
+{h:'Bremse und Sicherung',b:'<p>Jeder Zug hat eine <b>Seilbremse</b> oder Klemme. Ein Zug, der nicht ausgeglichen ist, wird nie losgelassen. Vor jeder Fahrt: Bremse prüfen, Fahrweg frei, Kommando geben.</p>'},
+{h:'Motorzüge',b:'<p>Viele Theater haben <b>elektrische Züge</b>, gesteuert über ein Bühnensteuerpult. Für Lasten über Personen gelten erhöhte Anforderungen, z. B. doppelte Bremsen und Überwachung von Position und Last.</p>'+X3.cmp({t:'Handkonterzug',i:['Gegengewicht','Bedienung von Hand','braucht Ausgleich']},{t:'Motorzug',i:['Antrieb mit Motor','Steuerung programmiert','Positionen speicherbar']},'Zwei Arten von Zügen')},
+{h:'Kommandos',b:X3.steps(['„Achtung, Zug 12 kommt runter!“','Alle Personen aus dem Fahrbereich','Freigabe vom Spotter: „Frei!“','Fahren, Sicht auf die Last','„Zug 12 steht.“'],'Vor jeder Zugfahrt'),merke:'Kein Zug ohne Ansage und Sicht.'},
+{h:'Prüfen',b:'<p>Maschinentechnische Einrichtungen auf Bühnen werden regelmäßig geprüft, von <b>Sachkundigen</b> und in größeren Abständen von <b>Sachverständigen</b>. Die Fristen stehen in den Vorschriften der Unfallversicherung und im Prüfbuch.</p>',tip:'Schäden an Seilen, Rollen oder Bremsen sofort melden. Zug sperren und kennzeichnen.'}],
+Q:[
+{q:'Was hält beim Handkonterzug der Last die Waage?',a:['Ein Gegengewicht im Gewichtskasten','Ein Elektromotor','Ein Kettenzug','Eine Feder'],e:'So braucht man wenig Kraft.'},
+{q:'Was kommt beim Beladen zuerst?',a:['Die Last an die Stange','Die Gewichte in den Kasten','Beides gleichzeitig','Egal'],e:'Sonst ist der Gewichtskasten zu schwer.'},
+{q:'Was kommt beim Entladen zuerst?',a:['Die Gewichte raus','Die Last ab','Beides gleichzeitig','Egal'],e:'Merksatz: Gewicht zuerst raus.'},
+{q:'Was passiert, wenn Last und Gegengewicht stark ungleich sind?',a:['Der Zug kann unkontrolliert losschießen','Nichts','Der Zug wird leiser','Das Licht flackert'],e:'Darum immer ausgleichen.'},
+{q:'Was macht man vor jeder Zugfahrt?',a:['Ansage, Fahrbereich frei, Freigabe','Einfach losfahren','Licht ausmachen','Musik lauter drehen'],e:'Ohne Ansage keine Fahrt.'},
+{q:'Was ist ein Vorteil von Motorzügen?',a:['Positionen lassen sich speichern','Sie brauchen keine Prüfung','Sie brauchen kein Personal','Sie sind immer billiger'],e:'Bühnensteuerungen können Fahrten programmieren.'},
+{q:'Was gilt für Lasten über Personen bei Motorzügen?',a:['Erhöhte Anforderungen, z. B. doppelte Bremsen','Keine besonderen Regeln','Nur eine Bremse ist erlaubt','Sie sind verboten'],e:'Die Sicherheit muss höher sein.'},
+{q:'Was tust du bei einem beschädigten Seil?',a:['Sofort melden, Zug sperren und kennzeichnen','Weiterfahren bis zur Pause','Mit Gaffa flicken','Ignorieren'],e:'Beschädigte Tragmittel sind lebensgefährlich.'}]},
+{t:'Sicher arbeiten im Theater',p:[
+{h:'Wer muss dabei sein?',b:'<p>Auf <b>Großbühnen</b> oder Szenenflächen über 200 m² müssen Auf- und Abbau, technische Proben und Vorstellungen von <b>Verantwortlichen für Veranstaltungstechnik</b> geleitet bzw. beaufsichtigt werden. Bei 50 bis 200 m² reicht eine Fachkraft für Veranstaltungstechnik mit drei Jahren Berufserfahrung.</p>'+X3.scale([['über 200 m²','Großbühne','Verantwortliche für Veranstaltungstechnik','#e11d48'],['50–200 m²','Mittlere Szenenfläche','Fachkraft mit 3 Jahren Erfahrung','#d97706']],'Aufsicht nach MVStättVO §40 (vereinfacht)')},
+{h:'Technische Probe',b:'<p>Bei Großbühnen, Szenenflächen über 200 m² und Gastspielen mit eigenem Aufbau gibt es vor der ersten Vorstellung eine <b>nichtöffentliche technische Probe</b> mit vollem Aufbau und voller Beleuchtung.</p>',merke:'Erst technische Probe, dann Publikum.'},
+{h:'Absturzkanten',b:X3.dodont([['Versenkungen absperren und markieren','Offene Versenkung im Dunkeln'],['Orchestergraben mit Netz oder Geländer','Rampe ohne Markierung'],['Leuchtband an Kanten','Kanten nur „merken“']],'Absturz ist im Theater ein Hauptrisiko')},
+{h:'Deko und Brandschutz',b:'<p>Dekorationen auf der Bühne müssen mindestens <b>schwer entflammbar</b> sein. Den Nachweis liefert ein <b>Prüfzeugnis</b> oder Zertifikat. Nachträglich behandelte Stoffe brauchen einen Nachweis über das Imprägnieren.</p>'+X3.grid([['📄','Prüfzeugnis dabei'],['🔥','Schwer entflammbar'],['🧯','Feuerlöscher griffbereit'],['🚫','Rettungswege frei']],'Brandschutz bei Deko',2)},
+{h:'Arbeiten über Kopf',b:'<p>Über der Bühne wird gearbeitet, während unten Menschen sind. Werkzeug wird <b>gegen Herabfallen gesichert</b>, Fallbereiche werden gesperrt, wer drunter arbeiten muss, trägt Helm.</p>',merke:'Ruf „Achtung, von oben!“, wenn trotzdem etwas fällt.'},
+{h:'Arbeiten im Dunkeln',b:'<p>Während der Vorstellung ist es hinter der Bühne dunkel. <b>Blaulicht</b> als Arbeitslicht, <b>Leuchtmarkierungen</b> an Kanten und Stufen und feste Laufwege helfen, ohne das Publikum zu stören.</p>',tip:'Taschenlampe mit Rot- oder Blaufilter mitnehmen.'}],
+Q:[
+{q:'Wer muss bei Vorstellungen auf Großbühnen anwesend sein?',a:['Verantwortliche für Veranstaltungstechnik','Nur die Kasse','Niemand von der Technik','Nur der Hausmeister'],e:'Für Bühnen- und für Beleuchtungstechnik.'},
+{q:'Wer kann bei Szenenflächen von 50 bis 200 m² die Aufgaben übernehmen?',a:['Eine Fachkraft für Veranstaltungstechnik mit drei Jahren Berufserfahrung','Jede Aushilfe','Nur ein Meister mit 10 Jahren Erfahrung','Das Publikum'],e:'So steht es in §40 MVStättVO.'},
+{q:'Was ist die technische Probe?',a:['Eine nichtöffentliche Probe mit vollem Aufbau vor der ersten Vorstellung','Die Generalprobe mit Publikum','Ein Mikrofontest','Eine Prüfung der Kasse'],e:'Sie findet ohne Publikum statt.'},
+{q:'Was muss mit einer offenen Versenkung passieren?',a:['Absperren und markieren','Nichts','Mit Stoff abdecken','Licht ausmachen'],e:'Sonst droht Absturz.'},
+{q:'Wie müssen Bühnendekorationen mindestens sein?',a:['Schwer entflammbar','Leicht entflammbar','Aus Papier','Egal'],e:'Mit Prüfzeugnis.'},
+{q:'Was tust du mit Werkzeug beim Arbeiten über Kopf?',a:['Gegen Herabfallen sichern','In die Hosentasche stecken','Auf die Traverse legen','Runterwerfen'],e:'Fallendes Werkzeug ist lebensgefährlich.'},
+{q:'Welches Arbeitslicht nutzt man hinter der Bühne in der Vorstellung?',a:['Blaulicht','Grelles Weißlicht','Stroboskop','Gar keins'],e:'Blau stört das Publikum kaum.'},
+{q:'Was ruft man, wenn etwas herunterfällt?',a:['„Achtung, von oben!“','„Feierabend!“','„GO!“','Nichts'],e:'So können sich alle schützen.'}]}]});
+
+/* ================= Gesund im Job ================= */
+X30NEW.push({id:'health',x:1,name:'Gesund im Job',ic:'heart',col:'#be123c',sub:'Gehör, Rücken, Schlaf und lange Tage',L:[
+{t:'Gehör schützen',p:[
+{h:'Lärm ist für immer',b:'<p>Zu viel Lärm zerstört die feinen <b>Haarzellen</b> im Innenohr. Sie wachsen nicht nach. Lärmschwerhörigkeit und <b>Tinnitus</b> (Ohrgeräusche) bleiben dann oft ein Leben lang.</p>',merke:'Kaputte Haarzellen wachsen nicht nach.'},
+{h:'Auslösewerte',b:'<p>Die <b>Lärm- und Vibrations-Arbeitsschutzverordnung</b> legt Werte für einen 8-Stunden-Tag fest:</p>'+X3.scale([['80 dB(A)','Unterer Auslösewert','Gehörschutz bereitstellen, Vorsorge anbieten (Spitze 135 dB(C))','#d97706'],['85 dB(A)','Oberer Auslösewert','Gehörschutz tragen ist Pflicht, Bereich kennzeichnen (Spitze 137 dB(C))','#e11d48']],'Tages-Lärmexposition'),tip:'Am Ohr dürfen mit Gehörschutz höchstens 87 dB(A) ankommen.'},
+{h:'+3 dB = halbe Zeit',b:'<p>3 dB mehr bedeutet doppelte Schallenergie. Die sichere Zeit halbiert sich.</p>'+X3.bars([['85 dB(A)',480,'8 h','#16a34a'],['88 dB(A)',240,'4 h','#65a30d'],['91 dB(A)',120,'2 h','#d97706'],['94 dB(A)',60,'1 h','#ea580c'],['97 dB(A)',30,'30 min','#e11d48'],['100 dB(A)',15,'15 min','#be123c']],'Gleiche Lärmdosis wie 8 h bei 85 dB(A)',480),merke:'Pro 3 dB mehr: halbe Zeit.'},
+{h:'Gehörschutz-Arten',b:X3.grid([['🟡','Schaumstöpsel'],['👂','Otoplastik mit Filter'],['🎧','Kapsel­gehörschutz'],['🎚️','In-Ear mit Limiter']],'Für jede Situation das Passende',2),tip:'Otoplastiken mit Filter dämpfen alle Frequenzen fast gleich. Musik klingt nur leiser, nicht dumpf.'},
+{h:'Richtig einsetzen',b:X3.dodont([['Stöpsel dünn rollen, Ohr nach hinten oben ziehen, einsetzen','Stöpsel nur halb reinstecken'],['Ganze Zeit tragen','Zwischendurch rausnehmen'],['Otoplastik regelmäßig prüfen lassen','Jahrelang ohne Kontrolle']],'Nur getragener Schutz schützt')},
+{h:'Warnzeichen',b:'<p>Pfeifen oder Rauschen im Ohr und dumpfes Hören nach einer Show sind <b>Warnsignale</b>. Gönn deinen Ohren dann Ruhe. Bleibt es länger als einen Tag, geh zum HNO-Arzt.</p>',merke:'Ohrgeräusch nach der Show = zu viel Lärm.'}],
+Q:[
+{q:'Was passiert bei zu viel Lärm im Innenohr?',a:['Haarzellen werden zerstört und wachsen nicht nach','Das Ohr wird stärker','Nichts, das Ohr gewöhnt sich','Die Ohren werden größer'],e:'Lärmschäden sind dauerhaft.'},
+{q:'Wie hoch ist der untere Auslösewert für Lärm?',a:['80 dB(A)','60 dB(A)','100 dB(A)','120 dB(A)'],e:'Ab hier muss Gehörschutz bereitgestellt werden.'},
+{q:'Ab welchem Wert ist das Tragen von Gehörschutz Pflicht?',a:['85 dB(A)','70 dB(A)','95 dB(A)','110 dB(A)'],e:'Das ist der obere Auslösewert.'},
+{q:'Was bedeuten 3 dB mehr für die sichere Zeit?',a:['Sie halbiert sich','Sie verdoppelt sich','Sie bleibt gleich','Sie verzehnfacht sich'],e:'3 dB = doppelte Energie.'},
+{q:'Wie lange entspricht 94 dB(A) der Dosis von 8 h bei 85 dB(A)?',a:['1 Stunde','4 Stunden','8 Stunden','15 Minuten'],e:'85 → 88 → 91 → 94: dreimal halbiert.'},
+{q:'Was ist der Vorteil einer Otoplastik mit Filter?',a:['Sie dämpft gleichmäßig, Musik klingt nicht dumpf','Sie verstärkt den Ton','Sie ersetzt Monitore','Sie ist aus Schaum'],e:'Ideal für Arbeit mit Musik.'},
+{q:'Was zeigt ein Pfeifen im Ohr nach der Show?',a:['Die Ohren hatten zu viel Lärm','Die Ohren sind besonders gut','Das Mikro war kaputt','Nichts'],e:'Ein Warnsignal.'},
+{q:'Wie viel dB(A) dürfen mit Gehörschutz höchstens am Ohr ankommen?',a:['87 dB(A)','100 dB(A)','120 dB(A)','60 dB(A)'],e:'Das ist der maximal zulässige Expositionswert.'}]},
+{t:'Heben, Tragen, Rücken',p:[
+{h:'Der Rücken trägt mit',b:'<p>Cases, Boxen, Traversen, Podeste: Kaum ein Beruf hebt so viel. Rückenbeschwerden gehören zu den häufigsten Gründen für Ausfälle. Gute Technik und Hilfsmittel schonen dich für viele Berufsjahre.</p>'},
+{h:'Richtig heben',b:X3.steps(['Nah an die Last','In die Knie, Rücken gerade','Last fest greifen, nah am Körper','Aus den Beinen hochdrücken','Nicht verdrehen: mit den Füßen drehen','Gleichmäßig absetzen, nicht fallen lassen'],'Heben in sechs Schritten'),merke:'Aus den Beinen heben, nicht aus dem Rücken.'},
+{h:'Hilfe holen',b:X3.grid([['🛞','Cases mit Rollen'],['👥','Zu zweit tragen'],['🛒','Hubwagen'],['🪜','Treppen­steiger'],['🏗️','Stapler (mit Schein)'],['📣','Ansagen beim Tragen']],'Nicht alles allein schleppen')},
+{h:'Gibt es eine kg-Grenze?',b:'<p>Für Erwachsene gibt es <b>keine pauschale kg-Grenze</b> im Gesetz. Die <b>Gefährdungsbeurteilung</b> bewertet Gewicht, Häufigkeit, Haltung und Dauer zusammen, z. B. mit der Leitmerkmalmethode. Für Jugendliche und Schwangere gelten besondere Schutzregeln.</p>',tip:'Schwere Teile zu zweit: Einer gibt das Kommando, „Hoch – und – ab“.'},
+{h:'Schutzausrüstung',b:X3.grid([['🥾','Sicherheits­schuhe'],['🧤','Handschuhe'],['⛑️','Helm'],['🦺','Warnweste'],['👂','Gehörschutz'],['🧗','PSA gegen Absturz']],'Deine PSA')},
+{h:'Ausgleich',b:'<p>Ein starker <b>Rumpf</b> (Bauch und Rücken) schützt die Wirbelsäule. Kurzes Dehnen vor dem Load-in und nach dem Load-out hilft. Wer viel steht und trägt, braucht auch Erholung.</p>',merke:'Starke Mitte, gesunder Rücken.'}],
+Q:[
+{q:'Wie hebst du eine schwere Last richtig?',a:['Aus den Knien, Rücken gerade, Last nah am Körper','Mit rundem Rücken und gestreckten Beinen','Mit ausgestreckten Armen','Ruckartig mit Schwung'],e:'Die Beinmuskeln machen die Arbeit.'},
+{q:'Was solltest du beim Tragen vermeiden?',a:['Den Oberkörper verdrehen','Mit den Füßen drehen','Die Last nah am Körper halten','Hilfe holen'],e:'Drehen unter Last belastet die Bandscheiben.'},
+{q:'Gibt es für Erwachsene eine feste kg-Grenze im Gesetz?',a:['Nein, die Gefährdungsbeurteilung bewertet die Belastung','Ja, genau 25 kg','Ja, genau 50 kg','Ja, 100 kg'],e:'Gewicht, Häufigkeit, Haltung und Dauer zählen zusammen.'},
+{q:'Was hilft beim Tragen schwerer Teile über Treppen?',a:['Ein Treppensteiger','Schneller laufen','Allein tragen','Werfen'],e:'Hilfsmittel schonen den Rücken.'},
+{q:'Was braucht man, um einen Gabelstapler zu fahren?',a:['Eine Ausbildung mit Fahrausweis','Nichts','Nur einen Pkw-Führerschein','Eine Warnweste'],e:'Stapler fahren nur unterwiesene, beauftragte Personen.'},
+{q:'Wer gibt beim Tragen zu zweit das Kommando?',a:['Eine vorher festgelegte Person','Beide gleichzeitig','Niemand','Der Fahrer des Trucks'],e:'Ein Kommando, gleichzeitige Bewegung.'},
+{q:'Was gehört zur persönlichen Schutzausrüstung?',a:['Sicherheitsschuhe, Handschuhe, Helm','Sonnenbrille und Mütze','Kopfhörer zum Musikhören','Badeschuhe'],e:'PSA schützt bei der Arbeit.'},
+{q:'Was schützt die Wirbelsäule langfristig?',a:['Ein trainierter Rumpf','Viel Sitzen','Nur Schmerzmittel','Gar nichts'],e:'Bauch- und Rückenmuskeln stützen.'}]},
+{t:'Lange Tage, Schlaf und Stress',p:[
+{h:'Arbeitszeit',b:'<p>Das <b>Arbeitszeitgesetz</b> gilt auch in der Veranstaltungstechnik:</p>'+X3.stats([['8 h','pro Werktag, bis 10 h mit Ausgleich'],['11 h','Ruhezeit zwischen zwei Tagen','#0e7490'],['30/45','min Pause ab 6 h / 9 h','#16a34a']],'Grundregeln für Erwachsene'),tip:'Für Azubis unter 18 gilt das strengere Jugendarbeitsschutzgesetz.'},
+{h:'Schlaf ist Sicherheit',b:'<p>Wer sehr lange wach ist, reagiert langsamer. Studien vergleichen etwa <b>17 Stunden wach</b> mit der Wirkung von rund <b>0,5 Promille</b> Alkohol. Bei Arbeiten in der Höhe oder mit Lasten ist das gefährlich.</p>',merke:'Müde arbeiten ist wie angetrunken arbeiten.'},
+{h:'Essen und Trinken',b:X3.grid([['💧','Wasser statt nur Energy'],['🥪','Regelmäßig essen'],['🍌','Snacks dabei'],['☕','Koffein mit Maß']],'Treibstoff für lange Tage',2)},
+{h:'Nach der Show fahren',b:'<p>Nach dem Load-out ist man oft übermüdet. <b>Sekundenschlaf</b> am Steuer ist lebensgefährlich. Lieber Pause, Fahrerwechsel oder Übernachtung.</p>'+X3.dodont([['Kurz schlafen, dann fahren','Mit Energy-Drink durchziehen'],['Fahrer wechseln','Allein müde fahren']],'Müde nicht ans Steuer')},
+{h:'Stress und Druck',b:'<p>Zeitdruck, Lärm, laute Ansagen: Der Job kann belasten. Sprich mit Ausbilder:in, Kolleg:innen oder Betriebsrat. Rund um die Uhr hilft auch die <b>TelefonSeelsorge</b> (0800 111 0 111, kostenlos und anonym).</p>',merke:'Hilfe holen ist eine Stärke.'},
+{h:'Alkohol und Drogen',b:'<p>Wer arbeitet, darf sich nicht durch Alkohol oder Drogen in einen Zustand bringen, der sich oder andere gefährdet. Bei Arbeiten in der Höhe, mit Lasten oder Strom gilt praktisch <b>null</b>.</p>',merke:'Arbeit in der Höhe: 0,0.'}],
+Q:[
+{q:'Wie viele Stunden darf man laut Arbeitszeitgesetz werktäglich arbeiten?',a:['8 h, bis 10 h mit Ausgleich','12 h ohne Grenze','6 h','16 h'],e:'Der Ausgleich muss im Durchschnitt erfolgen.'},
+{q:'Wie lange muss die Ruhezeit zwischen zwei Arbeitstagen mindestens sein?',a:['11 Stunden','4 Stunden','8 Stunden','24 Stunden'],e:'So steht es im ArbZG.'},
+{q:'Wie lang muss die Pause bei mehr als 6 Stunden Arbeit sein?',a:['30 Minuten','5 Minuten','2 Stunden','Keine Pause nötig'],e:'Ab 9 Stunden sind es 45 Minuten.'},
+{q:'Womit vergleichen Studien etwa 17 Stunden ohne Schlaf?',a:['Mit rund 0,5 Promille Alkohol','Mit einem Kaffee','Mit einer kurzen Pause','Mit gar nichts'],e:'Reaktion und Urteilsvermögen leiden.'},
+{q:'Was tust du, wenn du nach dem Load-out sehr müde bist?',a:['Pause machen oder Fahrer wechseln','Mit Energy-Drink durchfahren','Fenster auf und los','Lauter Musik hören und fahren'],e:'Sekundenschlaf ist lebensgefährlich.'},
+{q:'Wo bekommst du rund um die Uhr anonym Hilfe bei Belastung?',a:['Bei der TelefonSeelsorge','Bei der GEMA','Beim Zoll','Bei der IHK-Prüfung'],e:'0800 111 0 111, kostenlos.'},
+{q:'Was gilt bei Arbeiten in der Höhe zu Alkohol?',a:['Praktisch 0,0','Ein Bier ist okay','Bis 0,5 Promille ist erlaubt','Nur nach Feierabend des Chefs'],e:'Absturzgefahr verzeiht nichts.'},
+{q:'Welches Gesetz gilt für Azubis unter 18?',a:['Das Jugendarbeitsschutzgesetz','Das Sprengstoffgesetz','Das Urheberrecht','Gar keins'],e:'Es hat strengere Regeln.'}]}]});
+
+/* ================= Touring & Logistik ================= */
+X30NEW.push({id:'tour',x:1,name:'Touring & Logistik',ic:'truck',col:'#4338ca',sub:'Truck packen, Zoll, Carnet, Tour-Alltag',L:[
+{t:'Truck packen und Ladung sichern',p:[
+{h:'Der Truck-Pack-Plan',b:'<p>Was in der Halle zuerst gebraucht wird, kommt <b>zuletzt</b> in den Truck. Schwere Cases nach unten, Gewicht gleichmäßig verteilen. Viele Cases haben <b>Truckmaß</b>: Ihre Breiten ergeben zusammen genau die Innenbreite des Aufliegers.</p>'+X3.flow([['🏗️','Rigging'],['💡','Licht'],['🔊','Ton'],['🎛️','Pulte']],'Typische Reihenfolge beim Entladen, also umgekehrt laden'),merke:'Zuerst gebraucht = zuletzt geladen.'},
+{h:'Ladungssicherung ist Pflicht',b:'<p>Die Ladung muss so gesichert sein, dass sie bei Vollbremsung, Ausweichen oder schlechter Straße nicht verrutscht oder kippt. Verantwortlich sind <b>Fahrer:in und Verlader:in</b>.</p>'+X3.grid([['🧩','Formschluss: lückenlos'],['🎗️','Spanngurte'],['🟫','Antirutsch­matten'],['➖','Ladebalken']],'Werkzeuge der Ladungssicherung',2)},
+{h:'Kräfte während der Fahrt',b:'<p>Für die Berechnung nimmt man an, dass beim Bremsen 80 % des Ladungsgewichts nach vorn drücken, zur Seite und nach hinten je 50 %.</p>'+X3.stats([['0,8 g','nach vorn'],['0,5 g','zur Seite','#0e7490'],['0,5 g','nach hinten','#16a34a']],'Ein 500-kg-Case drückt beim Bremsen mit rund 4 kN nach vorn'),tip:'Lückenlos laden ist die einfachste Sicherung: Was nicht rutschen kann, muss weniger gegurtet werden.'},
+{h:'Gurte richtig nutzen',b:X3.dodont([['Zulässige Zugkraft (LC) vom Etikett beachten','Unbekannte Gurte ohne Etikett'],['Kantenschutz an scharfen Kanten','Gurt über Metallkante'],['Gurt ohne Knoten','Verknotete oder eingerissene Gurte']],'Spanngurte prüfen vor jedem Einsatz')},
+{h:'Ladebordwand und Rampe',b:'<p>Auf der <b>Ladebordwand</b> haben Cases nur wenig Platz. Rollen bremsen, nie unter eine fahrende Bühne greifen oder treten, Füße weg von der Kante.</p>',merke:'Rollen-Cases auf der Bordwand immer bremsen.'},
+{h:'Ladeliste',b:'<p>Jedes Case hat eine Nummer und steht auf der <b>Ladeliste</b>. Beim Laden und Entladen wird abgehakt oder gescannt. So fehlt nach dem Load-out nichts und Verluste fallen sofort auf.</p>'}],
+Q:[
+{q:'Was kommt beim Beladen zuletzt in den Truck?',a:['Was am Einsatzort zuerst gebraucht wird','Das Schwerste','Das Leichteste','Die Pulte, immer'],e:'Last in, first out.'},
+{q:'Wer ist für die Ladungssicherung verantwortlich?',a:['Fahrer:in und Verlader:in','Nur die Polizei','Nur der Veranstalter','Niemand'],e:'Beide tragen Verantwortung.'},
+{q:'Mit welchem Anteil des Gewichts drückt Ladung beim Bremsen nach vorn (Berechnungsannahme)?',a:['80 % (0,8 g)','10 %','200 %','0 %'],e:'Zur Seite und nach hinten 50 %.'},
+{q:'Was ist Formschluss?',a:['Lückenloses Laden, sodass nichts rutschen kann','Ein Knoten im Gurt','Eine Zollerklärung','Ein Kabeltyp'],e:'Die einfachste Sicherung.'},
+{q:'Was beachtest du bei einem Spanngurt?',a:['Zulässige Zugkraft (LC) laut Etikett und Kantenschutz','Die Farbe','Dass er möglichst alt ist','Dass er verknotet ist'],e:'Beschädigte Gurte aussortieren.'},
+{q:'Was tust du mit Rollen-Cases auf der Ladebordwand?',a:['Die Rollen bremsen','Losrollen lassen','Draufsetzen','Nichts'],e:'Sonst rollen sie herunter.'},
+{q:'Wofür dient die Ladeliste?',a:['Damit nichts fehlt und Verluste auffallen','Für die GEMA','Für das Catering','Für die Lautstärke'],e:'Abhaken beim Laden und Entladen.'},
+{q:'Was bedeutet „Truckmaß“ bei Cases?',a:['Die Breiten passen genau in die Innenbreite des Trucks','Das Case ist rot','Das Case wiegt 1 t','Das Case hat einen Motor'],e:'So lädt man lückenlos.'}]},
+{t:'Zoll und Carnet',p:[
+{h:'In der EU kein Zoll',b:'<p>Innerhalb des <b>EU-Binnenmarkts</b> braucht man für eigenes Equipment keine Zollpapiere. Ausnahmen sind z. B. die Kanarischen Inseln oder Fahrten, die die EU verlassen, etwa durch die Schweiz.</p>',merke:'Schweiz, UK, Norwegen: kein EU-Binnenmarkt für Zoll.'},
+{h:'Das Carnet ATA',b:'<p>Das <b>Carnet ATA</b> ist eine Art <b>Reisepass für Waren</b>. Damit nimmt man Berufsausrüstung, Messegut oder Muster vorübergehend ins Ausland mit, ohne dort Zoll zu zahlen oder eine Sicherheit zu hinterlegen.</p>'+X3.stats([['1 Jahr','gültig'],['∞','Reisen in der Zeit'],['IHK','stellt aus']],'Carnet ATA in Kürze'),tip:'Rechtzeitig bei der IHK beantragen. Die Geräteliste mit Seriennummern und Werten braucht Zeit.'},
+{h:'Ablauf an der Grenze',b:X3.steps(['Geräteliste mit Seriennummer, Gewicht, Wert','Ausfuhr beim deutschen Zoll abstempeln','Einfuhr im Zielland abstempeln','Ausreise aus dem Zielland abstempeln','Wiedereinfuhr in Deutschland abstempeln','Carnet zurück zur IHK'],'Jeder Grenzübertritt bekommt einen Stempel'),merke:'Fehlt ein Stempel, kann später Zoll fällig werden.'},
+{h:'Was nicht aufs Carnet darf',b:X3.dodont([['Pulte, Boxen, Licht, Kabel','Gaffa, Batterien, Verbrauchsmaterial'],['Eigenes Equipment','Im Ausland gemietete Technik'],['Was wieder zurückkommt','Was verkauft oder verschenkt wird']],'Nur Ware, die unverändert zurückkommt')},
+{h:'Ohne Carnet',b:'<p>Ohne Carnet kann der Zoll eine <b>Sicherheitsleistung</b> verlangen, oft 20 bis 40 % des Warenwerts. Die gibt es erst bei der Ausreise zurück, wenn alles wieder mitgenommen wird.</p>'},
+{h:'Weitere Papiere',b:X3.grid([['🛂','Pass, Visum'],['📄','Arbeits­erlaubnis'],['🇪🇺','A1-Bescheinigung'],['🔋','Gefahrgut: Akkus'],['🎆','Pyro-Genehmigungen'],['📋','Ladeliste']],'Was auf Auslandstour noch dazu gehört'),tip:'Die A1-Bescheinigung belegt bei Arbeit im EU-Ausland, dass du in Deutschland sozialversichert bist.'}],
+Q:[
+{q:'Was ist ein Carnet ATA?',a:['Ein Zollpapier für die vorübergehende Mitnahme von Waren','Ein Führerschein für Lkw','Ein Tour-Pass für Fans','Eine Versicherung'],e:'Ein „Reisepass für Waren“.'},
+{q:'Wie lange ist ein Carnet ATA gültig?',a:['Höchstens ein Jahr','Einen Tag','Zehn Jahre','Unbegrenzt'],e:'In dieser Zeit sind beliebig viele Reisen möglich.'},
+{q:'Wer stellt in Deutschland das Carnet ATA aus?',a:['Die IHK','Die GEMA','Das Ordnungsamt','Die Bundesnetzagentur'],e:'Die IHKs bürgen gegenüber dem Ausland.'},
+{q:'Braucht man für eine Tour von Deutschland nach Frankreich ein Carnet?',a:['Nein, im EU-Binnenmarkt nicht','Ja, immer','Nur für Kabel','Nur am Wochenende'],e:'Innerhalb der EU gibt es keine Zollgrenzen für eigene Ware.'},
+{q:'Was darf NICHT aufs Carnet?',a:['Verbrauchsmaterial wie Gaffa und Batterien','Mischpulte','Scheinwerfer','Lautsprecher'],e:'Nur was unverändert zurückkommt.'},
+{q:'Was kann der Zoll ohne Carnet verlangen?',a:['Eine Sicherheitsleistung, oft 20–40 % des Werts','Nichts','Eine Strafe von 1 Euro','Die Abgabe des Equipments'],e:'Die Sicherheit gibt es bei Ausreise zurück.'},
+{q:'Was passiert, wenn ein Stempel im Carnet fehlt?',a:['Später kann Zoll fällig werden','Nichts','Die Tour wird verlängert','Das Carnet wird gültiger'],e:'Jeder Grenzübertritt muss belegt sein.'},
+{q:'Was belegt die A1-Bescheinigung?',a:['Die Sozialversicherung in Deutschland bei Arbeit im EU-Ausland','Die Fahrerlaubnis','Die Pyro-Erlaubnis','Den Impfstatus'],e:'Wichtig bei Arbeit im EU-Ausland.'}]},
+{t:'Tour-Alltag',p:[
+{h:'Advance',b:'<p>Vor jeder Station klärt die Produktion mit der Location alles Wichtige ab, das <b>Advance</b>.</p>'+X3.grid([['🔌','Strom­anschlüsse'],['⛓️','Rigging-Punkte'],['🚚','Ladezone, Parken'],['🕗','Zeiten, Curfew'],['👷','Local Crew'],['📐','Pläne, Maße']],'Das klärt man im Advance')},
+{h:'Rider',b:'<ul><li><b>Tech Rider</b>: technische Anforderungen der Produktion</li><li><b>Stage Plot</b>: Aufstellung auf der Bühne</li><li><b>Input List</b>: alle Kanäle mit Mikro und Stativ</li><li><b>Hospitality Rider</b>: Catering, Garderoben, Handtücher</li></ul>',tip:'Rider immer in der neuesten Version verschicken, mit Datum im Dateinamen.'},
+{h:'Das Day Sheet',b:X3.time([['08:00','Load-in'],['09:00','Rigging'],['16:00','Sound­check'],['19:00','Einlass'],['20:00','Show'],['23:00','Load-out']],'Ein typischer Show-Tag'),merke:'Curfew = Zeit, zu der Schluss sein muss.'},
+{h:'Local Crew',b:'<p>An jeder Station helfen <b>örtliche Stagehands</b>. Kurz einweisen: Wer ist Ansprechperson, was wird wohin getragen, welche Sicherheitsregeln gelten. Im Ausland: einfache Wörter auf Englisch, Zeichen.</p>'+X3.steps(['Begrüßen und Namen klären','Ablauf und Gefahren erklären','Teams und Aufgaben verteilen','Bei Fragen: eine feste Ansprechperson'],'Einweisung in fünf Minuten')},
+{h:'Load-out',b:'<p>Nach der Show geht es schnell. Trotzdem: Reihenfolge nach Truck-Pack-Plan, nichts liegen lassen, zum Schluss einen <b>Rundgang</b> durch die Halle („Idiot Check“) machen.</p>',merke:'Letzter Rundgang: nichts vergessen.'},
+{h:'Leben auf Tour',b:X3.grid([['🛏️','Schlafen im Nightliner'],['🧺','Wäsche­tage planen'],['🥗','Gesund essen'],['📞','Kontakt nach Hause']],'Damit die Tour nicht schlaucht',2)}],
+Q:[
+{q:'Was ist das Advance?',a:['Die Vorabsprache mit der Location','Ein Vorschuss auf die Gage','Ein Lichteffekt','Die Zugabe'],e:'Dort klärt man Strom, Rigging, Zeiten usw.'},
+{q:'Was steht in der Input List?',a:['Alle Kanäle mit Mikrofon und Stativ','Die Getränke','Die Hotelzimmer','Die Ticketpreise'],e:'Die Input List ist für den Ton.'},
+{q:'Was ist ein Stage Plot?',a:['Ein Plan, wo was auf der Bühne steht','Eine Story im Theaterstück','Ein Kabel','Ein Lichtpult'],e:'Zeigt Aufstellung von Instrumenten und Monitoren.'},
+{q:'Was bedeutet „Curfew“?',a:['Die Uhrzeit, zu der Schluss sein muss','Der Soundcheck','Das Catering','Die Ladezone'],e:'Wer überzieht, zahlt oft Strafe.'},
+{q:'Was gehört in die Einweisung der Local Crew?',a:['Ablauf, Gefahren, Ansprechperson','Nur die WLAN-Passwörter','Die Setlist','Gar nichts'],e:'Sicherheit geht vor.'},
+{q:'Was macht man ganz am Ende des Load-outs?',a:['Einen Rundgang, damit nichts vergessen wird','Sofort losfahren','Die Halle abschließen ohne Blick','Ein Foto vom Truck'],e:'Der „Idiot Check“.'},
+{q:'Was steht im Hospitality Rider?',a:['Catering, Garderoben, Handtücher','Die Lautsprecher','Die DMX-Adressen','Die Rigging-Punkte'],e:'Er regelt das Drumherum.'},
+{q:'Was steht im Day Sheet?',a:['Der Zeitplan des Tages','Die Gehaltsabrechnung','Die Wettervorhersage für eine Woche','Die Zollpapiere'],e:'Load-in, Soundcheck, Einlass, Show, Load-out.'}]}]});
+
+/* ================= Karriere ================= */
+X30NEW.push({id:'beruf',x:1,name:'Karriere nach der Ausbildung',ic:'award',col:'#a21caf',sub:'Meister:in, Freelance, Spezialisierung',L:[
+{t:'Meister:in für Veranstaltungstechnik',p:[
+{h:'Was ist das?',b:'<p>Die <b>Meisterprüfung für Veranstaltungstechnik</b> ist eine Fortbildung bei der IHK. Der Abschluss heißt heute auch <b>Bachelor Professional für Veranstaltungstechnik</b>. Meister:innen sind <b>Verantwortliche für Veranstaltungstechnik</b> und dürfen z. B. auf Großbühnen die Aufsicht führen.</p>'+X3.flow([['🎓','Ausbildung'],['🛠️','Praxis'],['🏅','Meister:in']],'Der klassische Weg')},
+{h:'Voraussetzungen',b:X3.steps(['Abschlussprüfung Fachkraft für Veranstaltungstechnik, oder','anderer anerkannter Beruf plus 1 Jahr Berufspraxis, oder','mindestens 4 Jahre Berufspraxis'],'Zulassung zu den ersten beiden Prüfungsteilen'),tip:'Für den letzten Teil (Projekt) brauchst du ein weiteres Jahr Praxis und den bestandenen Teil „Veranstaltungsprozesse“.'},
+{h:'Drei Prüfungsteile',b:X3.grid([['⚙️','Veranstaltungs­prozesse'],['📊','Betriebliches Management'],['🎪','Veranstaltungs­projekt']],'Jeder Teil wird einzeln angemeldet',3),merke:'Vor dem letzten Teil: Nachweis der Ausbildereignung.'},
+{h:'Was bringt der Meister?',b:X3.grid([['🦺','Verantwortliche:r für VT'],['👥','Teams leiten'],['🧑‍🏫','Ausbilden'],['💶','Mehr Gehalt'],['🎓','Studium möglich'],['🏢','Selbstständig mit Kompetenz']],'Vorteile')},
+{h:'Ausbildereignung (AEVO)',b:'<p>Wer ausbilden will, braucht die <b>berufs- und arbeitspädagogische Eignung</b>, den „Ausbilderschein“ nach AEVO. Er wird bei der IHK geprüft und ist für den Meister Pflicht.</p>'},
+{h:'Förderung',b:'<p>Meisterkurse sind teuer. Das <b>Aufstiegs-BAföG</b> unterstützt Lehrgangs- und Prüfungsgebühren teils mit Zuschuss, teils als Darlehen, unabhängig vom Alter. Manche Betriebe beteiligen sich auch.</p>',merke:'Aufstiegs-BAföG hilft bei der Meisterfortbildung.'}],
+Q:[
+{q:'Wie heißt der Meisterabschluss heute zusätzlich?',a:['Bachelor Professional für Veranstaltungstechnik','Master of Light','Diplom-Techniker','Veranstaltungskaufmann'],e:'Seit der BBiG-Reform tragen Fortbildungen diese Namen.'},
+{q:'Wo legt man die Meisterprüfung ab?',a:['Bei der IHK','Bei der GEMA','Beim TÜV','Beim Ordnungsamt'],e:'Sie ist eine IHK-Fortbildungsprüfung.'},
+{q:'Wer darf mit dem Abschluss als Fachkraft zu den ersten Prüfungsteilen?',a:['Direkt nach bestandener Abschlussprüfung','Erst nach 10 Jahren','Nur mit Abitur','Niemand'],e:'Der Abschluss als Fachkraft genügt.'},
+{q:'Wie viel Praxis braucht man ohne passenden Berufsabschluss?',a:['Mindestens 4 Jahre','1 Monat','10 Jahre','Gar keine'],e:'Mindestens vier Jahre Berufspraxis.'},
+{q:'Welcher Prüfungsteil gehört NICHT zum Meister für Veranstaltungstechnik?',a:['Englisch-Abitur','Veranstaltungsprozesse','Betriebliches Management','Veranstaltungsprojekt'],e:'Es gibt drei Teile.'},
+{q:'Was braucht man, um selbst auszubilden?',a:['Die Ausbildereignung nach AEVO','Einen Lkw-Führerschein','Ein Studium','Einen Pyro-Schein'],e:'Der Ausbilderschein.'},
+{q:'Was unterstützt Meisterkurse finanziell?',a:['Das Aufstiegs-BAföG','Die Künstlersozialkasse','Die GEMA','Die Bundesnetzagentur'],e:'Zuschuss und Darlehen.'},
+{q:'Welche Rolle dürfen Meister:innen auf Großbühnen übernehmen?',a:['Verantwortliche für Veranstaltungstechnik','Nur Hilfskraft','Kassierer:in','Keine besondere Rolle'],e:'Das regelt die Versammlungsstättenverordnung.'}]},
+{t:'Freelancer werden',p:[
+{h:'Angestellt oder selbstständig?',b:X3.cmp({t:'Angestellt',i:['festes Gehalt','Urlaub bezahlt','Sozialversicherung teilt der Betrieb','Weisungen vom Chef']},{t:'Selbstständig',i:['eigene Preise','Aufträge selbst suchen','Versicherungen selbst zahlen','freie Zeiteinteilung']},'Zwei Wege, zwei Risiken')},
+{h:'Scheinselbstständigkeit',b:'<p>Wer als Freelancer arbeitet, aber wie ein Angestellter eingebunden ist, gilt als <b>scheinselbstständig</b>. Dann drohen dem Auftraggeber Nachzahlungen. Gerichte haben Veranstaltungstechniker:innen oft als selbstständig gesehen, wenn diese Punkte erfüllt sind:</p>'+X3.grid([['👥','Mehrere Auftraggeber'],['🧭','Keine Weisungen im Detail'],['💶','Eigenes Unternehmer­risiko'],['📣','Eigene Werbung']],'Typische Merkmale echter Selbstständigkeit',2),tip:'Klarheit bringt ein Statusfeststellungsverfahren bei der Deutschen Rentenversicherung. 2026 wird außerdem ein Gesetz für einfachere Regeln beraten, aktuellen Stand prüfen.'},
+{h:'Anmelden',b:X3.steps(['Gewerbe anmelden (in der Veranstaltungstechnik meist nötig)','Fragebogen zur steuerlichen Erfassung ans Finanzamt','Krankenversicherung selbst regeln','Altersvorsorge planen','Berufshaftpflicht abschließen'],'Die ersten Schritte'),merke:'Technik ist meist kein Fall für die Künstlersozialkasse.'},
+{h:'Den Tagessatz kalkulieren',b:'<p>Vom Tagessatz gehen Steuern, Versicherungen, Rücklagen, Urlaub, Krankheit und Ausfalltage ab. Deshalb muss er deutlich höher sein als ein Angestelltenlohn pro Tag.</p>'+X3.bars([['Steuern',30,'≈ 30 %'],['Versicherungen',20,'≈ 20 %'],['Ausfall, Urlaub',15,'≈ 15 %'],['Ausrüstung, Auto',10,'≈ 10 %'],['Übrig für dich',25,'≈ 25 %','#16a34a']],'Grobe Beispielrechnung, je nach Lage sehr verschieden',40)},
+{h:'Die Rechnung',b:'<p>Eine Rechnung braucht u. a.: Name und Anschrift beider Seiten, Steuernummer oder USt-ID, Datum, fortlaufende Rechnungsnummer, Leistung und Zeitraum, Netto, Umsatzsteuer und Brutto.</p>',tip:'Kleinunternehmer:innen (Umsatz im Vorjahr bis 25.000 €, im laufenden Jahr bis 100.000 €) können ohne Umsatzsteuer abrechnen.'},
+{h:'Versicherungen',b:X3.grid([['🏥','Kranken­versicherung'],['👵','Alters­vorsorge'],['⚖️','Berufs­haftpflicht'],['🦺','Unfall­versicherung'],['🎒','Equipment-Versicherung'],['💼','Rücklagen']],'Was Selbstständige selbst absichern')}],
+Q:[
+{q:'Was ist Scheinselbstständigkeit?',a:['Man ist offiziell selbstständig, arbeitet aber wie angestellt','Man hat keine Aufträge','Man arbeitet im Schein der Scheinwerfer','Man ist Beamter'],e:'Dann drohen Nachzahlungen.'},
+{q:'Was spricht für echte Selbstständigkeit?',a:['Mehrere Auftraggeber und eigenes Unternehmerrisiko','Nur ein Auftraggeber mit festen Dienstplänen','Feste Arbeitszeiten vom Chef','Firmenwagen vom Auftraggeber'],e:'Typische Merkmale.'},
+{q:'Wo kann man den Status klären lassen?',a:['Beim Statusfeststellungsverfahren der Deutschen Rentenversicherung','Bei der GEMA','Beim Ordnungsamt','Bei der Polizei'],e:'Die Clearingstelle der DRV prüft.'},
+{q:'Ist man als Veranstaltungstechniker:in meist über die Künstlersozialkasse versichert?',a:['Nein, die KSK ist für Künstler und Publizisten','Ja, immer','Nur im Winter','Nur mit Meister'],e:'Technik zählt in der Regel nicht dazu.'},
+{q:'Warum muss ein Tagessatz höher sein als ein Angestelltenlohn pro Tag?',a:['Steuern, Versicherungen, Urlaub und Ausfall müssen drin sein','Weil Freelancer mehr arbeiten','Weil es Pflicht ist','Gar nicht'],e:'Alles bezahlt man selbst.'},
+{q:'Was gehört auf jede Rechnung?',a:['Fortlaufende Rechnungsnummer','Das Lieblingsessen','Die Setlist','Die Schuhgröße'],e:'Und weitere Pflichtangaben.'},
+{q:'Bis zu welchem Vorjahresumsatz gilt die Kleinunternehmerregel?',a:['25.000 €','1.000 €','1 Mio. €','Es gibt keine'],e:'Im laufenden Jahr bis 100.000 €.'},
+{q:'Welche Versicherung ist für Freelancer besonders wichtig?',a:['Berufshaftpflicht','Haustierversicherung','Reiserücktritt','Handyversicherung'],e:'Sie zahlt bei Schäden, die du verursachst.'}]},
+{t:'Spezialisieren und weiterbilden',p:[
+{h:'Wege zur Spezialisierung',b:X3.grid([['⛓️','Rigging (z. B. SQQ2)'],['🎆','Pyrotechnik'],['⚡','Elektrofachkraft'],['🔦','Laserschutz­beauftragte'],['🏗️','Hubarbeits­bühne'],['🌐','Netzwerk/Dante']],'Beliebte Zusatzqualifikationen')},
+{h:'Rigging',b:'<p>Für Rigging gibt es Lehrgänge nach den Qualifizierungsstufen der IGVW, z. B. <b>SQQ2</b> für Sachkundige für Veranstaltungsrigging. Wer Lasten über Personen plant und hängt, braucht nachgewiesene Kenntnisse.</p>'},
+{h:'Pyrotechnik',b:'<p>Für Bühnenpyrotechnik der Kategorie <b>T2</b> braucht man einen <b>Befähigungsschein</b> nach §20 Sprengstoffgesetz, einen Lehrgang und Mindestalter 21. Der Schein gilt meist fünf Jahre.</p>',merke:'T2 nur mit Befähigungsschein.'},
+{h:'Laser',b:'<p>Wer Showlaser der Klassen <b>3R, 3B oder 4</b> betreibt, muss eine fachkundige <b>Laserschutzbeauftragte Person</b> bestellen. Dafür gibt es eigene Lehrgänge.</p>'},
+{h:'Hersteller-Schulungen',b:X3.grid([['🎛️','Lichtpult-Trainings'],['🔊','Line-Array-Seminare'],['🌐','Dante-Zertifikate'],['🎬','Medienserver-Kurse']],'Herstellerkurse, oft online oder vor Ort',2),tip:'Viele Hersteller bieten Grundkurse kostenlos online an. Zertifikate machen sich gut im Lebenslauf.'},
+{h:'Studium',b:'<p>Mit Berufserfahrung oder Meister kann man auch <b>studieren</b>, z. B. Theater- und Veranstaltungstechnik oder Veranstaltungsmanagement. Ein Meisterabschluss berechtigt in vielen Bundesländern zum Studium ohne Abitur.</p>'+X3.time([['Jahr 1','Erfahrung sammeln'],['Jahr 2','Spezialisieren'],['Jahr 3','Meister starten'],['danach','Leitung, Studium, Selbstständig']],'Ein möglicher Plan nach der Ausbildung')}],
+Q:[
+{q:'Welche Qualifikationsstufe steht für Sachkundige im Veranstaltungsrigging?',a:['SQQ2','IP65','T1','DMX512'],e:'Die IGVW beschreibt Stufen für Rigging.'},
+{q:'Was braucht man für Bühnenpyrotechnik der Kategorie T2?',a:['Einen Befähigungsschein nach §20 SprengG','Nur einen Feuerlöscher','Einen Führerschein','Nichts'],e:'Dazu Lehrgang und Mindestalter.'},
+{q:'Wie alt muss man für T2-Pyrotechnik mindestens sein?',a:['21 Jahre','16 Jahre','18 Jahre','30 Jahre'],e:'T1 ab 18, T2 ab 21.'},
+{q:'Ab welchen Laserklassen braucht es eine Laserschutzbeauftragte Person?',a:['3R, 3B und 4','Nur Klasse 1','Klasse 2','Gar keine'],e:'Showlaser sind meist Klasse 4.'},
+{q:'Was berechtigt in vielen Bundesländern zum Studium ohne Abitur?',a:['Ein Meisterabschluss','Ein Staplerschein','Ein Konzertticket','Ein Pyro-Schein'],e:'Beruflich Qualifizierte dürfen studieren.'},
+{q:'Was ist ein Vorteil von Hersteller-Zertifikaten?',a:['Sie zeigen nachgewiesenes Wissen im Lebenslauf','Sie ersetzen die Ausbildung','Sie sind Pflicht für jeden Job','Sie gelten für immer für alles'],e:'Sie ergänzen die Ausbildung.'},
+{q:'Wie lange gilt ein Befähigungsschein meist?',a:['Fünf Jahre','Einen Tag','Für immer','Ein Monat'],e:'Dann wird er verlängert.'},
+{q:'Was ist ein sinnvoller erster Schritt nach der Ausbildung?',a:['Erfahrung in der Praxis sammeln','Sofort aufhören zu lernen','Nur noch Theorie lernen','Alles gleichzeitig'],e:'Praxis ist die Basis für alles Weitere.'}]}]});
+
+/* ================= Neue Lektionen für bestehende Extras ================= */
+const X30ADD={
+ma3:[
+{t:'Blind, Highlight und Oops',p:[
+{h:'Blind programmieren',b:'<p>Im <b>Blind</b>-Modus landen deine Änderungen nicht auf der Bühne. So kannst du während einer laufenden Show oder Probe Cues vorbereiten, ohne dass das Publikum etwas sieht.</p>'+X3.cmp({t:'Normal',i:['Programmer wirkt auf die Bühne','alle sehen jede Änderung']},{t:'Blind',i:['Bühne bleibt, wie sie ist','du arbeitest unsichtbar']},'Blind ist dein Hinterzimmer'),merke:'Blind = vorbereiten, ohne dass es jemand sieht.'},
+{h:'Preview',b:'<p>Mit <b>Preview</b> schaust du dir einen gespeicherten Cue in den Fenstern und der 3D-Ansicht an, ohne ihn auf der Bühne abzufahren. Ideal, um Fehler vor dem GO zu finden.</p>'},
+{h:'Highlight',b:'<p><b>Highlight</b> schaltet die ausgewählten Geräte auf gut sichtbare Werte, z. B. offen und hell. Damit findest du schnell, welches Gerät gerade angewählt ist, etwa beim Fokussieren.</p>'+X3.flow([['👆','Gerät wählen'],['🔦','Highlight'],['🎯','Fokussieren']],'Highlight hilft beim Einrichten')},
+{h:'Oops',b:'<p>Mit <b>Oops</b> machst du den letzten Befehl rückgängig, z. B. eine falsche Auswahl oder einen falschen Wert. Mehrfach drücken geht mehrere Schritte zurück.</p>',tip:'Vor großen Änderungen: Show speichern. Oops ist kein Ersatz für ein Backup.'},
+{h:'Off und Release',b:'<p><b>Off</b> schaltet eine laufende Sequenz oder einen Executor aus. Werte, die nirgends mehr gespielt werden, fallen auf ihre Grundwerte zurück. Lerne die Unterschiede am Übungspult, bevor du sie in der Show nutzt.</p>'},
+{h:'Sicher in der Show',b:X3.dodont([['Blind für Änderungen nutzen','Live im laufenden Cue herumprobieren'],['Clear vor dem Speichern prüfen','Mit vollem Programmer weiterarbeiten'],['Regelmäßig speichern','Stundenlang ohne Speichern']],'Gewohnheiten von Profis')}],
+Q:[
+{q:'Was bewirkt der Blind-Modus?',a:['Änderungen sind nicht auf der Bühne sichtbar','Alle Lampen gehen aus','Das Pult wird gesperrt','Die Show wird gelöscht'],e:'Man arbeitet unsichtbar.'},
+{q:'Wofür nutzt man Preview?',a:['Um einen Cue anzusehen, ohne ihn auf der Bühne abzufahren','Um die Show zu drucken','Um das Pult neu zu starten','Um DMX-Adressen zu setzen'],e:'Fehler vor dem GO finden.'},
+{q:'Wozu dient Highlight?',a:['Ausgewählte Geräte gut sichtbar machen','Den Programmer löschen','Cues speichern','Den Ton lauter machen'],e:'Praktisch beim Fokussieren.'},
+{q:'Was macht Oops?',a:['Den letzten Befehl rückgängig','Die Show speichern','Alle Geräte patchen','Das Pult ausschalten'],e:'Undo am grandMA3.'},
+{q:'Was ist kein Ersatz für ein Backup?',a:['Oops','Eine gespeicherte Showdatei auf USB','Ein zweites Pult mit Showdatei','Ein Session-Backup'],e:'Oops hilft nur bei den letzten Schritten.'},
+{q:'Was macht Off bei einer laufenden Sequenz?',a:['Es schaltet sie aus','Es speichert sie','Es dupliziert sie','Es macht sie heller'],e:'Werte fallen zurück.'},
+{q:'Was ist eine gute Gewohnheit während der Show?',a:['Änderungen im Blind vorbereiten','Live im laufenden Cue testen','Nie speichern','Den Programmer voll lassen'],e:'So sieht das Publikum keine Versuche.'},
+{q:'Was solltest du vor großen Änderungen tun?',a:['Die Show speichern','Das Pult ausschalten','Den Patch löschen','Nichts'],e:'Sicher ist sicher.'}]},
+{t:'Speichern: Merge, Overwrite, Update',p:[
+{h:'Store-Optionen',b:'<p>Speicherst du auf einen Cue, der schon existiert, fragt das Pult nach, was passieren soll.</p>'+X3.grid([['➕','Merge: hinzufügen'],['♻️','Overwrite: ersetzen'],['➖','Remove: entfernen'],['🆕','Create Second: neu daneben']],'Was beim Speichern passieren kann',2),merke:'Merge ergänzt, Overwrite ersetzt.'},
+{h:'Merge oder Overwrite?',b:X3.cmp({t:'Merge',i:['Alte Werte bleiben','Neue Werte kommen dazu','gut für Ergänzungen']},{t:'Overwrite',i:['Alte Werte weg','Nur neue Werte bleiben','gut für Neuanfang']},'Im Zweifel erst nachdenken, dann bestätigen')},
+{h:'Update',b:'<p>Mit <b>Update</b> überträgst du geänderte Werte in den Cue oder das Preset, aus dem sie stammen. Praktisch bei Proben: Position korrigieren, Update, fertig.</p>',tip:'Hast du ein Preset benutzt, wird beim Update das Preset geändert. Das wirkt dann auf alle Cues mit diesem Preset.'},
+{h:'Cue-Nummern clever wählen',b:'<p>Nummeriere Cues mit Abstand, z. B. 10, 20, 30. Dann ist Platz für spätere Cues wie 15 oder 22,5, ohne alles umzunummerieren.</p>'+X3.time([['10','Einlass'],['20','Intro'],['25','eingefügt'],['30','Song 1']],'Abstände lassen Platz')},
+{h:'Showdatei sichern',b:X3.steps(['Regelmäßig speichern (Save Show)','Vor jeder Show Kopie auf USB-Stick','Datum und Version im Dateinamen','Backup-Pult mit gleicher Datei','Nach der Show die finale Version sichern'],'Backup-Routine')},
+{h:'Versionen',b:'<p>Eine Showdatei passt nur zu bestimmten Software-Versionen. Vor dem Gastspiel klären, welche <b>Version</b> das Pult vor Ort hat.</p>',merke:'Gleiche Software-Version auf allen Pulten.'}],
+Q:[
+{q:'Was macht „Merge“ beim Speichern?',a:['Neue Werte kommen zu den alten dazu','Alle alten Werte werden gelöscht','Der Cue wird gelöscht','Die Show wird beendet'],e:'Merge ergänzt.'},
+{q:'Was macht „Overwrite“?',a:['Ersetzt den alten Inhalt komplett','Ergänzt nur','Speichert nichts','Macht eine Kopie auf USB'],e:'Alte Werte sind danach weg.'},
+{q:'Wofür ist Update praktisch?',a:['Geänderte Werte in den Ursprungs-Cue oder das Preset übernehmen','Software aktualisieren','Die Show drucken','Das Pult neu starten'],e:'Ideal in Proben.'},
+{q:'Was passiert beim Update eines Presets?',a:['Alle Cues mit diesem Preset ändern sich','Nur ein Cue ändert sich','Nichts','Das Preset wird gelöscht'],e:'Cues verweisen auf das Preset.'},
+{q:'Warum nummeriert man Cues mit Abstand (10, 20, 30)?',a:['Damit Platz für spätere Cues bleibt','Weil es schöner aussieht','Weil das Pult es verlangt','Wegen der GEMA'],e:'So muss man nicht umnummerieren.'},
+{q:'Was gehört in den Dateinamen einer Showdatei?',a:['Datum und Version','Der Name deines Haustiers','Nichts','Die Ticketpreise'],e:'So findet man die richtige Version.'},
+{q:'Was muss beim Gastspiel geklärt werden?',a:['Welche Software-Version das Pult vor Ort hat','Die Farbe des Pults','Der Hausmeister','Das Wetter'],e:'Showdateien passen nur zu bestimmten Versionen.'},
+{q:'Was ist Teil einer guten Backup-Routine?',a:['Vor jeder Show eine Kopie auf USB','Nie speichern','Nur ein Speicherort','Speichern nach der Tour'],e:'Mehrere Kopien, aktuell.'}]}],
+resolume:[
+{t:'Live-Kameras und NDI',p:[
+{h:'Live-Bild einbinden',b:'<p>Resolume kann nicht nur Clips abspielen, sondern auch <b>Live-Bilder</b> verarbeiten, z. B. Kameras auf der Bühne.</p>'+X3.grid([['📹','Capture-Karte (SDI/HDMI)'],['🌐','NDI über Netzwerk'],['🔁','Spout/Syphon (Programme)'],['🖥️','Bildschirm aufnehmen']],'Wege für Live-Quellen',2)},
+{h:'Capture-Karten',b:'<p>Eine <b>Capture-Karte</b> holt ein SDI- oder HDMI-Signal in den Rechner. Wichtig sind passende Auflösung und Bildrate, z. B. 1080p50.</p>',merke:'Bildrate der Kamera = Bildrate im System.'},
+{h:'NDI',b:'<p><b>NDI</b> überträgt Video über ein normales Netzwerk. Kameras, Rechner und Programme finden sich automatisch. Es braucht genug Bandbreite (Gigabit) und bringt etwas mehr Verzögerung als SDI.</p>'+X3.cmp({t:'SDI',i:['eigenes Kabel','sehr geringe Latenz','robust']},{t:'NDI',i:['übers Netzwerk','etwas mehr Latenz','flexibel, viele Quellen']},'Zwei Wege für Livebild')},
+{h:'Spout und Syphon',b:'<p>Mit <b>Spout</b> (Windows) und <b>Syphon</b> (Mac) tauschen Programme auf demselben Rechner Bilder aus, z. B. eine Grafik-Software schickt ihr Bild direkt in Resolume.</p>'},
+{h:'Latenz im Blick',b:'<p>Jede Station kostet Zeit: Kamera, Konverter, Capture, Effekte, Ausgabe, LED-Prozessor. Auf der IMAG-Leinwand sieht man das als Versatz zwischen Mund und Bild.</p>'+X3.flow([['📹','Kamera'],['🔀','Konverter'],['💻','Resolume'],['🟦','LED-Wand']],'Jedes Glied addiert Verzögerung'),tip:'Kette kurz halten und Effekte auf Live-Bildern sparsam einsetzen.'},
+{h:'Ausfall einplanen',b:'<p>Fällt das Kamerabild aus, sollte nicht einfach Schwarz kommen. Ein <b>Fallback-Clip</b> auf einem Layer darunter rettet die Situation.</p>',merke:'Unter jeder Live-Quelle liegt ein Notfall-Clip.'}],
+Q:[
+{q:'Womit holst du ein SDI-Kamerasignal in den Rechner?',a:['Mit einer Capture-Karte','Mit einem DMX-Node','Mit einem Mikrofon','Mit einem USB-Stick'],e:'Die Karte digitalisiert das Signal.'},
+{q:'Was ist NDI?',a:['Videoübertragung über das Netzwerk','Ein Lichtprotokoll','Eine Audiokarte','Ein Kabeltyp für Strom'],e:'Network Device Interface.'},
+{q:'Was ist ein Nachteil von NDI gegenüber SDI?',a:['Etwas mehr Latenz','Es braucht Strom','Es kann nur Ton','Es ist analog'],e:'Durch Kodierung entsteht Verzögerung.'},
+{q:'Wofür ist Spout gedacht?',a:['Bildaustausch zwischen Programmen auf einem Windows-Rechner','Ton über Funk','DMX über Netzwerk','Strom über Netzwerk'],e:'Auf dem Mac heißt es Syphon.'},
+{q:'Warum sollte die Bildrate der Kamera zum System passen?',a:['Sonst ruckelt oder flackert das Bild','Sonst wird es lauter','Sonst geht der Strom aus','Das ist egal'],e:'Gleiche Bildraten verhindern Ruckeln.'},
+{q:'Was sieht man bei zu viel Latenz auf der IMAG-Leinwand?',a:['Bild und Mund sind versetzt','Das Bild wird bunter','Das Bild wird heller','Nichts'],e:'Lippensynchronität leidet.'},
+{q:'Was hilft, wenn eine Live-Quelle ausfällt?',a:['Ein Fallback-Clip auf einem Layer darunter','Schwarzbild','Das Pult ausschalten','Neustart des Rechners'],e:'So sieht das Publikum keinen Ausfall.'},
+{q:'Wie hält man die Latenz klein?',a:['Kette kurz, wenige Effekte auf Livebildern','Möglichst viele Konverter','Viele Effekte','Lange Kabel'],e:'Jedes Glied kostet Zeit.'}]},
+{t:'BPM und Audio-Reaktivität',p:[
+{h:'BPM-Sync',b:'<p>Resolume hat ein eigenes <b>Tempo in BPM</b>. Clips, Effekte und Übergänge können im Takt laufen. Das Tempo setzt man per <b>Tap</b>, per Ableton Link oder über MIDI-Clock.</p>'+X3.grid([['👆','Tap-Taste'],['🔗','Ableton Link'],['🎹','MIDI-Clock'],['🎧','Audio-Analyse']],'Wege zum richtigen Tempo',2),merke:'Takt ist alles: Visuals im Beat wirken professionell.'},
+{h:'Audio-Analyse',b:'<p>Resolume kann einen Audioeingang analysieren und Parameter steuern lassen, z. B. Helligkeit auf der Bassdrum. Dabei wird das Signal in <b>Frequenzbereiche</b> aufgeteilt.</p>'+X3.bars([['Bass',90,'Kick'],['Mitten',55,'Stimme'],['Höhen',35,'Hi-Hat']],'Audiosignal nach Frequenzbändern',100)},
+{h:'Richtig einstellen',b:X3.steps(['Eigenen Audio-Feed vom FOH holen','Pegel prüfen, nicht übersteuern','Frequenzband wählen (z. B. Bass)','Schwelle und Abfall einstellen','Mit echter Musik testen'],'Audio-Reaktion einrichten'),tip:'Ein Raummikro reagiert auf Publikum und Hall. Ein sauberer Feed vom Pult ist besser.'},
+{h:'Weniger ist mehr',b:'<p>Wenn alles pulsiert, wirkt es unruhig. Gezielt einsetzen: ein Layer reagiert, der Rest läuft ruhig.</p>'+X3.dodont([['Ein Element im Beat','Alles blinkt gleichzeitig'],['Pausen in ruhigen Songs','Dauerfeuer 2 Stunden']],'Gestaltung mit Rhythmus')},
+{h:'Fotosensitivität',b:'<p>Schnelles Flackern kann bei manchen Menschen Anfälle auslösen. Sehr schnelle Hell-Dunkel-Wechsel (Strobe) sparsam einsetzen und auf Warnhinweise achten.</p>',merke:'Stroboskop-Effekte bewusst dosieren.'},
+{h:'Mit Licht zusammenspielen',b:'<p>Licht und Video sollten dasselbe Tempo haben. Viele Teams synchronisieren deshalb über Timecode, Ableton Link oder ein gemeinsames Tap.</p>'}],
+Q:[
+{q:'Womit kann man in Resolume das Tempo setzen?',a:['Tap, Ableton Link oder MIDI-Clock','Nur per DMX','Nur per Maus-Doppelklick auf das Logo','Gar nicht'],e:'Mehrere Wege führen zum Takt.'},
+{q:'Was macht die Audio-Analyse?',a:['Sie steuert Parameter nach dem Audiosignal','Sie nimmt den Ton auf','Sie macht den Ton lauter','Sie ersetzt das Mischpult'],e:'Zum Beispiel Helligkeit auf der Bassdrum.'},
+{q:'Welches Frequenzband passt zur Bassdrum?',a:['Bass','Höhen','Mitten','Ultraschall'],e:'Die Kick liegt tief.'},
+{q:'Woher sollte der Audio-Feed kommen?',a:['Direkt vom FOH-Pult','Von einem Raummikro neben dem Publikum','Vom Handy','Gar nicht'],e:'Ein sauberer Feed reagiert zuverlässig.'},
+{q:'Warum sollte nicht alles im Beat pulsieren?',a:['Es wirkt unruhig','Es ist verboten','Es kostet Strom','Es geht technisch nicht'],e:'Gezielt einsetzen.'},
+{q:'Was kann schnelles Flackern bei manchen Menschen auslösen?',a:['Anfälle','Bessere Laune','Hunger','Nichts'],e:'Fotosensitivität ernst nehmen.'},
+{q:'Was ist Ableton Link?',a:['Ein System, das Tempo zwischen Programmen synchronisiert','Ein Kabel','Ein Videocodec','Ein Lichtpult'],e:'Es läuft über das Netzwerk.'},
+{q:'Was tust du vor der Show mit der Audio-Reaktion?',a:['Mit echter Musik testen','Nichts','Ausschalten und hoffen','Auf maximal stellen'],e:'Nur so passen Schwelle und Abfall.'}]}],
+qlab:[
+{t:'Fade-Cues und Pegel',p:[
+{h:'Was ist ein Fade-Cue?',b:'<p>Ein <b>Fade-Cue</b> verändert einen anderen Cue über eine bestimmte Zeit, z. B. Musik in 5 Sekunden leiser machen. Er braucht ein <b>Ziel</b> (Target).</p>'+X3.flow([['🎵','Audio-Cue'],['📉','Fade-Cue 5 s'],['🔈','leiser']],'Der Fade-Cue zielt auf den Audio-Cue'),merke:'Fade-Cue = Veränderung über Zeit mit Ziel.'},
+{h:'Pegel in dB',b:'<p>QLab rechnet Pegel in <b>dB</b>. <b>0 dB</b> heißt unverändert, negative Werte sind leiser, <b>−∞</b> ist stumm.</p>'+X3.bars([['0 dB',100,'unverändert'],['−6 dB',75,'deutlich leiser'],['−20 dB',35,'leise'],['−∞',2,'stumm','#475569']],'Pegel im Überblick (Länge nur zur Anschauung)',100)},
+{h:'Stoppen nach dem Fade',b:'<p>Ein Fade auf −∞ macht den Cue nur stumm, er läuft aber weiter. Mit der Option <b>„Stop target when done“</b> wird er nach dem Fade wirklich beendet.</p>',tip:'Stumm laufende Cues verbrauchen Rechenleistung und können später plötzlich wieder zu hören sein.'},
+{h:'Fade-Kurven',b:'<p>Die Kurve bestimmt, wie sich der Pegel verändert. Eine <b>S-Kurve</b> klingt beim Ausblenden oft natürlicher als eine gerade Linie.</p>'},
+{h:'Ducking',b:'<p>Bei einer Ansage soll die Musik leiser werden und danach zurückkommen. Das löst man mit zwei Fade-Cues: einer runter, einer wieder hoch.</p>'+X3.time([['0 s','Musik läuft'],['2 s','Fade auf −15 dB'],['10 s','Ansage'],['14 s','Fade zurück auf 0 dB']],'Musik unter der Ansage')},
+{h:'Fades testen',b:X3.steps(['Ziel des Fade-Cues prüfen','Zeit und Pegel kontrollieren','„Stop target when done“ bei Ausblendern','Mit dem echten System anhören'],'Bevor es ernst wird')}],
+Q:[
+{q:'Was braucht ein Fade-Cue immer?',a:['Ein Ziel (Target)','Ein Video','Ein Mikrofon','Eine DMX-Adresse'],e:'Er verändert einen anderen Cue.'},
+{q:'Was bedeutet 0 dB in QLab?',a:['Pegel unverändert','Stumm','Doppelt so laut','Maximum, übersteuert'],e:'0 dB = keine Änderung.'},
+{q:'Was bedeutet −∞ dB?',a:['Stumm','Sehr laut','Normal','Halb so laut'],e:'Minus unendlich ist kein Ton.'},
+{q:'Wozu dient „Stop target when done“?',a:['Der Ziel-Cue wird nach dem Fade beendet','Der Fade wird übersprungen','Die Show stoppt','Das Mischpult schaltet ab'],e:'Sonst läuft der Cue stumm weiter.'},
+{q:'Welche Fade-Kurve klingt beim Ausblenden oft natürlicher?',a:['S-Kurve','Rechteck','Zickzack','Keine Kurve'],e:'Sanfter Anfang und sanftes Ende.'},
+{q:'Wie löst man Ducking unter einer Ansage?',a:['Ein Fade runter und später ein Fade wieder hoch','Musik stoppen und neu starten','Mikrofon lauter drehen','Gar nicht'],e:'Zwei Fade-Cues.'},
+{q:'Warum sind stumm weiterlaufende Cues problematisch?',a:['Sie kosten Leistung und können später wieder hörbar werden','Sie sind zu laut','Sie löschen die Show','Sie sind kein Problem'],e:'Lieber sauber stoppen.'},
+{q:'Wie prüfst du Fades am besten?',a:['Mit dem echten System anhören','Nur im Kopfhörer am Laptop','Gar nicht','Nur die Zahlen ansehen'],e:'Der Raum verändert den Eindruck.'}]},
+{t:'Group-Cues und Ordnung',p:[
+{h:'Group-Cues',b:'<p>Ein <b>Group-Cue</b> fasst mehrere Cues zusammen. So startest du mit einem GO z. B. Musik, Video und einen Licht-Befehl gleichzeitig.</p>'+X3.flow([['📦','Group'],['🎵','Audio'],['🎬','Video'],['💡','Licht-Befehl']],'Ein GO, mehrere Cues'),merke:'Group = mehrere Cues unter einem GO.'},
+{h:'Gruppen-Modi',b:X3.cmp({t:'Alle gleichzeitig',i:['Alle Cues starten mit dem GO','gut für Szenenwechsel']},{t:'Zeitleiste',i:['Cues starten zeitversetzt','gut für Abläufe mit festem Timing']},'Zwei häufige Arten, eine Gruppe abzuspielen')},
+{h:'Auto-continue und Auto-follow',b:'<ul><li><b>Auto-continue</b>: Der nächste Cue startet direkt nach dem Start dieses Cues (plus Wartezeit).</li><li><b>Auto-follow</b>: Der nächste Cue startet, wenn dieser Cue zu Ende ist.</li></ul>',tip:'Auto-Verkettungen farbig markieren, damit beim Proben niemand überrascht wird.'},
+{h:'Workspace aufräumen',b:X3.grid([['🔢','Cue-Nummern mit Abstand'],['🏷️','Klare Namen'],['🎨','Farben je Gewerk'],['📝','Notizen für Ansagen']],'Ordnung spart Nerven',2)},
+{h:'Dateien zusammenhalten',b:'<p>QLab verweist auf Audio- und Videodateien. Liegen sie woanders, fehlen sie auf dem Show-Rechner. Deshalb alle Medien in einen <b>Projektordner</b> neben die Workspace-Datei legen.</p>',merke:'Workspace und Medien in einen Ordner.'},
+{h:'Vor der Show',b:X3.steps(['Alle Cues einmal durchspielen','Fehlende Dateien? (Warnsymbole prüfen)','Backup-Rechner mit gleicher Version','Panic-Taste kennen (alles sanft stoppen)'],'Checkliste QLab')}],
+Q:[
+{q:'Was ist ein Group-Cue?',a:['Mehrere Cues unter einem GO zusammengefasst','Ein Cue für das Publikum','Eine Gruppe von Mikrofonen','Ein Lichtpult-Befehl'],e:'Er bündelt Cues.'},
+{q:'Was macht Auto-follow?',a:['Startet den nächsten Cue, wenn dieser zu Ende ist','Startet alle Cues sofort','Stoppt die Show','Löscht den Cue'],e:'Folgen nach dem Ende.'},
+{q:'Was macht Auto-continue?',a:['Startet den nächsten Cue direkt nach dem Start dieses Cues','Wartet, bis der Cue zu Ende ist','Wiederholt den Cue','Nichts'],e:'Weiter mit dem Start.'},
+{q:'Warum legt man Medien in einen Projektordner?',a:['Damit keine Dateien auf dem Show-Rechner fehlen','Damit sie größer werden','Wegen der GEMA','Aus Langeweile'],e:'QLab verweist auf die Dateien.'},
+{q:'Wofür sind Farben im Workspace nützlich?',a:['Gewerke und Besonderheiten schnell erkennen','Für schönere Fotos','Sie ändern den Klang','Gar nicht'],e:'Ordnung hilft in der Show.'},
+{q:'Was tut die Panic-Funktion?',a:['Stoppt alles sanft','Löscht den Workspace','Spielt alle Cues ab','Öffnet ein neues Projekt'],e:'Gut zu kennen für Notfälle.'},
+{q:'Was zeigt ein Warnsymbol an einem Cue oft?',a:['Eine fehlende Datei oder ein fehlendes Ziel','Dass der Cue fertig ist','Dass er besonders gut ist','Nichts'],e:'Vor der Show prüfen.'},
+{q:'Welcher Gruppen-Modus passt zu einem Ablauf mit festem Timing?',a:['Zeitleiste','Alle gleichzeitig ohne Zeit','Zufall','Keiner'],e:'Cues starten zeitversetzt.'}]}],
+dante:[
+{t:'Clock und Latenz',p:[
+{h:'Eine Uhr für alle',b:'<p>Alle Dante-Geräte arbeiten im gleichen Takt. Ein Gerät wird automatisch zum <b>Leader</b> (früher „Master“), alle anderen folgen. Die Uhr läuft über <b>PTP</b> (Precision Time Protocol) im Netzwerk.</p>'+X3.flow([['⏱️','Leader-Clock'],['🔀','Switch'],['🎚️','Follower']],'Ein Leader gibt den Takt vor'),merke:'Ein Leader, viele Follower.'},
+{h:'Leader festlegen',b:'<p>Man kann ein Gerät als <b>Preferred Leader</b> markieren, z. B. das Pult. Hat ein Gerät einen externen Takt (Word Clock), kann es diesen ins Netz geben.</p>',tip:'Im Dante Controller zeigt die Clock-Status-Ansicht, wer Leader ist.'},
+{h:'Samplerate',b:'<p>Alle Geräte, die miteinander verbunden werden, brauchen die <b>gleiche Samplerate</b>, z. B. 48 kHz. Sonst lassen sich keine Verbindungen herstellen.</p>'+X3.stats([['48 kHz','Standard Live'],['96 kHz','möglich'],['=','alle gleich','#16a34a']],'Samplerate abgleichen')},
+{h:'Latenz',b:'<p>Bei jedem Empfänger stellst du eine <b>Latenz</b> ein. Kleine Werte sind schneller, brauchen aber ein gutes Netz mit wenigen Switches.</p>'+X3.bars([['0,25 ms',0.25,'1 Switch'],['0,5 ms',0.5,'kleines Netz'],['1 ms',1,'Standard'],['2 ms',2,'großes Netz'],['5 ms',5,'sehr groß, viele Hops']],'Typische Dante-Latenzen',5.5)},
+{h:'Zu wenig Latenz',b:'<p>Ist die Latenz zu klein, kommen Pakete zu spät an. Man hört <b>Klicks und Aussetzer</b> und sieht im Dante Controller späte Pakete. Dann Latenz erhöhen.</p>',merke:'Klicks im Dante-Netz? Latenz prüfen.'},
+{h:'Switch-Einstellungen',b:X3.grid([['🚦','QoS für PTP und Audio'],['🔕','EEE (Green Ethernet) aus'],['⚡','Gigabit'],['📋','Konfiguration dokumentieren']],'Typische Switch-Einstellungen für Dante',2)}],
+Q:[
+{q:'Wie heißt das Gerät, das im Dante-Netz den Takt vorgibt?',a:['Leader','Follower','Node','Router'],e:'Früher hieß es Master.'},
+{q:'Über welches Protokoll läuft die Dante-Clock?',a:['PTP','DMX','MIDI','HTTP'],e:'Precision Time Protocol.'},
+{q:'Was muss bei verbundenen Dante-Geräten gleich sein?',a:['Die Samplerate','Die Gehäusefarbe','Der Hersteller','Die Kabellänge'],e:'Sonst gibt es keine Verbindung.'},
+{q:'Welche Latenz ist bei Dante ein typischer Standardwert?',a:['1 ms','1 s','100 ms','10 s'],e:'Je nach Netzgröße mehr oder weniger.'},
+{q:'Was hört man bei zu kleiner Latenz?',a:['Klicks und Aussetzer','Mehr Bass','Gar nichts','Hall'],e:'Pakete kommen zu spät.'},
+{q:'Welche Switch-Funktion sollte für Dante aus sein?',a:['EEE (Green Ethernet)','Strom','Alle Ports','Die Lüfter'],e:'Energiesparfunktionen stören das Timing.'},
+{q:'Wozu dient QoS im Switch?',a:['Takt und Audio bekommen Vorrang','Mehr WLAN','Lichter schalten','Videos abspielen'],e:'Zeitkritische Pakete zuerst.'},
+{q:'Was kann man als „Preferred Leader“ festlegen?',a:['Ein bestimmtes Gerät, z. B. das Pult','Die Lautstärke','Den Switch-Namen','Den Stromkreis'],e:'Es wird bevorzugt Leader.'}]},
+{t:'Redundanz: Primary und Secondary',p:[
+{h:'Zwei Netze',b:'<p>Viele Dante-Geräte haben zwei Anschlüsse: <b>Primary</b> und <b>Secondary</b>. Im redundanten Modus läuft das Audio gleichzeitig über <b>zwei komplett getrennte Netze</b>. Fällt eins aus, spielt das andere weiter, ohne Unterbrechung.</p>'+X3.cmp({t:'Primary',c:'#2563eb',i:['eigener Switch','eigene Kabel','z. B. blau']},{t:'Secondary',c:'#e11d48',i:['eigener Switch','eigene Kabel','z. B. rot']},'Zwei Netze, die sich nie berühren'),merke:'Primary und Secondary nie miteinander verbinden.'},
+{h:'Was passiert beim Verbinden?',b:'<p>Verbindet jemand die beiden Netze, entsteht ein Durcheinander mit doppelten Paketen. Das kann das ganze Netz lahmlegen. Darum: farbige Kabel und klare Beschriftung.</p>'+X3.dodont([['Blau nur in blaue Switches','Blau und Rot im selben Switch'],['Ports beschriften','„Mal eben“ umstecken']],'Getrennt heißt getrennt')},
+{h:'Switched-Modus',b:'<p>Im <b>Switched-Modus</b> nutzt das Gerät beide Buchsen wie einen kleinen Switch, z. B. um Geräte durchzuschleifen. Dann gibt es <b>keine Redundanz</b>.</p>'},
+{h:'Redundanz prüfen',b:X3.steps(['Im Dante Controller Primary und Secondary auf Status prüfen','Ein Kabel ziehen: Ton läuft weiter?','Wieder einstecken, Status grün?','Das Gleiche mit dem anderen Netz'],'Vor der Show testen')},
+{h:'Switches doppelt versorgen',b:'<p>Redundanz nützt wenig, wenn beide Switches am gleichen Stromkreis hängen. Getrennte Stromkreise oder <b>USV</b> für die Netzwerktechnik.</p>',tip:'Auch die Stromversorgung gehört ins Redundanzkonzept.'},
+{h:'Wann lohnt sich das?',b:X3.grid([['🏟️','Große Konzerte'],['📺','Liveübertragung'],['🎭','Theater mit vielen Kanälen'],['🏛️','Festinstallation']],'Wo Redundanz Standard ist',2)}],
+Q:[
+{q:'Was ist der redundante Modus bei Dante?',a:['Audio läuft gleichzeitig über zwei getrennte Netze','Audio läuft doppelt so laut','Zwei Pulte mischen gleichzeitig','Audio läuft über WLAN'],e:'Fällt eins aus, läuft das andere weiter.'},
+{q:'Darf man Primary- und Secondary-Netz verbinden?',a:['Nein, nie','Ja, immer','Nur bei Stromausfall','Nur am Wochenende'],e:'Das kann das Netz lahmlegen.'},
+{q:'Was hilft, Verwechslungen zu vermeiden?',a:['Farbige Kabel und Beschriftung','Alle Kabel grau','Kabel nicht beschriften','Zufällig stecken'],e:'Z. B. blau = Primary, rot = Secondary.'},
+{q:'Was bedeutet der Switched-Modus?',a:['Beide Buchsen arbeiten wie ein Switch, keine Redundanz','Volle Redundanz','Der Ton wird abgeschaltet','Das Gerät ist aus'],e:'Zum Durchschleifen.'},
+{q:'Wie testest du die Redundanz?',a:['Ein Netzkabel ziehen und prüfen, ob der Ton weiterläuft','Gar nicht','Nur in der Show','Alle Kabel ziehen'],e:'Vor der Show, nicht in ihr.'},
+{q:'Was gehört noch zum Redundanzkonzept?',a:['Getrennte Stromversorgung oder USV für die Switches','Ein zweites Catering','Eine zweite Kasse','Nichts'],e:'Gleicher Stromkreis = gleicher Ausfall.'},
+{q:'Wo ist Dante-Redundanz üblich?',a:['Große Konzerte und Liveübertragungen','Im Partykeller','Nie','Nur bei Kopfhörern'],e:'Wo Ausfall teuer ist.'},
+{q:'Welche zwei Anschlüsse haben viele Dante-Geräte?',a:['Primary und Secondary','Input und Output für Strom','Links und Rechts','DMX In und Out'],e:'Für zwei getrennte Netze.'}]}],
+netz:[
+{t:'IP-Adressen und Subnetze',p:[
+{h:'Aufbau einer IPv4-Adresse',b:'<p>Eine <b>IPv4-Adresse</b> besteht aus 4 Zahlen von 0 bis 255, z. B. <b>192.168.1.20</b>. Die <b>Subnetzmaske</b> sagt, welcher Teil das Netz und welcher das Gerät ist.</p>'+X3.cmp({t:'Netzteil',i:['192.168.1','bei allen Geräten gleich']},{t:'Geräteteil',i:['.20','bei jedem Gerät anders']},'Bei Maske 255.255.255.0 (/24)'),merke:'Gleiches Netz = gleicher Netzteil der Adresse.'},
+{h:'Die Maske /24',b:'<p>255.255.255.0 schreibt man kurz <b>/24</b>. Die ersten drei Zahlen sind das Netz, die letzte das Gerät. Nutzbar sind .1 bis .254.</p>'+X3.stats([['.0','Netzadresse','#475569'],['.1–.254','für Geräte','#16a34a'],['.255','Broadcast','#475569']],'Im /24-Netz gibt es 254 nutzbare Adressen')},
+{h:'Größere Netze',b:'<p>Mit <b>255.255.0.0 (/16)</b> sind die ersten zwei Zahlen das Netz. Das ergibt über 65.000 Adressen. Art-Net nutzt oft sogar <b>/8</b> (255.0.0.0).</p>'+X3.bars([['/24',254,'254 Geräte'],['/16',65534,'65.534 Geräte'],['/8',16777214,'16,7 Mio.']],'Je kleiner die Zahl hinter dem Schrägstrich, desto größer das Netz',20000000)},
+{h:'Gleiches Netz?',b:'<p>Zwei Geräte sprechen ohne Router nur miteinander, wenn sie im <b>gleichen Netz</b> sind.</p>'+X3.dodont([['192.168.1.10 und 192.168.1.50 (/24)','192.168.1.10 und 192.168.2.10 (/24)'],['Gleiche Maske auf allen Geräten','Unterschiedliche Masken']],'Beispiele bei Maske 255.255.255.0')},
+{h:'Fest oder DHCP?',b:'<p><b>DHCP</b> verteilt Adressen automatisch. In Show-Netzen nimmt man für wichtige Geräte lieber <b>feste Adressen</b>, damit Pult und Node sich nach jedem Neustart wiederfinden.</p>',tip:'Ein DHCP-Server mit festen Zuordnungen (Reservierungen) verbindet beide Vorteile.'},
+{h:'Ping',b:'<p>Mit <b>ping</b> prüfst du, ob ein Gerät erreichbar ist, z. B. <b>ping 192.168.1.20</b>. Kommt eine Antwort, stimmen Kabel und Adresse.</p>',merke:'Erst pingen, dann Einstellungen suchen.'}],
+Q:[
+{q:'Aus wie vielen Zahlen besteht eine IPv4-Adresse?',a:['4','2','6','8'],e:'Jede Zahl von 0 bis 255.'},
+{q:'Wie schreibt man 255.255.255.0 kurz?',a:['/24','/8','/16','/32'],e:'24 Bit sind Netzteil.'},
+{q:'Wie viele Geräte passen in ein /24-Netz?',a:['254','256','1000','24'],e:'.0 und .255 sind reserviert.'},
+{q:'Welche Adresse ist im /24-Netz die Broadcast-Adresse?',a:['.255','.1','.0','.100'],e:'Sie erreicht alle Geräte im Netz.'},
+{q:'Sind 192.168.1.10 und 192.168.2.10 bei /24 im gleichen Netz?',a:['Nein','Ja','Nur mit WLAN','Nur nachts'],e:'Die dritte Zahl unterscheidet sich.'},
+{q:'Welche Maske nutzt Art-Net häufig?',a:['255.0.0.0','255.255.255.255','0.0.0.0','255.255.255.0 immer'],e:'Das entspricht /8.'},
+{q:'Warum nutzt man in Show-Netzen gern feste IP-Adressen?',a:['Geräte finden sich nach Neustart sicher wieder','Weil DHCP verboten ist','Weil es schneller lädt','Wegen der Farbe'],e:'Stabilität geht vor.'},
+{q:'Womit prüfst du schnell, ob ein Gerät erreichbar ist?',a:['Mit ping','Mit einem Multimeter','Mit einem Lux-Meter','Mit dem Lichtpult'],e:'Antwort = Kabel und Adresse stimmen.'}]},
+{t:'WLAN für die Show',p:[
+{h:'2,4 GHz oder 5 GHz?',b:X3.cmp({t:'2,4 GHz',i:['größere Reichweite','nur 3 freie Kanäle (1, 6, 11)','oft überfüllt']},{t:'5 GHz',i:['mehr Kanäle','weniger Störungen','kürzere Reichweite']},'Zwei WLAN-Bänder'),merke:'Bei vielen Menschen: 5 GHz bevorzugen.'},
+{h:'Volle Halle, volles Funkband',b:'<p>Mit Publikum kommen Tausende Smartphones. Sie suchen WLAN und funken selbst. Ein WLAN, das beim Aufbau perfekt lief, kann mit Publikum plötzlich hängen.</p>',tip:'WLAN immer auch bei voller Halle testen, z. B. in der ersten Show sehr wachsam sein.'},
+{h:'Wofür WLAN?',b:X3.dodont([['Tablet zum Einmessen und Fernsteuern','Haupt-Datenstrom fürs Licht'],['Notizen, Remote-App','Show-kritische Audio- oder Videoverbindungen'],['Eigener Access Point','Hallen-WLAN für Gäste']],'WLAN ist Komfort, kein Rückgrat')},
+{h:'Access Point richtig aufstellen',b:X3.steps(['Hoch und mit Sichtverbindung montieren','Kanal mit wenig Belegung wählen','Eigenes, verschlüsseltes Netz (WPA2/WPA3)','Netzname nicht nach der Produktion benennen','Mit Kabel ans Show-Netz, nicht per Mesh'],'Eigener AP für die Technik')},
+{h:'Sicherheit',b:'<p>Ein offenes Technik-WLAN lädt Fremde ein. Starke Passwörter, kein Zugang für Gäste, und kein direkter Weg ins Internet.</p>',merke:'Technik-WLAN: verschlüsselt, privat, ohne Gäste.'},
+{h:'WLAN und Funkmikros',b:'<p>WLAN funkt in anderen Bereichen als die meisten Funkmikros. Digitale Funksysteme im <b>2,4-GHz-Band</b> teilen sich aber den Platz mit WLAN. Dann sorgfältig planen oder auf andere Bänder ausweichen.</p>'}],
+Q:[
+{q:'Welche Kanäle sind bei 2,4 GHz überlappungsfrei?',a:['1, 6 und 11','1, 2 und 3','10, 20 und 30','Alle'],e:'Nur drei Kanäle stören sich nicht.'},
+{q:'Welches Band hat mehr Kanäle und weniger Störungen?',a:['5 GHz','2,4 GHz','900 MHz','Beide gleich'],e:'Dafür kürzere Reichweite.'},
+{q:'Warum kann WLAN mit Publikum schlechter werden?',a:['Tausende Smartphones belegen das Funkband','Das Publikum ist zu laut','Es wird zu warm','WLAN mag keine Menschen'],e:'Testen mit voller Halle.'},
+{q:'Wofür sollte man WLAN in der Show NICHT nutzen?',a:['Show-kritische Datenströme','Tablet zum Fernsteuern','Notizen','Remote-App beim Einmessen'],e:'WLAN ist Komfort, kein Rückgrat.'},
+{q:'Wie sichert man ein Technik-WLAN?',a:['Verschlüsselung mit WPA2 oder WPA3 und starkem Passwort','Offen lassen','Passwort 1234','Netzname = Passwort'],e:'Kein Zugang für Fremde.'},
+{q:'Wie wird der Access Point am besten ans Show-Netz angebunden?',a:['Per Kabel','Per Mesh über drei andere APs','Per Bluetooth','Gar nicht'],e:'Kabel ist stabiler.'},
+{q:'Wo sollte ein Access Point hängen?',a:['Hoch, mit Sichtverbindung','Im Case auf dem Boden','Hinter einer LED-Wand','In einem Metallschrank'],e:'Hindernisse dämpfen das Signal.'},
+{q:'Mit welchem Funk teilt sich WLAN im 2,4-GHz-Band den Platz?',a:['Mit manchen digitalen Funksystemen','Mit DMX-Kabeln','Mit Glasfaser','Mit nichts'],e:'Dann sorgfältig planen.'}]}],
+pyro:[
+{t:'Pyrotechnik: Recht und Kategorien',p:[
+{h:'Kategorien',b:'<p>Das Sprengstoffgesetz teilt pyrotechnische Gegenstände in Kategorien ein:</p>'+X3.scale([['F1–F4','Feuerwerk','F1 sehr geringe Gefahr bis F4 nur für Fachleute','#d97706'],['T1','Bühne','geringe Gefahr, für Bühnen, ab 18','#16a34a'],['T2','Bühne','nur für Personen mit Fachkenntnis, ab 21','#e11d48'],['P1/P2','Sonstige','z. B. technische Pyrotechnik','#475569']],'Kategorien nach §3a SprengG'),merke:'T2 = nur mit Befähigungsschein.'},
+{h:'Befähigungsschein',b:'<p>Wer T2-Effekte verwendet, braucht einen <b>Befähigungsschein nach §20 SprengG</b>. Dafür gibt es einen Lehrgang, eine Prüfung und eine Zuverlässigkeitsprüfung. Der Schein wird meist für fünf Jahre ausgestellt.</p>'},
+{h:'Anzeigen und genehmigen',b:X3.steps(['Effekte bei der zuständigen Behörde anzeigen (meist zwei Wochen vorher)','Mit Feuerwehr und Betreiber abstimmen','Effekte vor Ort erproben','Gefährdungsbeurteilung dokumentieren','Freigabe in der technischen Probe'],'Typischer Ablauf, je nach Bundesland unterschiedlich'),tip:'Die genauen Fristen und Stellen unterscheiden sich je nach Land und Stadt. Frühzeitig nachfragen.'},
+{h:'Sicherheitsabstände',b:'<p>Abstände stehen auf dem Gegenstand oder in der Gebrauchsanleitung. Fehlen Angaben, nennt z. B. die Berliner Feuerwehr als Faustformel: <b>Abstand = 1,3 × größte Effektweite oder -höhe</b>.</p>'+X3.stats([['5 m','Effekthöhe'],['× 1,3','Faktor'],['6,5 m','Sicherheitsabstand','#e11d48']],'Beispielrechnung'),merke:'Herstellerangaben gehen immer vor.'},
+{h:'Wind und Pyro',b:'<p>Draußen wird die <b>Windgeschwindigkeit gemessen und protokolliert</b>. Bei stärkerem Wind müssen Abstände in Windrichtung vergrößert oder Effekte gestrichen werden.</p>'},
+{h:'Am Showtag',b:X3.grid([['🚧','Sicherheitsbereich frei'],['🧯','Löschmittel bereit'],['👁️','Sicht auf den Effekt'],['🛑','Not-Aus in der Hand'],['📢','Freigabe per Funk'],['📝','Protokoll']],'Pyro nie ohne Aufsicht')}],
+Q:[
+{q:'Welche Kategorie gilt für Bühnenpyrotechnik mit geringer Gefahr?',a:['T1','F4','P2','T2'],e:'T1 ist für Bühnen, geringe Gefahr.'},
+{q:'Was braucht man für T2-Pyrotechnik?',a:['Einen Befähigungsschein nach §20 SprengG','Nur einen Feuerlöscher','Einen Führerschein','Eine GEMA-Lizenz'],e:'T2 ist nur für Personen mit Fachkenntnis.'},
+{q:'Ab welchem Alter darf man mit T2 umgehen?',a:['21 Jahre','16 Jahre','18 Jahre','25 Jahre'],e:'Plus Befähigungsschein.'},
+{q:'Was gilt für Sicherheitsabstände zuerst?',a:['Die Angaben auf dem Gegenstand oder in der Anleitung','Was sich gut anfühlt','Immer genau 1 m','Gar nichts'],e:'Herstellerangaben gehen vor.'},
+{q:'Wie groß ist nach der Faustformel der Abstand bei 5 m Effekthöhe?',a:['6,5 m','5 m','1,3 m','13 m'],e:'5 × 1,3 = 6,5 m.'},
+{q:'Was wird bei Pyro im Freien gemessen und protokolliert?',a:['Die Windgeschwindigkeit','Die Lautstärke','Die Luftfeuchtigkeit der Garderobe','Die Ticketzahl'],e:'Wind verändert die Gefahrenzone.'},
+{q:'Wie lange gilt ein Befähigungsschein meist?',a:['Fünf Jahre','Einen Monat','Für immer','Ein Jahr'],e:'Dann wird er verlängert.'},
+{q:'Was gehört am Showtag zur Pyro-Aufsicht?',a:['Sicht auf den Effekt und Not-Aus in der Hand','Effekte automatisch und unbeobachtet','Löschmittel im Lager','Kein Protokoll'],e:'Pyro nie ohne Aufsicht.'}]},
+{t:'Nebel, Haze und Brandmelder',p:[
+{h:'Nebel oder Haze?',b:X3.cmp({t:'Nebel',i:['dichte Wolken','sichtbare Schwaden','oft Glykol-Fluid']},{t:'Haze',i:['feiner Dunst','macht Lichtstrahlen sichtbar','hält lange in der Luft']},'Zwei Arten, Licht sichtbar zu machen'),merke:'Haze für Strahlen, Nebel für Effekte.'},
+{h:'Bodennebel',b:'<p><b>Bodennebel</b> entsteht mit Trockeneis, CO₂, flüssigem Stickstoff oder gekühltem Nebel. CO₂ ist schwerer als Luft und sammelt sich in <b>Gräben und Senken</b>. Dort kann der Sauerstoff knapp werden.</p>',tip:'Orchestergraben und Unterbühne bei CO₂-Effekten gut lüften und überwachen.'},
+{h:'Brandmeldeanlage',b:'<p>Optische Rauchmelder erkennen Nebel als Rauch. Ohne Absprache gibt es <b>Fehlalarm</b>, im schlimmsten Fall rückt die Feuerwehr an und die Halle wird geräumt.</p>'+X3.steps(['Nebeleinsatz vorher mit Betreiber abstimmen','Melder nur durch Befugte abschalten lassen','Ersatzmaßnahme festlegen (z. B. Brandsicherheitswache)','Nach dem Einsatz Melder wieder aktivieren'],'Ablauf mit der Brandmeldeanlage'),merke:'Nie selbst Melder abkleben oder abschalten.'},
+{h:'Fluid und Gesundheit',b:'<p>Nur die vom Hersteller freigegebenen <b>Fluids</b> verwenden. Sehr dichter Nebel kann reizen. Auf Rettungswege achten: Sie müssen sichtbar bleiben.</p>'},
+{h:'Sicht und Rettungswege',b:X3.dodont([['Rettungszeichen bleiben sichtbar','Notausgang im dichten Nebel'],['Dosiert und geplant','Dauerfeuer bis nichts mehr zu sehen ist'],['Lüftung abgestimmt','Lüftung bläst alles in den Saal']],'Nebel mit Augenmaß')},
+{h:'Technik pflegen',b:'<p>Nebelmaschinen regelmäßig reinigen, Fluid nicht mischen, und beim Transport auslaufsicher verstauen. Haze-Rückstände können Optiken und Lüfter verschmutzen.</p>'}],
+Q:[
+{q:'Wofür nutzt man Haze?',a:['Um Lichtstrahlen sichtbar zu machen','Um den Raum zu kühlen','Um Ton zu verbessern','Um Strom zu sparen'],e:'Feiner Dunst zeigt die Strahlen.'},
+{q:'Wo sammelt sich CO₂ von Bodennebel?',a:['In Gräben und Senken','An der Decke','Gar nicht','Im Lautsprecher'],e:'CO₂ ist schwerer als Luft.'},
+{q:'Was ist die Gefahr von CO₂ in Senken?',a:['Sauerstoffmangel','Zu viel Licht','Lärm','Stromschlag'],e:'Gut lüften und überwachen.'},
+{q:'Warum muss Nebel mit der Brandmeldeanlage abgestimmt werden?',a:['Optische Melder halten Nebel für Rauch','Melder lieben Nebel','Wegen der GEMA','Gar nicht nötig'],e:'Sonst gibt es Fehlalarm.'},
+{q:'Wer darf Brandmelder abschalten?',a:['Nur befugte Personen nach Absprache','Jeder Techniker selbst','Das Publikum','Niemand muss das klären'],e:'Mit Ersatzmaßnahme.'},
+{q:'Was ist eine typische Ersatzmaßnahme bei abgeschalteten Meldern?',a:['Eine Brandsicherheitswache','Mehr Nebel','Lauter Musik','Nichts'],e:'So bleibt der Brandschutz gewährleistet.'},
+{q:'Was muss im Nebel sichtbar bleiben?',a:['Rettungszeichen und Notausgänge','Das Catering','Das Bühnenlogo','Die Kasse'],e:'Rettungswege gehen vor.'},
+{q:'Welche Fluids darf man verwenden?',a:['Nur vom Hersteller freigegebene','Jedes beliebige','Selbstgemischte','Speiseöl'],e:'Andere Fluids können schaden.'}]}],
+event:[
+{t:'Besucherzahlen und Flächen',p:[
+{h:'Wie viele passen rein?',b:'<p>Die Muster-Versammlungsstättenverordnung gibt vor, mit wie vielen Personen pro Fläche man rechnet:</p>'+X3.stats([['2/m²','Stehplätze'],['2/m²','Sitzreihen','#0e7490'],['1/m²','Sitze an Tischen','#16a34a']],'Personen je m² Grundfläche'),merke:'Stehplätze: 2 Personen pro m².'},
+{h:'Rechenbeispiel',b:'<p>Eine Stehfläche von 30 m × 20 m = 600 m². Bei 2 Personen pro m² sind das <b>1.200 Personen</b>. Bühne, Technik und Gänge werden vorher abgezogen.</p>'+X3.flow(['600 m² Fläche','× 2 Pers./m²','1.200 Personen'],'Fläche mal Dichte'),tip:'Mischpult, Kamerapodeste und Bars brauchen Platz. Ehrlich abziehen!'},
+{h:'Bühnengraben',b:'<p>Vor Szenenflächen mit Stehplätzen muss eine <b>Abschrankung</b> mit einem mindestens <b>2 m breiten Gang</b> für Ordnungsdienst und Rettungskräfte sein.</p>',merke:'Graben vor der Bühne: mindestens 2 m.'},
+{h:'Große Konzerte',b:'<p>Bei mehr als <b>5.000 Stehplätzen</b> vor einer Bühne braucht es mindestens zwei weitere Abschrankungen. So entstehen Bereiche, die nur von den Seiten zugänglich sind. Das verhindert gefährliches Drücken nach vorn.</p>'+X3.scale([['Front','Erster Bereich','direkt vor dem Graben','#e11d48'],['Mitte','Zweiter Bereich','nur seitlich zugänglich','#d97706'],['Hinten','Rest','offener Bereich','#16a34a']],'Bereiche bei großen Stehplatzkonzerten')},
+{h:'Blöcke und Wellenbrecher',b:'<p>Stehplätze werden in Blöcken für höchstens <b>2.500 Personen</b> angeordnet. Auf Stufen-Stehplätzen gibt es <b>Wellenbrecher</b>, Schranken, die Druckwellen in der Menge brechen.</p>'},
+{h:'Dichte erkennen',b:X3.scale([['bis 2/m²','Entspannt','Bewegung frei möglich','#16a34a'],['3–4/m²','Eng','Bewegung eingeschränkt, beobachten','#d97706'],['ab 5/m²','Kritisch','Körperkontakt, Wellen in der Menge möglich: handeln','#e11d48']],'Grobe Einordnung der Personendichte'),tip:'Wellenbewegungen in der Menge sind ein Alarmzeichen. Sofort an die Sicherheitsleitung melden.'}],
+Q:[
+{q:'Mit wie vielen Personen pro m² rechnet man bei Stehplätzen?',a:['2','1','5','10'],e:'So steht es in der MVStättVO.'},
+{q:'Wie viele Personen passen bei 600 m² Stehfläche (2/m²)?',a:['1.200','600','300','2.400'],e:'600 × 2 = 1.200.'},
+{q:'Wie breit muss der Gang zwischen Bühne und Abschrankung mindestens sein?',a:['2 m','50 cm','10 m','Gar kein Gang'],e:'Für Ordnungsdienst und Rettung.'},
+{q:'Ab wie vielen Stehplätzen vor der Bühne braucht es zusätzliche Abschrankungen?',a:['Mehr als 5.000','Mehr als 50','Mehr als 500','Mehr als 50.000'],e:'Mindestens zwei weitere.'},
+{q:'Wie groß darf ein Stehplatzblock höchstens sein?',a:['2.500 Personen','250 Personen','25.000 Personen','Unbegrenzt'],e:'Getrennt durch Abschrankungen.'},
+{q:'Was sind Wellenbrecher?',a:['Schranken, die Druckwellen in der Menge brechen','Lautsprecher für Bass','Wasserbecken','Ein Lichteffekt'],e:'Sie verhindern gefährliches Drücken.'},
+{q:'Ab welcher Dichte wird es kritisch?',a:['Ab etwa 5 Personen pro m²','Ab 1 Person pro m²','Ab 2 Personen pro m²','Nie'],e:'Dann sind Wellen in der Menge möglich.'},
+{q:'Was tust du, wenn du Wellenbewegungen in der Menge siehst?',a:['Sofort an die Sicherheitsleitung melden','Lauter machen','Weiterarbeiten','Fotos machen'],e:'Ein Alarmzeichen.'}]},
+{t:'Funk und Kommunikation im Ernstfall',p:[
+{h:'Funkdisziplin',b:X3.steps(['Erst denken, dann drücken','Kurz warten nach dem Drücken','Wer ruft wen: „Bühne für FOH“','Kurz und klar sprechen','Bestätigen: „Verstanden“'],'So funkt man richtig'),merke:'Kurz, klar, bestätigt.'},
+{h:'Kanäle',b:X3.grid([['🔦','Kanal 1: Produktion'],['🔊','Kanal 2: Ton'],['💡','Kanal 3: Licht'],['🚨','Sicherheit: frei halten']],'Beispiel für eine Kanalbelegung',2),tip:'Der Kanal der Sicherheit bleibt frei für Notfälle. Kein Smalltalk!'},
+{h:'Codewörter',b:'<p>Viele Veranstaltungen nutzen <b>Codewörter</b>, damit eine Durchsage das Personal alarmiert, ohne Panik im Publikum auszulösen. Welche Wörter gelten, steht im <b>Sicherheitskonzept</b> und wird im Briefing erklärt.</p>',merke:'Codewörter vor der Show kennen.'},
+{h:'Show-Stopp',b:'<p>Bei Gefahr kann die Show unterbrochen werden. Dafür gibt es einen festgelegten Ablauf: Musik aus, Saallicht an, Durchsage. Die Technik muss wissen, wer das Kommando gibt.</p>'+X3.flow([['🔇','Musik aus'],['💡','Saallicht an'],['📢','Durchsage']],'Typischer Ablauf bei einem Show-Stopp')},
+{h:'Durchsagen vorbereiten',b:'<p>Vorbereitete Texte für Durchsagen liegen am FOH, oft in mehreren Sprachen. Das Mikrofon dafür ist immer bereit und hat Vorrang vor der Musik.</p>'},
+{h:'Was meldest du?',b:X3.grid([['🔥','Feuer, Rauch'],['🤕','Verletzte'],['🌊','Druck in der Menge'],['⚡','Stromgefahr'],['🌩️','Unwetter'],['❓','Verdächtiges']],'Sofort an die Sicherheitsleitung')}],
+Q:[
+{q:'Was ist die wichtigste Funkregel?',a:['Erst denken, dann drücken','Möglichst lange reden','Alle gleichzeitig sprechen','Nie bestätigen'],e:'Kurz und klar.'},
+{q:'Wie ruft man korrekt?',a:['„Bühne für FOH“: wer ruft, wen','„Hallo?“','Nur den eigenen Namen','Gar nicht'],e:'So weiß jeder, wer gemeint ist.'},
+{q:'Was gilt für den Kanal der Sicherheit?',a:['Er bleibt frei für Notfälle','Er ist für Smalltalk','Er ist für Musikwünsche','Er wird nicht benutzt'],e:'Kein Smalltalk!'},
+{q:'Wozu dienen Codewörter?',a:['Personal alarmieren, ohne Panik auszulösen','Für Geburtstage','Als WLAN-Passwort','Für die Setlist'],e:'Sie stehen im Sicherheitskonzept.'},
+{q:'Was gehört typischerweise zu einem Show-Stopp?',a:['Musik aus, Saallicht an, Durchsage','Lauter machen','Nebel an','Stroboskop an'],e:'Festgelegter Ablauf.'},
+{q:'Wo liegen vorbereitete Durchsage-Texte?',a:['Am FOH','Im Truck','Zuhause','Nirgends'],e:'Oft in mehreren Sprachen.'},
+{q:'Was meldest du sofort an die Sicherheitsleitung?',a:['Druck in der Menge, Feuer oder Verletzte','Dass die Band gut ist','Dein Lieblingslied','Nichts'],e:'Lieber einmal zu viel melden.'},
+{q:'Wer gibt bei einem Show-Stopp das Kommando?',a:['Eine vorher festgelegte Person laut Sicherheitskonzept','Jeder, der will','Das Publikum','Der Caterer'],e:'Zuständigkeiten sind vorher klar.'}]}],
+medien:[
+{t:'Creative Commons und Stock-Material',p:[
+{h:'Nicht alles im Netz ist frei',b:'<p>Bilder, Videos und Musik aus dem Internet sind fast immer <b>urheberrechtlich geschützt</b>. Für Shows, Videos und Social Media braucht man eine <b>Lizenz</b>.</p>',merke:'Gefunden heißt nicht erlaubt.'},
+{h:'Creative Commons',b:'<p><b>Creative-Commons-Lizenzen</b> (CC) erlauben die Nutzung unter Bedingungen. Die Bausteine:</p>'+X3.grid([['👤','BY: Namen nennen'],['🔁','SA: gleich weitergeben'],['💶','NC: nicht kommerziell'],['✋','ND: nicht verändern'],['🆓','CC0: frei, ohne Bedingungen']],'Die CC-Bausteine'),tip:'Shows mit Eintritt oder Firmenevents sind kommerziell. NC-Material ist dann tabu.'},
+{h:'Stock-Material',b:'<p>Bei <b>Stock-Plattformen</b> kauft man Lizenzen für Clips, Fotos oder Musik. Wichtig: Gilt die Lizenz auch für Live-Events, große Leinwände, Streams und Werbung?</p>'+X3.steps(['Lizenzbedingungen lesen','Nutzung prüfen: live, Stream, Werbung','Lizenz-Nachweis speichern','Namensnennung, wenn verlangt'],'Bevor du Stock-Material nutzt')},
+{h:'Namensnennung',b:'<p>Bei <b>BY</b> nennst du Urheber:in, Titel, Lizenz und Quelle, z. B. im Abspann, in der Videobeschreibung oder im Programmheft.</p>'},
+{h:'Eigenes Material',b:'<p>Am sichersten ist <b>selbst erstelltes</b> Material oder Material vom Kunden mit schriftlicher Freigabe. Auch Schriftarten und Logos haben Rechte.</p>',merke:'Auch Schriftarten brauchen eine passende Lizenz.'},
+{h:'Typische Fehler',b:X3.dodont([['Lizenz für Live-Nutzung prüfen','„War bei Google, also frei“'],['Nachweis speichern','Nachweis vergessen'],['NC nur privat','NC auf dem Firmenevent']],'So vermeidest du Ärger')}],
+Q:[
+{q:'Darf man Bilder aus der Bildersuche einfach in einer Show zeigen?',a:['Nein, meist sind sie geschützt','Ja, alles im Internet ist frei','Ja, wenn sie klein sind','Ja, nachts'],e:'Gefunden heißt nicht erlaubt.'},
+{q:'Was bedeutet der CC-Baustein BY?',a:['Name der Urheber:in nennen','Nur kaufen','Nicht verändern','Nicht kommerziell'],e:'Namensnennung.'},
+{q:'Was bedeutet NC?',a:['Nicht kommerziell','Nicht kopieren','Neue Cues','No Color'],e:'Für Firmenevents tabu.'},
+{q:'Was bedeutet CC0?',a:['Frei nutzbar ohne Bedingungen','Nicht nutzbar','Nur mit Gebühr','Nur für Schulen'],e:'Freigabe ohne Auflagen.'},
+{q:'Was prüfst du bei Stock-Lizenzen?',a:['Ob Live-Event, Stream und Werbung abgedeckt sind','Nur den Preis','Die Dateigröße','Nichts'],e:'Lizenzen unterscheiden sich.'},
+{q:'Was solltest du nach dem Lizenzkauf tun?',a:['Den Nachweis speichern','Die Rechnung wegwerfen','Nichts','Das Material umbenennen'],e:'Für spätere Nachfragen.'},
+{q:'Was brauchen auch Schriftarten?',a:['Eine passende Lizenz','Nichts','Einen Dongle','Einen Befähigungsschein'],e:'Schriften sind geschützt.'},
+{q:'Was ist am sichersten?',a:['Selbst erstelltes Material oder Kundenmaterial mit Freigabe','Material aus fremden Social-Media-Posts','Clips ohne Quelle','Musik aus dem Radio'],e:'Dann sind die Rechte klar.'}]},
+{t:'Künstlersozialabgabe',p:[
+{h:'Was ist die KSK?',b:'<p>Die <b>Künstlersozialkasse</b> (KSK) versichert selbstständige Künstler:innen und Publizist:innen in der Kranken-, Pflege- und Rentenversicherung. Sie zahlen etwa die Hälfte wie Angestellte.</p>'+X3.flow([['🎤','Künstler:in'],['🏛️','KSK'],['🏥','Versicherung']],'Die KSK übernimmt eine Art Arbeitgeberanteil')},
+{h:'Wer zahlt die Abgabe?',b:'<p>Unternehmen, die regelmäßig <b>selbstständige Künstler:innen</b> beauftragen, zahlen die <b>Künstlersozialabgabe</b> auf die Honorare. Das betrifft auch Veranstalter und Agenturen.</p>',merke:'Die Abgabe zahlt der Auftraggeber, nicht die Künstler:in.'},
+{h:'Wie hoch?',b:X3.stats([['4,9 %','im Jahr 2026'],['5,0 %','ab 2027','#0e7490']],'Abgabesatz auf die Honorarsumme'),tip:'Der Satz ändert sich jedes Jahr. Aktuellen Wert bei der KSK prüfen.'},
+{h:'Rechenbeispiel',b:'<p>Ein Veranstalter zahlt einer selbstständigen DJ 2.000 € Gage. 2026 fallen <b>4,9 % = 98 €</b> Künstlersozialabgabe an.</p>'+X3.flow(['2.000 € Gage','× 4,9 %','98 € Abgabe'],'Honorar mal Abgabesatz')},
+{h:'Gilt das für Technik?',b:'<p>Reine <b>technische Dienstleistungen</b> wie Lichtaufbau oder Tonverleih sind in der Regel keine künstlerischen Leistungen. Gestaltende Arbeit wie Lichtdesign kann aber künstlerisch sein. Im Zweifel klärt das die KSK.</p>'},
+{h:'Abgrenzung zur GEMA',b:X3.cmp({t:'GEMA',i:['Musiknutzung','Rechte an Werken','Veranstalter meldet Musik']},{t:'KSK-Abgabe',i:['Honorare an Selbstständige','Sozialversicherung','Auftraggeber zahlt']},'Zwei verschiedene Abgaben')}],
+Q:[
+{q:'Wen versichert die Künstlersozialkasse?',a:['Selbstständige Künstler:innen und Publizist:innen','Alle Angestellten','Nur Veranstaltungstechniker','Nur Beamte'],e:'In Kranken-, Pflege- und Rentenversicherung.'},
+{q:'Wer zahlt die Künstlersozialabgabe?',a:['Der Auftraggeber','Die Künstler:in','Das Publikum','Die GEMA'],e:'Unternehmen, die Künstler:innen beauftragen.'},
+{q:'Wie hoch ist der Abgabesatz 2026?',a:['4,9 %','19 %','49 %','0,49 %'],e:'2027 steigt er auf 5,0 %.'},
+{q:'Wie hoch ist die Abgabe auf 2.000 € Gage im Jahr 2026?',a:['98 €','49 €','200 €','980 €'],e:'2.000 × 0,049 = 98.'},
+{q:'Ist reiner Lichtaufbau in der Regel eine künstlerische Leistung?',a:['Nein, das ist meist eine technische Dienstleistung','Ja, immer','Nur nachts','Nur bei Konzerten'],e:'Lichtdesign kann anders bewertet werden.'},
+{q:'Wofür ist die GEMA zuständig?',a:['Für Rechte an Musikwerken','Für die Sozialversicherung','Für Zoll','Für Pyrotechnik'],e:'Die KSK-Abgabe ist etwas anderes.'},
+{q:'Was solltest du jedes Jahr prüfen?',a:['Den aktuellen Abgabesatz','Die Farbe der KSK','Gar nichts','Das Wetter'],e:'Der Satz ändert sich.'},
+{q:'Wie viel ihrer Versicherungsbeiträge zahlen Versicherte in der KSK ungefähr?',a:['Etwa die Hälfte','Alles','Nichts','Ein Zehntel'],e:'Wie Angestellte.'}]}],
+stream:[
+{t:'Bildmischer und Multicam-Regie',p:[
+{h:'Preview und Program',b:'<p>Am <b>Bildmischer</b> gibt es zwei Hauptbilder: <b>Preview</b> zeigt, was als Nächstes kommt, <b>Program</b> zeigt, was gerade gesendet wird.</p>'+X3.cmp({t:'Preview',c:'#16a34a',i:['nächstes Bild','nur intern sichtbar']},{t:'Program',c:'#e11d48',i:['läuft gerade','alle sehen es']},'Grün vorbereiten, Rot ist live'),merke:'Program = live, Preview = vorbereitet.'},
+{h:'Cut oder Mix?',b:'<p>Ein <b>Cut</b> ist ein harter Schnitt, ein <b>Mix</b> eine weiche Überblendung. Bei Musik schneidet man oft im Takt, bei Reden eher ruhig.</p>'},
+{h:'Tally',b:'<p>Das <b>Tally-Licht</b> an der Kamera zeigt, ob sie gerade live ist (rot) oder in Preview (grün). Kameraleute wissen dann, dass sie nicht schwenken sollen.</p>',tip:'Kein Kameraschwenk, wenn das Tally rot leuchtet.'},
+{h:'Einstellungsgrößen',b:X3.grid([['🏟️','Totale: ganze Bühne'],['🧍','Halbnah: Person bis Hüfte'],['🙂','Nah: Kopf und Schultern'],['👁️','Detail: Hände, Instrument']],'Abwechslung macht einen Stream lebendig',2)},
+{h:'Grafiken',b:'<p><b>Bauchbinden</b> (Lower Thirds) zeigen Namen und Titel. Sie kommen aus einem Grafikprogramm oder direkt aus dem Bildmischer, über <b>Key</b> mit Transparenz.</p>',merke:'Bauchbinde = Name unten im Bild.'},
+{h:'Regie-Sprache',b:X3.steps(['„Kamera 2 bereit“ (Preview)','„Und Schnitt auf 2“','„Kamera 1 frei, bitte Totale“','„Bauchbinde rein … und raus“'],'Kommandos in der Bildregie')}],
+Q:[
+{q:'Was zeigt der Program-Ausgang?',a:['Das Bild, das gerade gesendet wird','Das nächste Bild','Die Uhrzeit','Den Ton'],e:'Program = live.'},
+{q:'Was zeigt Preview?',a:['Das vorbereitete nächste Bild','Das Live-Bild','Den Stream-Chat','Gar nichts'],e:'Nur intern sichtbar.'},
+{q:'Was ist ein Cut?',a:['Ein harter Schnitt','Eine weiche Überblendung','Ein Tonfehler','Ein Kabel'],e:'Der Mix ist weich.'},
+{q:'Was zeigt ein rotes Tally-Licht?',a:['Die Kamera ist live','Die Kamera ist aus','Der Akku ist voll','Die Kamera ist in Preview'],e:'Dann nicht schwenken.'},
+{q:'Welche Einstellungsgröße zeigt die ganze Bühne?',a:['Totale','Detail','Nah','Halbnah'],e:'Für den Überblick.'},
+{q:'Was ist eine Bauchbinde?',a:['Eine Einblendung mit Name und Titel unten im Bild','Ein Gürtel für Kameraleute','Ein Kabelbinder','Ein Effekt-Licht'],e:'Lower Third.'},
+{q:'Wie bekommt man eine Grafik mit Transparenz ins Bild?',a:['Über einen Key','Über einen Cut','Über DMX','Über ein Mikro'],e:'Key stanzt die Grafik ein.'},
+{q:'Was sagt „Kamera 1 frei“?',a:['Kamera 1 ist nicht live und kann sich bewegen','Kamera 1 ist kaputt','Kamera 1 hat Pause','Kamera 1 wird abgebaut'],e:'Sie kann neu einrichten.'}]},
+{t:'Ton für den Stream',p:[
+{h:'Eigener Mix',b:'<p>Der Mix für die PA funktioniert im Stream oft nicht: Laute Instrumente auf der Bühne fehlen im Pult-Mix, weil sie im Saal schon laut genug sind. Darum bekommt der Stream einen <b>eigenen Mix</b>.</p>'+X3.cmp({t:'PA-Mix',i:['ergänzt den Bühnensound','abhängig vom Raum']},{t:'Stream-Mix',i:['muss alles enthalten','für Kopfhörer und Handy']},'Zwei Mixe, zwei Ziele'),merke:'Stream braucht seinen eigenen Mix.'},
+{h:'Atmosphäre',b:'<p><b>Raummikrofone</b> fangen Publikum und Applaus ein. Ohne sie wirkt ein Konzert-Stream steril.</p>'},
+{h:'Lautheit',b:'<p>Gemessen wird die <b>Lautheit</b> in LUFS. Rundfunk in Europa arbeitet nach EBU R 128, Online-Plattformen sind meist lauter.</p>'+X3.bars([['Rundfunk (EBU R 128)',23,'−23 LUFS','#0e7490'],['Podcast',16,'ca. −16 LUFS','#16a34a'],['YouTube, Spotify',14,'ca. −14 LUFS','#e11d48']],'Je näher an 0, desto lauter (Balken = Lautheit)',25),tip:'Spitzen nicht über −1 dBTP (True Peak), sonst verzerrt es nach der Kodierung.'},
+{h:'Lippensynchron',b:'<p>Video braucht durch Mischer und Encoder oft länger als Ton. Dann ist der Ton zu früh. Mit einem <b>Audio-Delay</b> schiebt man den Ton passend nach.</p>'+X3.flow([['🎤','Ton schneller'],['⏱️','Delay z. B. 80 ms'],['🎬','passt zum Bild']],'Ton verzögern, bis Mund und Wort passen')},
+{h:'Abhören',b:X3.grid([['🎧','Kopfhörer'],['📱','Handy-Lautsprecher'],['💻','Laptop-Boxen'],['📡','Rückweg vom echten Stream']],'Auf typischen Geräten kontrollieren',2)},
+{h:'Notfall',b:'<p>Fällt das Pult-Signal aus, sollte im Stream nicht Stille sein. Ein <b>Backup-Signal</b> (z. B. Raummikro direkt am Encoder) oder eine Pausenmusik hilft.</p>',merke:'Stille im Stream ist der schlimmste Fehler.'}],
+Q:[
+{q:'Warum braucht der Stream einen eigenen Mix?',a:['Laute Bühneninstrumente fehlen sonst im Pult-Mix','Weil er leiser sein muss','Wegen der GEMA','Gar nicht nötig'],e:'Der PA-Mix ergänzt nur den Raum.'},
+{q:'Wofür sind Raummikrofone im Stream?',a:['Für Publikum und Atmosphäre','Für Rückkopplungen','Für den Bass','Für das Licht'],e:'Ohne sie wirkt es steril.'},
+{q:'In welcher Einheit misst man Lautheit?',a:['LUFS','Lux','Ohm','Hertz'],e:'Loudness Units relative to Full Scale.'},
+{q:'Welcher Lautheitswert gilt für Rundfunk nach EBU R 128?',a:['−23 LUFS','−14 LUFS','0 LUFS','−3 LUFS'],e:'Online ist oft −14 LUFS üblich.'},
+{q:'Welchen True-Peak-Wert sollte man nicht überschreiten?',a:['−1 dBTP','+6 dBTP','0 dBTP ist immer okay','+3 dBTP'],e:'Sonst verzerrt es nach der Kodierung.'},
+{q:'Was tust du, wenn der Ton vor dem Bild kommt?',a:['Den Ton mit einem Delay verzögern','Das Bild beschleunigen','Den Ton lauter machen','Nichts'],e:'Bis Mund und Wort passen.'},
+{q:'Worauf kontrollierst du den Stream-Ton?',a:['Auf Kopfhörer, Handy und Laptop','Nur auf der PA','Gar nicht','Nur auf dem Studio-Monitor'],e:'So hört ihn das Publikum.'},
+{q:'Was ist der schlimmste Fehler im Stream-Ton?',a:['Stille','Zu viel Applaus','Leiser Hall','Etwas Rauschen'],e:'Darum ein Backup-Signal.'}]}],
+funk:[
+{t:'Frequenzen heute',p:[
+{h:'Anmeldefrei für alle',b:'<p>Einige Bereiche darf jede:r ohne Antrag nutzen, z. B. für kleine Veranstaltungen:</p>'+X3.grid([['📶','863–865 MHz'],['📶','1785–1805 MHz'],['📶','1880–1900 MHz (DECT)'],['📶','2,4 GHz']],'Allgemeinzugeteilte Bereiche (Auswahl)',2),merke:'Anmeldefrei heißt nicht störungsfrei.'},
+{h:'UHF-Bereich für Profis',b:'<p>Der wichtigste Bereich für professionelle Funkmikros liegt im <b>UHF-Band</b> zwischen Fernsehkanälen, z. B. <b>470–608 MHz</b> und <b>614–698 MHz</b>. Hier teilt man sich das Spektrum mit DVB-T2.</p>'+X3.cmp({t:'Nutzbar',c:'#16a34a',i:['470–608 MHz','614–698 MHz','zwischen TV-Sendern']},{t:'Gesperrt (Mobilfunk)',c:'#e11d48',i:['703–733 MHz','758–822 MHz','832–863 MHz']},'UHF im Überblick (laut Herstellerangaben, Stand 2026)')},
+{h:'Fernsehen hat Vorrang',b:'<p>Funkmikros haben <b>keinen Schutz</b> gegenüber Fernsehen und Mobilfunk. Belegte TV-Kanäle am Ort meidet man. Ein Frequenzscan vor Ort zeigt, was frei ist.</p>',tip:'In manchen Städten gibt es Testbetrieb für 5G-Broadcast, z. B. im Bereich 614–654 MHz. Dort vorsichtig planen.'},
+{h:'Altgeräte',b:'<p>Viele ältere Funkstrecken arbeiten in Bereichen, die heute <b>Mobilfunk</b> gehören (z. B. 790–862 MHz). Sie dürfen dort nicht mehr senden und sind ein Störrisiko.</p>',merke:'Alte 800-MHz-Strecken: nicht mehr nutzen.'},
+{h:'Planung für große Shows',b:X3.steps(['Frequenzscan am Ort','Belegte TV-Kanäle ausschließen','Intermodulationsfreie Frequenzen berechnen (Software)','Reservefrequenzen einplanen','Absprache mit anderen Produktionen vor Ort'],'Frequenzplanung')},
+{h:'Rechtliches',b:'<p>Die <b>Bundesnetzagentur</b> regelt die Frequenzen. Für manche Bereiche und Einsätze braucht man eine Zuteilung. Die aktuellen Regeln stehen in den Verfügungen der Bundesnetzagentur.</p>'}],
+Q:[
+{q:'Welcher Bereich ist für alle anmeldefrei?',a:['863–865 MHz','790–862 MHz','703–733 MHz','758–822 MHz'],e:'Der EU-weite Bereich.'},
+{q:'Wo arbeiten die meisten professionellen Funkmikros?',a:['Im UHF-Band zwischen TV-Kanälen','Im Mittelwellenbereich','Bei 5 MHz','Im Infrarotbereich'],e:'Zum Beispiel 470–608 und 614–698 MHz.'},
+{q:'Welcher Bereich ist heute für Funkmikros gesperrt?',a:['758–822 MHz (Mobilfunk)','470–608 MHz','863–865 MHz','1785–1805 MHz'],e:'Er gehört dem Mobilfunk.'},
+{q:'Haben Funkmikros Schutz gegenüber Fernsehsendern?',a:['Nein','Ja, immer','Nur am Wochenende','Nur bei Konzerten'],e:'TV und Mobilfunk haben Vorrang.'},
+{q:'Was zeigt ein Frequenzscan?',a:['Welche Frequenzen vor Ort frei oder belegt sind','Die Lautstärke','Den Batteriestand','Die DMX-Adressen'],e:'Grundlage jeder Planung.'},
+{q:'Was ist mit alten 800-MHz-Funkstrecken?',a:['Sie dürfen nicht mehr senden','Sie sind besonders gut','Sie sind Pflicht','Sie haben Vorrang'],e:'Der Bereich gehört dem Mobilfunk.'},
+{q:'Wer regelt die Frequenznutzung in Deutschland?',a:['Die Bundesnetzagentur','Die GEMA','Die IHK','Die Polizei'],e:'Mit Verfügungen und Zuteilungen.'},
+{q:'Was bedeutet „anmeldefrei“?',a:['Keine Zuteilung nötig, aber kein Schutz vor Störungen','Garantiert störungsfrei','Nur für Profis','Verboten'],e:'Anmeldefrei heißt nicht störungsfrei.'}]},
+{t:'Funk-Routine vor der Show',p:[
+{h:'Frische Batterien',b:'<p>Leere Batterien sind die häufigste Ursache für Funkausfälle. Vor jeder Show kommen <b>frische Batterien</b> oder voll geladene Akkus rein.</p>'+X3.stats([['1×','Show = 1 Satz Batterien'],['100 %','Akkus vor der Show'],['📝','Liste führen','#16a34a']],'Batterie-Regeln'),merke:'Jede Show beginnt mit vollen Batterien.'},
+{h:'Walktest',b:'<p>Beim <b>Walktest</b> läuft jemand mit allen Sendern durch die Bereiche, in denen gespielt wird: Bühne, Gassen, Publikum, Backstage. Am Empfänger schaut man auf Pegel und Aussetzer.</p>'+X3.flow([['🎤','Sender an'],['🚶','Durch alle Bereiche'],['📊','Empfang beobachten']],'Funklöcher vor der Show finden')},
+{h:'Antennen prüfen',b:X3.dodont([['Antennen mit Sichtverbindung zur Bühne','Antennen hinter Metall oder LED-Wand'],['Richtige Kabel und Booster','Lange dünne Kabel ohne Ausgleich'],['Abstand zwischen Antennen','Antennen gebündelt am Boden']],'Gute Antennen = guter Empfang')},
+{h:'Beschriften',b:'<p>Sender, Empfänger und Kanäle tragen gleiche Namen und Farben. So weiß jeder sofort, welches Mikro zu wem gehört.</p>',tip:'Farbige Ringe an Mikro und Taschensender sparen in Umbaupausen viel Zeit.'},
+{h:'Hygiene',b:'<p>Headsets und Handmikros gehen von Mund zu Mund. <b>Desinfizieren</b> und Windschutz tauschen nach jedem Einsatz. Taschensender trocken halten, Schweiß kann Kontakte angreifen.</p>'},
+{h:'Checkliste',b:X3.grid([['🔋','Batterien neu'],['🚶','Walktest gemacht'],['📶','Scan aktuell'],['🏷️','Alles beschriftet'],['🧼','Desinfiziert'],['🎤','Ersatz bereit']],'Vor Einlass abhaken')}],
+Q:[
+{q:'Was ist die häufigste Ursache für Funkausfälle?',a:['Leere Batterien','Zu viel Licht','Falsche DMX-Adresse','Zu kalte Getränke'],e:'Deshalb vor jeder Show frische Batterien.'},
+{q:'Was ist ein Walktest?',a:['Mit den Sendern durch alle Spielbereiche gehen und den Empfang prüfen','Ein Spaziergang in der Pause','Ein Lauftest der Darsteller','Eine Prüfung der Rettungswege'],e:'So findet man Funklöcher.'},
+{q:'Wo sollten Empfangsantennen stehen?',a:['Mit Sichtverbindung zur Bühne','Hinter der LED-Wand','Im Metallcase','Am Boden unter Kabeln'],e:'Hindernisse dämpfen.'},
+{q:'Warum beschriftet man Sender und Empfänger gleich?',a:['Damit jeder sofort weiß, welches Mikro zu wem gehört','Weil es Vorschrift ist','Damit sie schöner aussehen','Gar nicht nötig'],e:'Spart Zeit in Umbaupausen.'},
+{q:'Was tust du mit Headsets nach jedem Einsatz?',a:['Desinfizieren und Windschutz tauschen','Nichts','In die Sonne legen','Abwaschen unter Wasser'],e:'Hygiene schützt alle.'},
+{q:'Was kann Schweiß an Taschensendern anrichten?',a:['Kontakte angreifen','Den Klang verbessern','Batterien laden','Nichts'],e:'Trocken halten.'},
+{q:'Was gehört in die Funk-Checkliste vor Einlass?',a:['Batterien, Walktest, Scan, Ersatz','Nur die Garderobe','Das Catering','Nichts'],e:'So startet die Show sicher.'},
+{q:'Was ist bei langen Antennenkabeln wichtig?',a:['Verluste mit passenden Kabeln oder Boostern ausgleichen','Möglichst dünne Kabel','Einfach verlängern','Gar nichts'],e:'Sonst kommt zu wenig Signal an.'}]}],
+green:[
+{t:'Energie messen und berichten',p:[
+{h:'Was man misst, kann man verbessern',b:'<p>Für eine <b>CO₂-Bilanz</b> braucht man echte Zahlen: Strom in kWh, Diesel in Litern, Transportkilometer. Die Technik liefert viele davon.</p>'+X3.grid([['⚡','Strom in kWh'],['⛽','Diesel in Litern'],['🚚','Lkw-Kilometer'],['👥','Besucherzahl']],'Daten, die die Technik liefern kann',2),merke:'Ohne Messung keine Verbesserung.'},
+{h:'Zähler im Verteiler',b:'<p>Moderne Stromverteiler haben <b>Energiezähler</b> oder Messgeräte. Zähler vor und nach der Veranstaltung ablesen, pro Gewerk wenn möglich.</p>',tip:'Foto vom Zählerstand zum Start und Ende reicht schon für eine einfache Dokumentation.'},
+{h:'Diesel umrechnen',b:'<p>Ein Liter Diesel erzeugt beim Verbrennen rund <b>2,6 kg CO₂</b>.</p>'+X3.flow(['500 l Diesel','× 2,6 kg','≈ 1.300 kg CO₂'],'Beispiel für ein Festival-Wochenende'),merke:'1 l Diesel ≈ 2,6 kg CO₂.'},
+{h:'Kennzahlen',b:'<p>Damit man Events vergleichen kann, rechnet man oft <b>pro Besucher:in</b> oder <b>pro Tag</b>, z. B. kWh pro Besucher.</p>'+X3.bars([['Event A',0.8,'0,8 kWh/Pers.'],['Event B',0.5,'0,5 kWh/Pers.','#16a34a'],['Event C',1.4,'1,4 kWh/Pers.','#e11d48']],'Beispielwerte zur Veranschaulichung',1.6)},
+{h:'Wo die Technik spart',b:X3.grid([['💡','LED statt Halogen'],['😴','Standby aus'],['🔋','Speicher statt Teillast'],['🚚','Volle Trucks']],'Hebel der Veranstaltungstechnik',2)},
+{h:'Berichten',b:'<p>Am Ende stehen die Zahlen in einem kurzen Bericht: Was wurde verbraucht, was wurde gespart, was macht man nächstes Mal besser.</p>'}],
+Q:[
+{q:'In welcher Einheit misst man den Stromverbrauch einer Veranstaltung?',a:['kWh','kW','Volt','Lux'],e:'Energie = Leistung mal Zeit.'},
+{q:'Wie viel CO₂ entsteht ungefähr pro Liter Diesel?',a:['Rund 2,6 kg','Rund 26 g','Rund 26 kg','Gar keins'],e:'Ein gängiger Umrechnungswert.'},
+{q:'Wie viel CO₂ ergeben 500 l Diesel ungefähr?',a:['1.300 kg','130 kg','13 t','50 kg'],e:'500 × 2,6 = 1.300.'},
+{q:'Wozu dienen Kennzahlen wie kWh pro Besucher?',a:['Um Events vergleichen zu können','Um Tickets zu verkaufen','Für die GEMA','Für die Setlist'],e:'Pro Kopf ist vergleichbar.'},
+{q:'Wie dokumentiert man einfach den Stromverbrauch?',a:['Zählerstand zu Beginn und Ende fotografieren','Schätzen','Gar nicht','Nur die Rechnung abwarten'],e:'Einfach und belastbar.'},
+{q:'Was spart Energie in der Technik?',a:['LED statt Halogen und Standby ausschalten','Alles dauerhaft an lassen','Mehr Halogen','Größere Aggregate'],e:'Typische Hebel.'},
+{q:'Welche Daten kann die Technik für eine CO₂-Bilanz liefern?',a:['Strom, Diesel und Lkw-Kilometer','Nur die Gästeliste','Die Gage der Band','Die Getränkepreise'],e:'Die Technik kennt diese Zahlen.'},
+{q:'Was gehört in einen Nachhaltigkeitsbericht?',a:['Verbrauch, Einsparungen und Verbesserungen','Nur Fotos','Die Setlist','Nichts'],e:'Für das nächste Mal lernen.'}]},
+{t:'Material im Kreislauf',p:[
+{h:'Mieten statt kaufen',b:'<p>Technik aus dem <b>Mietpool</b> wird viele Male genutzt. Das spart Ressourcen gegenüber Einzelkäufen für ein Event.</p>',merke:'Je öfter ein Gerät genutzt wird, desto besser die Bilanz.'},
+{h:'Wiederverwenden',b:X3.dodont([['Klettbänder statt Kabelbinder','Kabelbinder schneiden und wegwerfen'],['Modulare Deko und Bühnenbilder','Einweg-Deko für einen Abend'],['Gaffa sparsam, Reste sammeln','Rollenweise Gaffa für alles']],'Kleine Dinge, große Wirkung')},
+{h:'Reparieren',b:'<p>Defekte Kabel, Stecker und Cases werden repariert statt ersetzt. Das spart Geld und Material. Wichtig: Elektrische Reparaturen nur durch befähigte Personen, danach <b>prüfen</b>.</p>',tip:'Ein Reparatur-Case mit Steckern, Schrumpfschlauch und Prüfgerät gehört in jedes Lager.'},
+{h:'Richtig entsorgen',b:X3.grid([['🔋','Batterien: Sammelbox'],['📺','Elektroschrott: Wertstoffhof'],['💡','Leuchtmittel: Sammelstelle'],['🛢️','Fluids: Sondermüll']],'Was nicht in den Restmüll gehört',2),merke:'Batterien und Elektronik nie in den Hausmüll.'},
+{h:'Zweites Leben',b:'<p>Ausgemusterte Technik kann an Schulen, Jugendzentren oder kleine Bühnen gehen oder als Ersatzteilspender dienen. Vorher prüfen und sicher übergeben.</p>'},
+{h:'Bewusst einkaufen',b:X3.steps(['Braucht es das wirklich?','Mieten oder leihen möglich?','Langlebig und reparierbar?','Ersatzteile erhältlich?','Wie wird es später entsorgt?'],'Fragen vor jedem Kauf')}],
+Q:[
+{q:'Warum ist Mieten oft nachhaltiger als Kaufen?',a:['Mietgeräte werden viele Male genutzt','Mietgeräte brauchen keinen Strom','Mieten ist immer gratis','Gar nicht'],e:'Mehr Nutzung pro Gerät.'},
+{q:'Was ersetzt Einweg-Kabelbinder gut?',a:['Klettbänder','Gaffa','Kaugummi','Nichts'],e:'Klett ist wiederverwendbar.'},
+{q:'Wer darf elektrische Reparaturen machen?',a:['Befähigte Personen, danach wird geprüft','Jeder','Nur Kunden','Niemand'],e:'Sicherheit geht vor.'},
+{q:'Wohin gehören alte Batterien?',a:['In die Sammelbox','In den Hausmüll','In die Toilette','In den Wald'],e:'Batterien enthalten Schadstoffe.'},
+{q:'Wohin gehört Elektroschrott?',a:['Zum Wertstoffhof oder Händler-Rücknahme','In die Gelbe Tonne','In den Restmüll','In die Natur'],e:'Rohstoffe werden zurückgewonnen.'},
+{q:'Was kann man mit ausgemusterter, funktionierender Technik tun?',a:['Nach Prüfung weitergeben, z. B. an Schulen','Wegwerfen','Vergraben','Verbrennen'],e:'Ein zweites Leben.'},
+{q:'Welche Frage gehört vor einen Kauf?',a:['Ist das Gerät reparierbar und langlebig?','Welche Farbe ist im Trend?','Ist es das teuerste?','Gar keine'],e:'Langlebigkeit spart Ressourcen.'},
+{q:'Was gehört in ein Reparatur-Case?',a:['Stecker, Schrumpfschlauch und Prüfgerät','Nur Gaffa','Snacks','Nichts'],e:'So repariert man direkt.'}]}]
+};
+
+/* ---- Titelgrafiken der neuen Themen ---- */
+const X30VIS={
+x3lnet:x3fig(`<rect x="10" y="60" width="70" height="44" rx="8" fill="var(--lila)"/>${x3t(45,87,'Pult',{s:13,w:800,c:'#fff'})}<rect x="130" y="64" width="80" height="36" rx="8" fill="var(--soft)" stroke="var(--lila)" stroke-width="2"/>${x3t(170,87,'Switch',{s:13,w:800})}${x3arr(82,82,126,82)}${[30,82,134].map((y,i)=>`<rect x="250" y="${y-14}" width="56" height="28" rx="7" fill="${X3C[i+1]}"/>${x3t(278,y+5,'Node '+(i+1),{s:11,w:800,c:'#fff'})}<path d="M212 82L248 ${y}" stroke="var(--lila)" stroke-width="2.5"/><path d="M308 ${y}h14" stroke="${X3C[i+1]}" stroke-width="3"/><circle cx="328" cy="${y}" r="6" fill="#ffd23f"/>`).join('')}`,160,'Pult → Switch → Nodes → Scheinwerfer'),
+x3tc:x3fig(`<rect x="20" y="22" width="300" height="80" rx="14" fill="#170833"/>${x3t(170,78,'01:00:00:00',{s:40,w:800,f:'ui-monospace,monospace',c:'#22c55e'})}${['Std','Min','Sek','Frames'].map((l,i)=>x3t(60+i*72,124,l,{s:12,w:700})).join('')}`,136,'Timecode: Stunden, Minuten, Sekunden, Frames'),
+x3strom:x3fig(`<rect x="14" y="40" width="110" height="80" rx="12" fill="#b45309"/>${x3t(69,78,'Aggregat',{s:14,w:800,c:'#fff'})}${x3t(69,98,'100 kVA',{s:12,c:'#fff'})}${[['L1','#7c3aed',56],['L2','#e11d48',80],['L3','#0e7490',104]].map(([l,c,y])=>`<path d="M126 ${y}H250" stroke="${c}" stroke-width="5"/>${x3t(140,y-5,l,{s:11,w:800,c})}`).join('')}<rect x="252" y="42" width="76" height="76" rx="10" fill="var(--soft)" stroke="var(--lila)" stroke-width="2"/>${x3t(290,78,'Verteiler',{s:12,w:800})}${x3t(290,96,'RCD 30 mA',{s:10})}`,150,'Aggregat → drei Phasen → Verteiler'),
+x3wind:x3fig(`<path d="M190 130V58h130v72" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M180 58h150l-14-22H194z" fill="var(--lila)"/>${[40,70,100].map((y,i)=>`<path d="M20 ${y}h${90+i*20}a12 12 0 1 0-12-12" stroke="#0284c7" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')}<rect x="240" y="8" width="4" height="28" fill="var(--ink)"/><circle cx="242" cy="8" r="6" fill="#ffd23f"/>${x3t(80,140,'Windmesser oben am Dach',{s:11,w:700})}`,150,'Wind greift an Dach und Planen an'),
+x3bm:x3fig(`<rect x="60" y="6" width="220" height="12" fill="var(--ink)"/>${x3t(170,15,'Schnürboden',{s:10,w:800,c:'#fff'})}${[90,130,170,210,250].map(x=>`<path d="M${x} 18V${x%80?70:84}" stroke="var(--mute)" stroke-width="2"/><rect x="${x-22}" y="${x%80?70:84}" width="44" height="6" rx="2" fill="var(--lila)"/>`).join('')}<path d="M20 120H320" stroke="var(--ink)" stroke-width="5"/><rect x="120" y="124" width="100" height="22" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>${x3t(170,140,'Unterbühne',{s:11,w:700})}<path d="M30 30V120" stroke="#e11d48" stroke-width="5" stroke-dasharray="6 4"/>${x3t(38,112,'Schutzvorhang',{s:11,w:800,a:'start',c:'#e11d48'})}`,150,'Bühnenhaus: Züge im Schnürboden, Unterbühne, Schutzvorhang'),
+x3db:X3.bars([['Gespräch',60,'60 dB(A)','#16a34a'],['Unterer Auslösewert',80,'80 dB(A)','#d97706'],['Oberer Auslösewert',85,'85 dB(A)','#ea580c'],['Konzert FOH',100,'ca. 100 dB(A)','#e11d48']],'Je lauter, desto kürzer die sichere Zeit',110),
+x3truck:x3fig(`<rect x="14" y="30" width="230" height="90" rx="6" fill="var(--soft)" stroke="var(--lila)" stroke-width="3"/>${[[22,70,60,'#7c3aed','Amps'],[22,38,60,'#0e7490','Licht'],[88,38,50,'#d97706','Kabel'],[88,70,50,'#e11d48','Pult'],[144,38,92,'#475569','Traversen'],[144,70,92,'#16a34a','Boxen']].map(([x,y,w,c,l])=>`<rect x="${x}" y="${y}" width="${w}" height="28" rx="4" fill="${c}"/>${x3t(x+w/2,y+19,l,{s:11,w:800,c:'#fff'})}`).join('')}<path d="M246 60h44l30 30v30h-74z" fill="var(--lila)"/><circle cx="60" cy="124" r="13" fill="var(--ink)"/><circle cx="200" cy="124" r="13" fill="var(--ink)"/><circle cx="286" cy="124" r="13" fill="var(--ink)"/>`,142,'Schwer unten, Reihenfolge nach Ablauf'),
+x3car:X3.flow([['🎓','Azubi'],['🛠️','Fachkraft'],['🏅','Meister:in'],['🚀','Leitung / Selbstständig']],'Ein möglicher Weg nach der Ausbildung')
+};
+
+/* ---- einhängen ---- */
+for(const t of X30NEW)if(!T.some(x=>x.id===t.id))T.push(t);
+if(typeof X30ADD!=='undefined')for(const k in X30ADD){const t=T.find(x=>x.id===k);if(t)for(const L of X30ADD[k])if(!t.L.some(x=>x.t===L.t))t.L.push(L)}
+if(typeof TVIS!=='undefined'&&typeof VIS!=='undefined'){Object.assign(VIS,X30VIS);Object.assign(TVIS,{lnet:'x3lnet',tcode:'x3tc',strom:'x3strom',wetter:'x3wind',bmasch:'x3bm',health:'x3db',tour:'x3truck',beruf:'x3car'})}
+
+}
 
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}
