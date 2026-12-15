@@ -781,6 +781,56 @@ body:not([data-view=lesson]):not([data-view=result]):not([data-view=topic]):not(
 .ltabs:has(> :nth-child(4))::-webkit-scrollbar{display:none}
 .ltabs:has(> :nth-child(4)) > *{flex:none}
 body[data-view=exam] .sh2 p{display:none}
+/* v25 */
+.picg{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:6px}
+.picg figure{margin:0;background:var(--soft,#2a1a4a);border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.picg svg{max-width:100%;height:auto}
+.picg figcaption b{display:block;font-size:13.5px}.picg figcaption span{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+.qpic{display:flex;justify-content:center;margin:0 auto 10px;background:var(--soft,#2a1a4a);border-radius:16px;padding:10px;max-width:220px}
+.q .qpic{display:flex}
+.xpfly{position:fixed;left:50%;top:45%;z-index:200;transform:translate(-50%,-50%);background:var(--acc,#ffd23f);color:#1d1035;font:900 18px Archivo,Inter,sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 10px 30px #0006;pointer-events:none;animation:xpfly 1.2s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes xpfly{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}45%{transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--tx,0px)),calc(-50% + var(--ty,-300px))) scale(.4)}}
+#lvl.lvpulse{animation:lvp .6s ease}
+@keyframes lvp{40%{transform:scale(1.18)}}
+.confw{position:fixed;inset:0;pointer-events:none;z-index:150;overflow:hidden}
+.confw i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:cf 1.8s ease-in forwards}
+@keyframes cf{to{transform:translateY(105vh) rotate(var(--r));opacity:.8}}
+.qeval{margin:16px 0 0;background:var(--card);border:1px solid var(--line,#ffffff14);border-radius:18px;padding:6px 14px}
+.qeval summary{cursor:pointer;font-weight:800;padding:10px 0;font-family:Archivo,Inter,sans-serif}
+.qeval ol{list-style:none;margin:0;padding:0 0 8px;display:flex;flex-direction:column;gap:8px}
+.qeval li{display:flex;gap:10px;padding:10px;border-radius:12px;background:var(--soft,#2a1a4a)}
+.qeval li.n{box-shadow:inset 3px 0 0 var(--bad,#ef4444)}.qeval li.y{box-shadow:inset 3px 0 0 var(--ok,#22c55e)}
+.qeval .qi{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;background:var(--ok,#22c55e);color:#fff}
+.qeval li.n .qi{background:var(--bad,#ef4444)}
+.qeval p{margin:0 0 4px;font-weight:600;font-size:14.5px}.qeval .qpic{max-width:120px;margin:0 0 6px}.qeval .qpic svg{width:100px;height:auto}
+.qeval small{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}.qeval small b{color:var(--ink)}
+.qeval em{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.bsplash{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#5b21b6,#12081f 70%);transition:opacity .45s ease}
+.bsplash.out{opacity:0}
+.bsin{display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;animation:bsin .7s cubic-bezier(.2,.9,.3,1.3)}
+.bsav svg{border-radius:50%;box-shadow:0 0 0 4px var(--acc,#ffd23f),0 0 60px #a78bfa88}
+.bsin b{font:900 30px Archivo,Inter,sans-serif;letter-spacing:.01em;margin-top:8px}.bsin small{color:#d8ccf5;font-size:14px}
+@keyframes bsin{from{opacity:0;transform:scale(.7) translateY(20px)}}
+#app>section,#app>.ph{animation:vin .28s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){#app>section,#app>.ph,.bsin{animation:none}}
+.fsq{margin-bottom:12px}
+.fchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:6px}
+.fchips a{flex:none;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--fc) 20%,var(--card));color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;border:1px solid color-mix(in srgb,var(--fc) 50%,transparent)}
+.fsh{margin:22px 0 10px;display:flex;align-items:center;gap:10px;scroll-margin-top:80px}.fsh::before{content:'';width:10px;height:22px;border-radius:4px;background:var(--fc)}
+.fsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}
+.fsi{background:var(--card);border:1px solid var(--line,#ffffff14);border-left:4px solid var(--fc);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.fsi b{font-size:15px}.fsf{font:700 17px/1.4 'JetBrains Mono',ui-monospace,monospace;background:var(--soft,#2a1a4a);padding:8px 10px;border-radius:10px;color:var(--acc,#ffd23f)}
+.fsi small{color:var(--mute);font-size:13px}.fsi em{font-style:normal;font-size:13px;color:var(--ink);opacity:.85}
+.zer25 .certs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+.zer25 .cert{padding:10px 6px!important;text-align:center;align-items:center}
+.zer25 .cert small,.zer25 .cert em{display:none}
+.zer25 .cert .ci{margin:0 auto 4px}
+.zer25 .cert b{font-size:13px}
+.xcert{margin-top:12px}.xcert summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--mute)}
+.dpanel .mout{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:12px;color:var(--mute);font-size:15px;min-height:48px}
+.dpanel .mout:hover{background:var(--soft)}
+.dpanel .mout .mic svg{color:#d4d4d8!important;filter:none}
 </style>
 </head>
 <body>
@@ -2560,7 +2610,7 @@ let view='home',ctx={};
 for(const b of document.querySelectorAll('#nav button'))b.innerHTML=ico(b.dataset.ic,20)+'<span>'+b.textContent+'</span>';
 function go(v,c={}){clearInterval(qtm);view=v;ctx=c;render();window.scrollTo(0,0)}
 function render(){hud();for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',String(b.dataset.go===(['games','game'].includes(view)?'games':['learn','lf','topic','lesson','quiz','result','sheet','cards'].includes(view)||(view==='drill'&&ctx.mode==='mix')?'learn':['track','profile'].includes(view)?'career':['bhw','bhp'].includes(view)?'bh':['exam','xrun','xcheck','xres','drill'].includes(view)?'info':view)));
- ({home,learn,lf:lfv,sheet,cards,bh,bhw,bhp,topic,lesson,quiz,result,games,game,profile,career,track,exam:examHome,info,xrun,xcheck,xres,drill,dash,avatar,noten,vok,vokd,vokq,vokg,extras,online})[view]()}
+ ({home,learn,lf:lfv,sheet,cards,bh,bhw,bhp,topic,lesson,quiz,result,games,game,profile,career,track,exam:examHome,info,xrun,xcheck,xres,drill,dash,avatar,noten,vok,vokd,vokq,vokg,extras,online,formeln})[view]()}
 
 const stageSVG=`<svg class="stage" viewBox="0 0 600 380" role="img" aria-label="Bühne mit Traverse und Scheinwerfern">
 <defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f" stop-opacity=".75"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></linearGradient>
@@ -2622,7 +2672,7 @@ function lesson(){const t=getT(ctx.t),LP=cardsOf(t,ctx.i),L=t.L[ctx.i],p=Math.mi
  const lj=ljL(t,ctx.i),last=p===LP.length-1;
  app.innerHTML=phead(t,L.t,t.name+' · Lektion '+(ctx.i+1)+' von '+t.L.length+' · Karte '+(p+1)+' von '+LP.length)+`<section><div class="wrap reader">
  <div class="steps">${LP.map((_,i)=>`<i class="${i<=p?'on':''}"></i>`).join('')}</div>
- ${p===0&&lj?`<div class="lvlrow"><span class="pill lv${lj||4}">${lj?LVLN[lj]+' · '+lj+'. Lehrjahr'+(LFOF[t.id+'-'+ctx.i]?' · LF '+LFOF[t.id+'-'+ctx.i]:''):'Extra-Wissen'}</span><span class="hint">${LP.length} Karten · ${L.Q.length} Quizfragen</span></div>`:''}
+ ${p===0&&lj?`<div class="lvlrow"><span class="pill lv${lj||4}">${lj?LVLN[lj]+' · '+lj+'. Lehrjahr'+(LFOF[t.id+'-'+ctx.i]?' · LF '+LFOF[t.id+'-'+ctx.i]:''):'Extra-Wissen'}</span><span class="hint">${LP.length} Karten · ${lessonQs(t,ctx.i).length} Quizfragen</span></div>`:''}
  <div class="lcard ${pg.b?'':'special'}"><h3>${pg.chk?ico('check',22)+' ':pg.calc?ico('pen',22)+' ':pg.facts?ico('star',22)+' ':pg.sum?ico('book',22)+' ':''}${pg.h}</h3>${pg.b?pg.b+(visFor(pg)||(p===0&&TVIS[t.id]?VIS[TVIS[t.id]].replace('class="vis"','class="vis vtop"'):''))+(pg.merke?`<div class="merke"><b>Merke:</b> ${pg.merke}</div>`:'')+(pg.tip?`<div class="tip"><b>Praxistipp:</b> ${pg.tip}</div>`:''):specialCard(pg)}</div>
  ${last?diffBar():''}
  <div class="acts"><button class="btn2" id="prev" ${p?'':'style="visibility:hidden"'}>← Zurück</button><button class="btn" id="nx">${!last?'Weiter →':'Zum Quiz →'}</button></div></div></section>`;
@@ -2639,7 +2689,7 @@ function quiz(){const t=getT(ctx.t),L=t.L[ctx.i],q=ctx.qs[ctx.n];
  <div id="fb"></div></div></section>`;
  let answered=false;clearInterval(qtm);
  if(ctx.d==='s'){let left=20;qtm=setInterval(()=>{left--;const e=$('qt');if(!e||view!=='quiz')return clearInterval(qtm);e.textContent='⏱ '+left+' s';if(left<=5)e.style.color='var(--bad)';if(left<=0){clearInterval(qtm);pick(-1)}},1000)}
- const pick=i=>{if(answered)return;answered=true;clearInterval(qtm);const ok=i>=0&&q.o[i].ok;if(ok)ctx.right++;S.wrong=S.wrong||{};if(ok)delete S.wrong[q.ref];else S.wrong[q.ref]=1;
+ const pick=i=>{if(answered)return;answered=true;clearInterval(qtm);const ok=i>=0&&q.o[i].ok;if(ok)ctx.right++;S.wrong=S.wrong||{};if(ok)delete S.wrong[q.ref];else if(!/-x[ptc]\d+$/.test(q.ref))S.wrong[q.ref]=1;
   app.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q.o[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('no')});
   $('fb').innerHTML=`<div class="expl"><b class="${ok?'y':'n'}">${ok?'Richtig!':i<0?'Zeit abgelaufen.':'Leider falsch.'}</b> ${q.e}</div><div class="acts"><span></span><button class="btn" id="qn">${ctx.n<ctx.qs.length-1?'Nächste Frage →':'Auswertung →'}</button></div>`;
   $('qn').focus();$('qn').onclick=()=>{if(ctx.n<ctx.qs.length-1){ctx.n++;quiz()}else finish()}};
@@ -2825,7 +2875,7 @@ const AREAS={
 const PTS={mc:2,num:4,op:6};
 const GRADE=[[92,1,'sehr gut'],[81,2,'gut'],[67,3,'befriedigend'],[50,4,'ausreichend'],[30,5,'mangelhaft'],[0,6,'ungenügend']];
 const gradeOf=p=>GRADE.find(g=>p>=g[0]);
-const refQ=r=>{const m=r.match(/^(.+)-(\d+)-(\d+)$/);if(!m)return null;const t=getT(m[1]);const L=t&&t.L[+m[2]];const q=L&&L.Q[+m[3]];return q?{t,L,q}:null};
+const refQ=r=>{const m=r.match(/^(.+)-(\d+)-(xq)?(\d+)$/);if(!m)return null;const t=getT(m[1]);const L=t&&t.L[+m[2]];const q=L&&(m[3]?(QX25[m[1]+'-'+m[2]]||[])[+m[4]]:L.Q[+m[4]]);return q?{t,L,q}:null};
 const mcItem=(q,ref)=>({ty:'mc',q:q.q,e:q.e,ref,o:shuffle(q.a.map((x,j)=>({x,ok:j===0})))});
 function mcPool(tp){const out=[];for(const id of tp){const t=getT(id);if(t)t.L.forEach((L,i)=>L.Q.forEach((q,j)=>out.push([q,id+'-'+i+'-'+j])))}return out}
 function numItem(ar){const g=pk(CALC.filter(c=>ar==='all'||c.ar===ar));return{ty:'num',n:g.n,...g.f()}}
@@ -7184,6 +7234,512 @@ function avSay(){const h=new Date().getHours(),n=Object.keys(S.best||{}).filter(
  if(learnTab==='les'){const c=$('cont');if(c)c.remove();const seg=app.querySelector('.ljseg'),bar=app.querySelector('.tfbar');
   if(seg&&bar){seg.className='chips ljchips';seg.setAttribute('aria-label','Lehrjahr');const lab=bar.querySelector('.tfs');lab.after(seg)}}
  else{const seg=app.querySelector('.ljseg');if(seg&&learnTab==='lf')seg.remove()}}}
+
+/* ================= v25: BILDER-BIBLIOTHEK (Stecker, Rigging) ================= */
+const PIC={
+xlr3:['XLR 3-polig','Mikrofon- und Line-Audio, symmetrisch',`<circle cx="60" cy="45" r="36" fill="#9ca3af"/><circle cx="60" cy="45" r="30" fill="#27272a"/><rect x="56" y="7" width="8" height="8" rx="2" fill="#d4d4d8"/><circle cx="46" cy="38" r="5" fill="#facc15"/><circle cx="74" cy="38" r="5" fill="#facc15"/><circle cx="60" cy="58" r="5" fill="#facc15"/><text x="44" y="30" font-size="7" fill="#fff" text-anchor="middle">2</text><text x="76" y="30" font-size="7" fill="#fff" text-anchor="middle">1</text><text x="60" y="73" font-size="7" fill="#fff" text-anchor="middle">3</text>`],
+xlr5:['XLR 5-polig','DMX-Steuersignal',`<circle cx="60" cy="45" r="36" fill="#9ca3af"/><circle cx="60" cy="45" r="30" fill="#27272a"/><rect x="56" y="7" width="8" height="8" rx="2" fill="#d4d4d8"/>${[[42,40],[78,40],[48,58],[72,58],[60,46]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.2" fill="#facc15"/>`).join('')}`],
+speakon:['speakON','Lautsprecher an der Endstufe',`<circle cx="60" cy="45" r="36" fill="#1f2937"/><circle cx="60" cy="45" r="27" fill="#111"/><rect x="40" y="38" width="40" height="14" rx="3" fill="#374151"/><circle cx="60" cy="45" r="8" fill="#60a5fa"/><rect x="54" y="6" width="12" height="9" rx="2" fill="#60a5fa"/><path d="M33 22 l8 6 M87 22 l-8 6" stroke="#4b5563" stroke-width="4"/>`],
+powercon:['powerCON (blau)','Stromeingang am Gerät, verriegelbar',`<circle cx="60" cy="45" r="36" fill="#2563eb"/><circle cx="60" cy="45" r="27" fill="#111"/><path d="M60 45 L60 20 A25 25 0 0 1 82 55Z" fill="#9ca3af"/><path d="M60 45 L38 55 A25 25 0 0 1 60 20Z" fill="#6b7280"/><circle cx="60" cy="45" r="7" fill="#111"/><rect x="55" y="6" width="10" height="8" rx="2" fill="#93c5fd"/>`],
+true1:['powerCON TRUE1','Strom ein und durchschleifen, unter Last trennbar',`<circle cx="60" cy="45" r="36" fill="#27272a"/><circle cx="60" cy="45" r="31" fill="none" stroke="#facc15" stroke-width="5"/><circle cx="60" cy="45" r="22" fill="#111"/><rect x="52" y="30" width="16" height="30" rx="4" fill="#4b5563"/><circle cx="60" cy="38" r="3" fill="#d4d4d8"/><circle cx="60" cy="52" r="3" fill="#d4d4d8"/>`],
+cee16b:['CEE 16 A blau','230 V einphasig',`<circle cx="60" cy="45" r="38" fill="#2563eb"/><circle cx="60" cy="45" r="28" fill="#1e3a8a"/><circle cx="60" cy="68" r="6" fill="#facc15"/><circle cx="40" cy="34" r="4.5" fill="#facc15"/><circle cx="80" cy="34" r="4.5" fill="#facc15"/><rect x="56" y="12" width="8" height="6" rx="2" fill="#93c5fd"/><text x="60" y="50" font-size="9" font-weight="800" fill="#bfdbfe" text-anchor="middle">230 V</text>`],
+cee16r:['CEE 16 A rot','400 V Drehstrom, 5-polig',`<circle cx="60" cy="45" r="38" fill="#dc2626"/><circle cx="60" cy="45" r="28" fill="#7f1d1d"/><circle cx="60" cy="70" r="5.5" fill="#facc15"/>${[[36,50],[42,28],[60,20],[78,28],[84,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#facc15"/>`).join('')}<text x="60" y="50" font-size="9" font-weight="800" fill="#fecaca" text-anchor="middle">16 A</text>`],
+cee32r:['CEE 32 A rot','Drehstrom mit höherer Leistung',`<circle cx="60" cy="45" r="41" fill="#dc2626"/><circle cx="60" cy="45" r="31" fill="#7f1d1d"/><circle cx="60" cy="72" r="6.5" fill="#facc15"/>${[[34,52],[40,26],[60,17],[80,26],[86,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#facc15"/>`).join('')}<text x="60" y="50" font-size="10" font-weight="800" fill="#fecaca" text-anchor="middle">32 A</text>`],
+schuko:['Schuko','230 V, Haushalt und Kleingeräte',`<circle cx="60" cy="45" r="38" fill="#e5e7eb"/><circle cx="60" cy="45" r="28" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="46" cy="45" r="5" fill="#334155"/><circle cx="74" cy="45" r="5" fill="#334155"/><rect x="54" y="15" width="12" height="7" rx="1" fill="#94a3b8"/><rect x="54" y="68" width="12" height="7" rx="1" fill="#94a3b8"/>`],
+harting:['Harting 16-polig','Mehrkanal-Strom, z. B. Dimmer-Multicore',`<rect x="22" y="14" width="76" height="62" rx="8" fill="#9ca3af"/><rect x="30" y="22" width="60" height="46" rx="4" fill="#27272a"/>${Array.from({length:16},(_,i)=>`<circle cx="${37+(i%8)*6.6}" cy="${i<8?38:52}" r="2.4" fill="#facc15"/>`).join('')}<path d="M14 30 L22 30 L22 60 L14 60" stroke="#6b7280" stroke-width="5" fill="none"/>`],
+soca:['Socapex 19-polig','6 Stromkreise in einem Kabel (Lichtbrücke)',`<circle cx="60" cy="45" r="36" fill="#6b7280"/><circle cx="60" cy="45" r="29" fill="#1f2937"/>${Array.from({length:19},(_,i)=>{const r=i===0?0:i<7?9:19,a=i===0?0:i<7?(i-1)/6*6.283:(i-7)/12*6.283;return`<circle cx="${(60+r*Math.cos(a)).toFixed(1)}" cy="${(45+r*Math.sin(a)).toFixed(1)}" r="2.4" fill="#facc15"/>`}).join('')}`],
+powerlock:['Powerlock','Einpolig für sehr hohe Ströme (Generator, Hauptverteilung)',`${[['#7c2d12',14],['#111',38],['#9ca3af',62],['#2563eb',86]].map(([c,x])=>`<rect x="${x-9}" y="18" width="18" height="54" rx="8" fill="${c}"/><rect x="${x-6}" y="10" width="12" height="10" rx="3" fill="#d4d4d8"/>`).join('')}<rect x="101" y="18" width="18" height="54" rx="8" fill="#16a34a"/><path d="M101 30h18M101 42h18M101 54h18" stroke="#facc15" stroke-width="4"/>`],
+ethercon:['etherCON','Netzwerk: Dante, Art-Net, sACN',`<circle cx="60" cy="45" r="36" fill="#9ca3af"/><circle cx="60" cy="45" r="30" fill="#27272a"/><rect x="45" y="32" width="30" height="24" rx="2" fill="#e5e7eb"/><rect x="54" y="52" width="12" height="7" fill="#e5e7eb"/>${Array.from({length:8},(_,i)=>`<rect x="${47.5+i*3.3}" y="34" width="1.6" height="8" fill="#ca8a04"/>`).join('')}<rect x="56" y="7" width="8" height="8" rx="2" fill="#d4d4d8"/>`],
+bnc:['BNC','SDI-Video (75 Ω)',`<circle cx="60" cy="45" r="30" fill="#d4d4d8"/><circle cx="60" cy="45" r="22" fill="#a1a1aa"/><circle cx="60" cy="45" r="14" fill="#f5f5f4"/><circle cx="60" cy="45" r="3.5" fill="#ca8a04"/><rect x="24" y="41" width="10" height="8" rx="2" fill="#71717a"/><rect x="86" y="41" width="10" height="8" rx="2" fill="#71717a"/>`],
+hdmi:['HDMI','Video vom Laptop, kurze Wege',`<path d="M20 28 L100 28 L100 52 L90 64 L30 64 L20 52Z" fill="#9ca3af"/><path d="M28 34 L92 34 L92 50 L85 58 L35 58 L28 50Z" fill="#111"/><rect x="34" y="40" width="52" height="7" fill="#ca8a04"/>`],
+klinke:['Klinke 6,3 mm','Instrument oder Kopfhörer',`<rect x="68" y="34" width="46" height="22" rx="6" fill="#27272a"/><rect x="40" y="39" width="30" height="12" fill="#d4d4d8"/><rect x="26" y="39" width="12" height="12" fill="#d4d4d8"/><rect x="38" y="39" width="3" height="12" fill="#111"/><path d="M8 45 Q8 39 14 39 L26 39 L26 51 L14 51 Q8 51 8 45Z" fill="#e5e7eb"/><rect x="24" y="39" width="3" height="12" fill="#111"/>`],
+cinch:['Cinch (RCA)','Consumer-Audio, unsymmetrisch',`<rect x="62" y="32" width="50" height="26" rx="8" fill="#dc2626"/><rect x="34" y="34" width="30" height="22" rx="3" fill="#d4d4d8"/><rect x="38" y="38" width="24" height="14" fill="#a1a1aa"/><rect x="14" y="43" width="24" height="4" rx="2" fill="#e5e7eb"/>`],
+rund:['Rundschlinge','Textiles Anschlagmittel, Farbe = Tragfähigkeit (violett 1 t, grün 2 t, gelb 3 t)',`<path d="M24 45 Q24 14 60 14 Q96 14 96 45 Q96 76 60 76 Q24 76 24 45Z" fill="none" stroke="#7c3aed" stroke-width="13"/><path d="M60 8 v12 M60 70 v12" stroke="#ede9fe" stroke-width="2"/><rect x="48" y="38" width="24" height="14" rx="2" fill="#f5f3ff"/><text x="60" y="48.5" font-size="8" font-weight="800" fill="#5b21b6" text-anchor="middle">1 t</text>`],
+seil:['Drahtseil-Anschlagmittel','Stahlseil mit Kausche und Pressklemme',`<path d="M26 22 Q14 22 14 34 Q14 46 26 46 L36 46" stroke="#9ca3af" stroke-width="5" fill="none"/><path d="M22 26 Q20 34 26 40" stroke="#e5e7eb" stroke-width="3" fill="none"/><rect x="34" y="39" width="18" height="14" rx="3" fill="#71717a"/><path d="M52 46 L104 46" stroke="#9ca3af" stroke-width="5"/><path d="M52 46 L104 46" stroke="#d4d4d8" stroke-width="2" stroke-dasharray="3 2"/><circle cx="108" cy="46" r="6" fill="none" stroke="#9ca3af" stroke-width="4"/>`],
+kette:['Anschlagkette','Rundstahlkette, z. B. Güteklasse 8',`${Array.from({length:6},(_,i)=>i%2?`<rect x="${10+i*16}" y="39" width="24" height="12" rx="6" fill="none" stroke="#71717a" stroke-width="4.5"/>`:`<ellipse cx="${22+i*16}" cy="45" rx="12" ry="9" fill="none" stroke="#a1a1aa" stroke-width="4.5"/>`).join('')}`],
+schaekel:['Schäkel','Verbindet Anschlagmittel, Bolzen immer sichern',`<path d="M36 70 L36 40 Q36 12 60 12 Q84 12 84 40 L84 70" stroke="#a1a1aa" stroke-width="10" fill="none"/><rect x="26" y="66" width="68" height="10" rx="4" fill="#71717a"/><circle cx="26" cy="71" r="7" fill="#71717a"/><circle cx="96" cy="71" r="4" fill="#dc2626"/><text x="60" y="44" font-size="8" font-weight="800" fill="#ef4444" text-anchor="middle">WLL</text>`],
+karabiner:['Karabiner','Schnell verbinden, nur mit Verschlusssicherung',`<path d="M40 16 Q22 16 22 34 L22 58 Q22 76 40 76 L80 76 Q98 76 98 58 L98 34 Q98 16 80 16Z" fill="none" stroke="#9ca3af" stroke-width="8"/><rect x="88" y="30" width="20" height="30" rx="4" fill="#f97316"/><path d="M92 36h12M92 44h12M92 52h12" stroke="#fff" stroke-width="1.5"/>`],
+steelflex:['Sicherungsseil (Steelflex)','Zweite, unabhängige Sicherung am Scheinwerfer',`<path d="M14 45 Q14 30 30 30 L86 30" stroke="#9ca3af" stroke-width="4" fill="none"/><path d="M86 30 Q104 30 104 45 Q104 60 86 60 L44 60" stroke="#9ca3af" stroke-width="4" fill="none"/><rect x="34" y="52" width="16" height="16" rx="3" fill="#71717a"/><path d="M14 45 Q14 60 30 60" stroke="#9ca3af" stroke-width="4" fill="none"/><rect x="6" y="38" width="16" height="14" rx="5" fill="none" stroke="#f97316" stroke-width="4"/>`],
+coupler:['Traversenklemme (Coupler)','Hängt Scheinwerfer an die Traverse',`<circle cx="60" cy="40" r="24" fill="none" stroke="#a1a1aa" stroke-width="9"/><circle cx="60" cy="40" r="15" fill="#3f3f46"/><rect x="54" y="62" width="12" height="20" rx="2" fill="#71717a"/><path d="M84 40 L104 40" stroke="#71717a" stroke-width="8"/><circle cx="106" cy="40" r="7" fill="#f97316"/>`],
+truss3:['3-Punkt-Traverse','Drei Gurtrohre im Dreieck',`<path d="M20 74 L100 74 L60 14Z" fill="none" stroke="#d4d4d8" stroke-width="3"/>${[[20,74],[100,74],[60,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#9ca3af" stroke="#e5e7eb" stroke-width="2"/>`).join('')}<path d="M40 44 L80 44" stroke="#71717a" stroke-width="2"/>`],
+truss4:['4-Punkt-Traverse','Vier Gurtrohre im Quadrat, sehr belastbar',`<rect x="22" y="12" width="76" height="66" fill="none" stroke="#d4d4d8" stroke-width="3"/><path d="M22 12 L98 78 M98 12 L22 78" stroke="#71717a" stroke-width="2"/>${[[22,12],[98,12],[22,78],[98,78]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#9ca3af" stroke="#e5e7eb" stroke-width="2"/>`).join('')}`],
+konus:['Konusverbinder','Verbindet Traversenteile mit Bolzen und Sicherungssplint',`<rect x="22" y="34" width="34" height="22" rx="3" fill="#9ca3af"/><path d="M56 34 L84 38 L84 52 L56 56Z" fill="#a1a1aa"/><rect x="40" y="18" width="5" height="54" rx="2" fill="#71717a"/><rect x="72" y="22" width="5" height="46" rx="2" fill="#71717a"/><path d="M45 70 q6 6 12 0" stroke="#dc2626" stroke-width="2.5" fill="none"/>`],
+hoist:['Kettenzug','Hebt Lasten, z. B. Traversen (D8, D8+, C1)',`<rect x="38" y="16" width="44" height="40" rx="8" fill="#1f2937"/><rect x="44" y="24" width="32" height="8" rx="2" fill="#4b5563"/><path d="M60 6 L60 16" stroke="#9ca3af" stroke-width="5"/><circle cx="60" cy="6" r="5" fill="none" stroke="#9ca3af" stroke-width="3"/><path d="M50 56 L50 82" stroke="#a1a1aa" stroke-width="4" stroke-dasharray="4 2"/><path d="M70 56 L70 72" stroke="#a1a1aa" stroke-width="4" stroke-dasharray="4 2"/><path d="M64 72 Q64 84 72 84 Q80 84 80 76" stroke="#facc15" stroke-width="4" fill="none"/>`]};
+const picSVG=(id,w=120)=>PIC[id]?`<svg viewBox="0 0 120 90" width="${w}" height="${Math.round(w*.75)}" role="img" aria-label="${PIC[id][0]}">${PIC[id][2]}</svg>`:'';
+const PICL={'elektro-8':['schuko','cee16b','cee16r','cee32r','powercon','true1','harting','soca','powerlock'],'elektro-11':['powerlock','cee32r'],'licht-1':['xlr5','xlr3','true1','ethercon'],'licht-19':['xlr5','ethercon'],'ton-1':['xlr3','klinke','cinch'],'ton-6':['xlr3','klinke','cinch','speakon'],'ton-5':['speakon'],'video-7':['bnc','hdmi','ethercon'],'video-3':['bnc','hdmi'],'rigging-0':['rund','seil','kette','schaekel'],'rigging-5':['seil','kette'],'rigging-6':['schaekel','karabiner','coupler','steelflex'],'rigging-1':['truss3','truss4','hoist','coupler'],'rigging-4':['truss3','truss4','konus'],'rigging-12':['hoist'],'licht-6':['coupler','steelflex']};
+function picCard(ids){return{h:'So sieht es aus',b:`<div class="picg">${ids.map(id=>`<figure>${picSVG(id,110)}<figcaption><b>${PIC[id][0]}</b><span>${PIC[id][1]}</span></figcaption></figure>`).join('')}</div>`,pic:1}}
+function picQ(ids){return ids.map(id=>{const pool=Object.keys(PIC).filter(x=>x!==id&&(PICL['rigging-0'].concat(PICL['rigging-6'],PICL['rigging-1'],PICL['rigging-4']).includes(x)===PICL['rigging-0'].concat(PICL['rigging-6'],PICL['rigging-1'],PICL['rigging-4']).includes(id)));
+ return{q:`<span class="qpic">${picSVG(id,150)}</span>Was ist auf dem Bild zu sehen?`,a:[PIC[id][0],...shuffle(pool).slice(0,3).map(x=>PIC[x][0])],e:`Das ist ${PIC[id][0]}: ${PIC[id][1]}.`,pic:1}})}
+const QX25={
+'elektro-7':[
+{q:'Ein Dimmerrack braucht 6 kW an 230 V. Welcher Betriebsstrom Ib fließt ungefähr?',a:['26 A','16 A','32 A','6 A'],e:'Ib = 6000 W ÷ 230 V ≈ 26 A.'},
+{q:'Bis zu welchem Spannungsfall gilt eine Leitung meist noch als in Ordnung?',a:['etwa 3 %','etwa 10 %','etwa 0,1 %','etwa 25 %'],e:'Liegt der Spannungsfall über ca. 3 %, nimmst du den nächstgrößeren Querschnitt.'},
+{q:'Warum verträgt eine aufgewickelte Kabeltrommel weniger Strom?',a:['Die Wärme kann schlecht abgeführt werden','Der Widerstand sinkt','Die Spannung steigt','Der Schutzleiter fehlt'],e:'Aufgewickelte Leitungen erwärmen sich gegenseitig, deshalb sinkt Iz.'},
+{q:'Was gilt bei einem Socapex-Multicore pro Stromkreis?',a:['Die Belastbarkeit pro Kreis ist wegen der Häufung kleiner','Jeder Kreis darf doppelt so viel Strom führen','Alle 6 Kreise teilen sich eine Sicherung','Es gibt keinen Schutzleiter'],e:'Viele Kreise in einer Leitung erwärmen sich gegenseitig: weniger Strom pro Kreis.'}],
+'elektro-16':[
+{q:'Was darf eine elektrotechnisch unterwiesene Person typischerweise tun?',a:['Vorbereitete Verteiler und geprüfte Kabel nach Plan stecken','Verteiler neu verdrahten','Anlagen allein errichten und abnehmen','NH-Sicherungen ohne Aufsicht wechseln'],e:'EuP stecken nach Plan, machen Sichtprüfungen und melden Mängel.'},
+{q:'Wer legt fest, welche elektrischen Arbeiten du im Betrieb selbst verantworten darfst?',a:['Der Betrieb','Die Berufsschule','Der Veranstalter','Niemand, das darf jeder Azubi'],e:'Der Betrieb legt die Aufgaben fest, oft nach zusätzlicher Qualifizierung.'},
+{q:'Was gilt für die Unterweisung einer EuP?',a:['Sie wird dokumentiert und regelmäßig wiederholt','Sie reicht einmal im Leben','Sie erfolgt nur mündlich ohne Nachweis','Sie ersetzt die Ausbildung zur EFK'],e:'Unterweisungen werden dokumentiert und regelmäßig wiederholt.'},
+{q:'Wer muss sicherstellen, dass eine Person für eine Arbeit qualifiziert ist?',a:['Wer die Arbeit anordnet','Nur der Kunde','Die Berufsgenossenschaft vor Ort','Der Hallenbetreiber'],e:'Wer Arbeiten anordnet, muss die Qualifikation sicherstellen.'}],
+'elektro-17':[
+{q:'Ein Gerät hat 88 W Wirkleistung und cos φ = 0,4. Welcher Strom fließt an 230 V?',a:['ca. 0,96 A','ca. 0,38 A','ca. 2,6 A','ca. 0,15 A'],e:'I = P ÷ (U · cos φ) = 88 ÷ (230 · 0,4) ≈ 0,96 A.'},
+{q:'Welchen Leistungsfaktor hat eine Glühlampe?',a:['cos φ = 1','cos φ = 0,5','cos φ = 0,7','cos φ = 0'],e:'Glühlampe und Heizlüfter sind rein ohmsch: cos φ = 1.'},
+{q:'Wofür steht PFC bei Netzteilen?',a:['Power Factor Correction','Phase Frequency Control','Protective Fuse Circuit','Peak Flow Current'],e:'PFC verbessert den Leistungsfaktor auf über 0,9.'}],
+'elektro-18':[
+{q:'Was ist ein Leiterschluss?',a:['Zwei aktive Leiter berühren sich, aber ein Verbraucher liegt noch im Kreis','Ein Leiter berührt das Gehäuse','Ein Leiter berührt die Erde','L und N berühren sich direkt ohne Verbraucher'],e:'Beim Leiterschluss steigt der Strom nicht unbedingt, Geräte laufen unerwartet an.'},
+{q:'Welche Folge hat ein Kurzschluss?',a:['Sehr großer Strom, Erwärmung und Lichtbogen','Der Strom wird fast null','Das Gerät läuft nur langsamer','Nur der Schutzleiter wird warm'],e:'Der Widerstand ist fast null, der Strom wird sehr groß.'},
+{q:'Woran erkennt ein RCD einen Erdschluss?',a:['Hin- und Rückstrom sind nicht mehr gleich','Die Spannung steigt auf 400 V','Der Strom wird zu groß für die Leitung','Das Gerät wird heiß'],e:'Fließt Strom über die Erde ab, fehlt er im Rückleiter: Der RCD löst aus.'},
+{q:'Was tust du mit einem Gerät, bei dem du einen Fehler findest?',a:['Kennzeichnen und aus dem Verkehr ziehen','Weiter benutzen, bis es ausfällt','Mit Gaffa reparieren','Einfach wieder ins Lager legen'],e:'Defekte Geräte werden gekennzeichnet und aus dem Verkehr gezogen.'}],
+'elektro-19':[
+{q:'Welche Grenzen gelten für Schutzkleinspannung?',a:['50 V Wechsel, 120 V Gleich','230 V Wechsel, 400 V Gleich','12 V Wechsel, 24 V Gleich','110 V Wechsel, 50 V Gleich'],e:'SK III: höchstens 50 V AC und 120 V DC.'},
+{q:'Welches Symbol steht für Schutzklasse III?',a:['Raute mit römischer III','Zwei ineinanderliegende Quadrate','Erdungszeichen','Blitz im Dreieck'],e:'SK III: Raute mit III. SK II: zwei Quadrate. SK I: Erdungszeichen.'},
+{q:'Was misst du bei Schutzklasse II bei der Prüfung nach DIN VDE 0701-0702?',a:['Isolationswiderstand und Berührungsstrom','Schutzleiterwiderstand','Nur die Leistung','Gar nichts'],e:'SK II hat keinen Schutzleiter: Isolation und Berührungsstrom werden gemessen.'}],
+'elektro-21':[
+{q:'Nach welcher Norm gelten die fünf Sicherheitsregeln?',a:['DIN VDE 0105-100','DIN VDE 0701-0702','DGUV Vorschrift 17','DIN 15560'],e:'Die fünf Sicherheitsregeln stehen in DIN VDE 0105-100.'},
+{q:'Welcher Prüfer ist zum Feststellen der Spannungsfreiheit nicht zulässig?',a:['Einpoliger Phasenprüfer','Zweipoliger Spannungsprüfer','Geprüftes Messgerät nach Norm','Zweipoliger Prüfer mit Selbsttest'],e:'Nur zweipolige Spannungsprüfer sind zulässig.'},
+{q:'Was ist die fünfte Sicherheitsregel?',a:['Benachbarte, unter Spannung stehende Teile abdecken','Freischalten','Erden und kurzschließen','Spannungsfreiheit feststellen'],e:'5. Benachbarte Teile abdecken oder abschranken.'},
+{q:'Was steht auf dem Schild beim Sichern gegen Wiedereinschalten?',a:['„Nicht schalten! Es wird gearbeitet“ mit Name und Ort','„Vorsicht Stufe“','„Notausgang“','„Rauchen verboten“'],e:'Verbotsschild mit Name und Ort der Arbeitsstelle.'}],
+'elektro-22':[
+{q:'Was passiert, wenn du in eine Reihenschaltung eine Lampe mit kleinerer Leistung einsetzt?',a:['Sie bekommt mehr Spannung und brennt schnell durch','Sie leuchtet heller und hält länger','Alle anderen Lampen gehen aus','Nichts, die Spannung ist überall gleich'],e:'Größerer Widerstand → größerer Spannungsanteil → Überlastung.'},
+{q:'Welche Lampen stecken meist in einem Blinder?',a:['PAR36-Lampen (ACL 28 V)','Leuchtstoffröhren','Halogen-Stablampen 230 V','HMI-Brenner'],e:'Viele Blinder nutzen PAR36-Lampen vom Typ ACL mit 28 V und 250 W.'},
+{q:'Wie betreibst du einen Blinder richtig?',a:['Am Dimmer, mit Sicherungsseil und Abstand zu Stoffen','Am Schaltkanal unter Volllast','Ohne Safety, weil er leicht ist','Direkt auf Deko gestellt'],e:'Blinder werden heiß: Dimmer, Safety, Abstand zu Dekoration.'}],
+'elektro-23':[
+{q:'Was bedeutet das Schaltvermögen 6000 auf einem LS-Schalter?',a:['Er kann Kurzschlussströme bis 6 kA sicher abschalten','Er hat 6000 W Nennleistung','Er hält 6000 Schaltspiele','Er löst nach 6000 ms aus'],e:'6000 = 6 kA Bemessungsschaltvermögen.'},
+{q:'Welche Charakteristik passt für Geräte mit hohem Einschaltstrom?',a:['C','B','A','Z'],e:'C: 5- bis 10-facher Nennstrom, für Geräte mit Einschaltstrom.'}],
+'elektro-24':[
+{q:'Wie heißen die kleineren Schraubsicherungen?',a:['D0 (Neozed)','NH','Diazed','gG'],e:'D = Diazed, D0 = Neozed (kleiner).'},
+{q:'Welche Farbe hat der Kennmelder einer 10-A-Sicherung?',a:['rot','grau','blau','grün'],e:'10 A rot, 16 A grau, 20 A blau.'},
+{q:'Warum steckt im Schmelzeinsatz Quarzsand?',a:['Er löscht den Lichtbogen','Er kühlt den Draht im Betrieb','Er zeigt die Stromstärke an','Er erhöht den Widerstand'],e:'Schmilzt der Leiter, löscht der Sand den Lichtbogen.'}],
+'rigging-2':[
+{q:'Wie berechnest du das Standmoment eines Towers?',a:['M = G · a (Gewicht mal Hebelarm bis zur Kippkante)','M = F · h','M = m ÷ g','M = F ÷ a'],e:'Standmoment M S = G · a, Kippmoment M K = F · h.'},
+{q:'Was passiert mit der Kraft, wenn eine Last ruckartig anfährt?',a:['Sie steigt kurzzeitig deutlich','Sie sinkt auf null','Sie bleibt immer gleich','Sie halbiert sich'],e:'Dynamische Einflüsse erhöhen die Kraft kurzzeitig.'}],
+'rigging-6':[
+{q:'Wie setzt du den Bolzen eines Schäkels richtig ein?',a:['Ganz eindrehen, eine Viertelumdrehung zurück und sichern','Halb eindrehen, damit er leicht aufgeht','Durch eine normale Schraube ersetzen','Ungesichert lassen, das reicht'],e:'Bolzen vollständig eindrehen, Viertelumdrehung zurück und sichern.'},
+{q:'Wozu dient eine Trägerklemme (Beam Clamp)?',a:['Befestigt Lasten am Stahlträger ohne Schlinge','Verbindet zwei Traversen','Sichert einen Scheinwerfer am Bügel','Misst die Last'],e:'Trägerklemmen werden am Flansch der Hallenträger befestigt.'}],
+'rigging-7':[
+{q:'Was passiert mit der PSAgA nach einem Sturz?',a:['Sie wird ausgesondert','Sie wird gewaschen und weiter benutzt','Sie wird nur geprüft','Nichts'],e:'Nach einem Sturz werden Gurt und Verbindungsmittel ausgesondert.'},
+{q:'Wie viel lichte Höhe braucht ein Auffangsystem mit Falldämpfer schnell?',a:['über 5 m','etwa 50 cm','genau 1 m','2 m reichen immer'],e:'Verbindungsmittel, Aufreißweg, Körperhöhe und Sicherheitsabstand ergeben schnell über 5 m.'},
+{q:'Was ist beim Arbeiten in der Höhe tabu?',a:['Alleinarbeit','Helm mit Kinnriemen','Rettungskonzept','Unterweisung'],e:'Alleinarbeit in der Höhe ist tabu, Rettung muss sofort möglich sein.'},
+{q:'Wie oft wird die PSAgA mindestens durch Sachkundige geprüft?',a:['jährlich','alle 10 Jahre','nie','nur beim Kauf'],e:'Mindestens jährlich durch Sachkundige.'}],
+'rigging-8':[
+{q:'Wofür hängt man Lastmesszellen (Load Cells) ein?',a:['Um die tatsächliche Last pro Punkt live zu sehen','Um den Kettenzug zu steuern','Um Strom zu messen','Als Ersatz für die Safety'],e:'Load Cells zeigen die echte Last und erkennen ungleiches Fahren.'},
+{q:'Wer schlägt unten an und bereitet vor?',a:['Ground-Rigger','Up-Rigger','Stagehand am FOH','Lichtdesigner'],e:'Up-Rigger oben, Ground-Rigger unten.'},
+{q:'Welcher Punkt trägt bei einer durchlaufenden Traverse an drei Punkten am meisten?',a:['Der Mittelpunkt','Beide Enden gleich viel','Der linke Endpunkt','Alle exakt ein Drittel'],e:'Faustregel: Mitte ca. 10/16, Enden je ca. 3/16.'}],
+'rigging-11':[
+{q:'Was ändert eine feste Umlenkrolle?',a:['Nur die Richtung der Kraft','Sie halbiert die Kraft','Sie verdoppelt den Seilweg','Sie ersetzt die Bremse'],e:'Feste Rolle: nur Richtungsänderung, ihr Aufhängepunkt trägt aber beide Seilkräfte.'},
+{q:'Was lädst du beim Handkonterzug zuerst?',a:['Zuerst die Last an die Stange, dann die Gewichte','Zuerst die Gewichte, dann die Last','Beides gleichzeitig','Egal'],e:'Beladen: erst Last, dann Gewichte. Entladen umgekehrt.'},
+{q:'Welche Kraft wirkt bei 90° Umlenkwinkel auf eine Rolle?',a:['ca. 1,41 · Seilkraft','2 · Seilkraft','0,5 · Seilkraft','genau die Seilkraft'],e:'F Rolle = 2 · F Seil · cos(α ÷ 2) → bei 90° ≈ 1,41 · F Seil.'},
+{q:'Was passiert mit dem Betriebskoeffizienten bei Lasten über Personen?',a:['Er wird verdoppelt','Er wird halbiert','Er bleibt gleich','Er entfällt'],e:'Über Personen gilt der doppelte Betriebskoeffizient.'}],
+'rigging-17':[
+{q:'In welcher Einheit gibt man eine Flächenlast an?',a:['kN/m²','kN','kN/m','kg/m³'],e:'Flächenlast: kN/m², z. B. Publikum auf einer Tribüne.'},
+{q:'Was bestimmt die Tragfähigkeit eines ganzen Systems im Lastweg?',a:['Das schwächste Glied','Das stärkste Bauteil','Nur der Untergrund','Nur die Traverse'],e:'Jede Last muss bis in den Boden; das schwächste Glied entscheidet.'},
+{q:'Welche Last ist eine ständige Last?',a:['Eigengewicht der Traverse','Wind','Personen auf der Bühne','Schnee'],e:'Ständige Lasten sind immer da, z. B. Eigengewicht.'},
+{q:'0,2 kN/m hängen auf 10 m Traverse. Wie groß ist die Gesamtlast?',a:['2 kN','0,02 kN','20 kN','10,2 kN'],e:'Gesamtlast = Streckenlast · Länge = 0,2 · 10 = 2 kN.'}],
+'licht-9':[
+{q:'Was zeigt ein Signallaufplan?',a:['Wie das Steuersignal vom Pult über Nodes zu den Geräten läuft','Wo die Notausgänge sind','Welche Farbe jeder Filter hat','Wie das Bühnenbild aussieht'],e:'Pult → Switch → Nodes → DMX-Linien → Terminatoren.'},
+{q:'Wie ist das Symbol eines Fresnel im Lichtplan?',a:['Rechteck mit Bogen vorne','Rundes Symbol mit Bügel','Längliches Symbol mit Linse','Dreieck'],e:'Fresnel: Rechteck mit Bogen. Moving Head: rund mit Bügel.'},
+{q:'In welcher Reihenfolge fokussierst du nach Plan?',a:['Erst richten, dann Größe, dann Schärfe','Erst Schärfe, dann richten','Erst Farbe, dann Größe','Ganz egal'],e:'Merke: erst richten, dann Größe, dann Schärfe.'}],
+'licht-11':[
+{q:'Welche Störung kann ein Phasenanschnittdimmer verursachen?',a:['Brummen in Tonanlagen','Bessere Farbwiedergabe','Kürzere Kabelwege','Höheren Leistungsfaktor'],e:'Steile Stromflanken erzeugen Brummen und Oberschwingungen.'},
+{q:'Welche Einspeisung hat ein typisches Dimmerrack?',a:['CEE 32 A oder 63 A','Schuko 16 A','XLR 5-polig','Klinke'],e:'Dimmerracks werden mit CEE 32 oder 63 A eingespeist, Drehfeld prüfen.'},
+{q:'Was bedeutet CCR beim LED-Treiber?',a:['Der Strom wird zum Dimmen kleiner gemacht','Die LED blinkt sehr schnell','Die Spannung wird erhöht','Die Farbe wird korrigiert'],e:'CCR = Konstantstromreduktion, flimmerfrei im Gegensatz zu PWM.'}],
+'licht-18':[
+{q:'Was ist Oberlicht?',a:['Licht senkrecht von oben','Licht von vorne unter 45°','Licht von hinten oben','Licht aus den Gassen'],e:'Oberlicht fällt senkrecht und erzeugt einen Kegel auf dem Boden.'},
+{q:'Wie heißt tiefes Seitenlicht in Beinhöhe?',a:['Shins','Specials','Backlight','Washes'],e:'Tiefes Seitenlicht auf Beinhöhe nennt man Shins.'},
+{q:'Was passiert, wenn das Vorderlicht zu flach ist?',a:['Es blendet und wirft große Schatten auf die Rückwand','Die Augenhöhlen werden dunkel','Man sieht keine Farben','Nichts'],e:'Zu flach blendet, zu steil macht Augenhöhlen dunkel.'},
+{q:'Warum kombiniert man mehrere Lichtrichtungen?',a:['Damit das Bild plastisch und gut sichtbar wirkt','Um Strom zu sparen','Damit weniger Scheinwerfer nötig sind','Weil es Vorschrift ist'],e:'Gutes Licht kombiniert Vorder-, Seiten-, Ober- und Gegenlicht.'}],
+'licht-19':[
+{q:'Welcher Widerstand sitzt im DMX-Terminator?',a:['120 Ω','75 Ω','8 Ω','1 kΩ'],e:'Am Ende jeder DMX-Linie sitzt ein Terminator mit 120 Ω.'},
+{q:'Was macht ein Node?',a:['Wandelt Art-Net oder sACN in DMX-Linien','Verstärkt Audiosignale','Mischt zwei Pulte','Misst den Strom'],e:'Nodes bringen Netzwerk-Universen auf DMX.'}],
+'licht-20':[
+{q:'In welcher Einheit gibt man den Lichtstrom an?',a:['Lumen (lm)','Lux (lx)','Candela (cd)','Kelvin (K)'],e:'Lichtstrom Φ in Lumen.'},
+{q:'Ab welchem CRI eignen sich Lampen für TV und Film?',a:['über 90','über 50','über 20','genau 100 ist Pflicht'],e:'Für TV und Film sollte der CRI über 90 liegen.'},
+{q:'Welche Farbtemperatur hat Tageslicht etwa?',a:['5600 K','3200 K','1900 K','10.000 K'],e:'Tageslicht ca. 5600 K, Halogen ca. 3200 K.'},
+{q:'In welchem Bereich liegt sichtbares Licht?',a:['ca. 380 bis 780 nm','ca. 20 bis 20.000 Hz','ca. 1 bis 10 m','ca. 100 bis 200 nm'],e:'Sichtbares Licht: etwa 380 nm (violett) bis 780 nm (rot).'}],
+'ton-8':[
+{q:'Bei welchem Pegel ist ein digitales Signal am Ende der Skala?',a:['0 dBFS','+4 dBu','−18 dBFS','+24 dBFS'],e:'Bei 0 dBFS gibt es keine höhere Stufe, das Signal wird abgeschnitten.'},
+{q:'Wie viel Dynamik bringt jedes zusätzliche Bit?',a:['ca. 6 dB','ca. 3 dB','ca. 20 dB','ca. 1 dB'],e:'Jedes Bit verdoppelt die Stufen und bringt ca. 6 dB.'},
+{q:'Wie viele Kanäle überträgt AES/EBU über ein XLR-Kabel?',a:['2','64','1','512'],e:'AES/EBU: 2 Kanäle über XLR mit 110 Ω.'},
+{q:'Unter welcher Gesamtlatenz sollte Monitoring bleiben?',a:['ca. 5 ms','ca. 50 ms','ca. 500 ms','egal'],e:'Für Monitoring unter ca. 5 ms, sonst klingt die eigene Stimme verzögert.'},
+{q:'Wo sollten die Spitzen im digitalen Pult etwa liegen?',a:['bei ca. −6 dBFS','bei 0 dBFS','bei +6 dBFS','bei −60 dBFS'],e:'Spitzen bei ca. −6 dBFS, Durchschnitt um −18 dBFS.'}],
+'ton-19':[
+{q:'Wie schnell ist Schall in Wasser etwa?',a:['ca. 1480 m/s','ca. 343 m/s','ca. 5000 m/s','ca. 300.000 km/s'],e:'Luft 343 m/s, Wasser ca. 1480 m/s, Stahl ca. 5000 m/s.'},
+{q:'Was haben Schall und Licht gemeinsam?',a:['Beide werden reflektiert, gebeugt und absorbiert','Beide brauchen ein Medium','Beide sind gleich schnell','Beide sind Longitudinalwellen'],e:'Beide sind Wellen mit Reflexion, Beugung, Absorption und Abstandsgesetz.'}],
+'ton-20':[
+{q:'Welches Wandlerprinzip braucht keine Speisung und verträgt hohe Pegel?',a:['Dynamisch (Tauchspule)','Kondensator','Elektret mit Batterie','Röhre'],e:'Dynamische Mikrofone sind robust und brauchen keine Phantomspeisung.'},
+{q:'Welche Richtcharakteristik hat ein reiner Druckgradientenempfänger?',a:['Acht','Kugel','Keule','Niere'],e:'Membran beidseitig offen ohne Laufzeitglied: Acht.'},
+{q:'Was ist das ME66 von Sennheiser?',a:['Ein Richtrohr-Kondensatormikrofon (Keule)','Ein dynamisches Gesangsmikro','Ein Grenzflächenmikrofon','Ein In-Ear-Hörer'],e:'Das ME66 ist ein Kleinmembran-Kondensatormikrofon mit Interferenzrohr.'}],
+'video-2':[
+{q:'Wie lange dauert ein Bild bei 25 fps?',a:['40 ms','25 ms','4 ms','400 ms'],e:'1 s ÷ 25 = 40 ms pro Bild.'},
+{q:'Wie hoch ist ein 16:9-Bild mit 4 m Breite?',a:['2,25 m','3 m','1,78 m','4,5 m'],e:'Höhe = 4 · 9 ÷ 16 = 2,25 m.'}],
+'video-8':[
+{q:'Welche Codecs laufen in Medienservern besonders flüssig?',a:['HAP und DXV','MP3 und AAC','H.265 in 8K','GIF'],e:'HAP/DXV werden von der Grafikkarte dekodiert.'},
+{q:'Was nennt man Medienserver-Beispiele?',a:['Resolume, disguise, Pixera, Watchout','QLab, Dante, MADI','grandMA3, Avolites','Excel, Word'],e:'Diese Programme spielen Content synchron auf vielen Ausgängen.'},
+{q:'Was gehört an den Anfang der Content-Pipeline?',a:['Spezifikation von der Technik (Auflösung, fps, Codec)','Freigabe durch den Kunden','Sicherung auf dem Backup-Server','Die Show'],e:'Erst die Spezifikation, dann Produktion, Test, Korrektur, Freigabe.'},
+{q:'Was brauchst du für Musik im Content bei Veranstaltungen?',a:['GEMA-Anmeldung bzw. Nutzungsrechte','Nichts, Musik ist frei','Nur eine Quelle im Abspann','Eine Genehmigung der Polizei'],e:'Musik wird über die GEMA abgerechnet, Nutzungsrechte klären.'}],
+'video-17':[
+{q:'Wie viele Zeilen eines PAL-Bildes sind sichtbar?',a:['576','625','480','1080'],e:'625 Zeilen gesamt, 576 sichtbar.'},
+{q:'Woran erkennt man interlaced Material auf progressiven Displays?',a:['Kämme an bewegten Kanten','Grünstich','Zu wenig Kontrast','Ton läuft voraus'],e:'Bei schneller Bewegung zeigen Halbbilder Kammartefakte.'},
+{q:'Wie viele Zeilen hat NTSC?',a:['525','625','720','576'],e:'NTSC: 525 Zeilen, 29,97 Bilder/s.'}],
+'buehne-6':[
+{q:'Was brauchst du auf einer Open-Air-Bühne zur Windkontrolle?',a:['Windmesser und festgelegte Maßnahmen je Windstufe','Nur eine Wetter-App','Nichts, die Statik hält alles','Einen Ventilator'],e:'Windmanagement: messen, Maßnahmen je Stufe, bei Überschreitung abbrechen.'},
+{q:'Was legst du unter Stützen auf weichem Boden?',a:['Lastverteilungsplatten','Moltonstoff','Gaffa','Nichts'],e:'Lastverteilungsplatten verteilen die Last auf den Untergrund.'},
+{q:'Was ist eine Tropfschlaufe?',a:['Kabel mit Gefälle weg vom Stecker führen','Eine Schlinge für Lasten','Ein Knoten im Seil','Eine Schutzart'],e:'So läuft Wasser nicht in die Steckverbindung.'},
+{q:'Welche Papiere hat eine Open-Air-Bühne als fliegender Bau?',a:['Ausführungsgenehmigung und Prüfbuch','Nur einen Lieferschein','Einen Führerschein','Eine GEMA-Rechnung'],e:'Fliegende Bauten: Ausführungsgenehmigung, Prüfbuch, Gebrauchsabnahme.'}],
+'buehne-10':[
+{q:'Wie hoch ist ein Geländer meist mindestens?',a:['1 m (bei großen Höhen 1,10 m)','50 cm','2 m','70 cm'],e:'Geländerhöhe meist mindestens 1 m, bei großen Höhen 1,10 m.'},
+{q:'Welche Flächenlast setzt man für Publikum oft an?',a:['5 kN/m²','0,5 kN/m²','50 kN/m²','1 kN/m²'],e:'Für Publikum oft 5 kN/m², dazu dynamische Lasten.'}],
+'buehne-15':[
+{q:'Was bedeutet B2 nach DIN 4102?',a:['normal entflammbar','nichtbrennbar','schwer entflammbar','leicht entflammbar'],e:'A nichtbrennbar, B1 schwer, B2 normal, B3 leicht entflammbar.'},
+{q:'Was gibt „s1“ in der europäischen Klasse an?',a:['Geringe Rauchentwicklung','Brennendes Abtropfen','Schwer entflammbar','Nichtbrennbar'],e:'s1–s3 beschreiben die Rauchentwicklung, d0–d2 das Abtropfen.'},
+{q:'Was ist nach dem Waschen mancher Dekostoffe nötig?',a:['Nachimprägnieren nach Herstellerangabe','Nichts','Bügeln','Neues Zertifikat beim Händler kaufen'],e:'Waschen kann die Brandschutzausrüstung entfernen.'},
+{q:'Nach welcher Norm gelten die europäischen Brandklassen A1 bis F?',a:['DIN EN 13501-1','DIN 4102','DIN VDE 0100','DIN 15560'],e:'Europäisch: DIN EN 13501-1, deutsch: DIN 4102.'}],
+'sicher-7':[
+{q:'Wie weit muss eine Anlegeleiter über die Austrittsstelle ragen?',a:['mindestens 1 m','10 cm','3 m','gar nicht'],e:'Anlegeleiter mindestens 1 m über die Austrittsstelle.'},
+{q:'Was ist eine befähigte Person?',a:['Jemand mit Ausbildung, Erfahrung und aktueller Tätigkeit für Prüfungen','Jeder Mitarbeiter über 18','Nur ein Sachverständiger vom TÜV','Der Veranstalter'],e:'Wer befähigte Person ist, legt der Arbeitgeber fest.'},
+{q:'Was gehört an ein Rollgerüst, damit nichts herunterfällt?',a:['Seitenschutz und Bordbretter','Gaffa','Ein Banner','Nichts'],e:'Seitenschutz und Bordbretter nach Aufbauanleitung.'},
+{q:'Was machst du mit einer defekten Leiter?',a:['Sofort aussondern','Mit Klebeband flicken','Nur noch für kurze Arbeiten nutzen','Ins Lager zurückstellen'],e:'Defekte Leitern werden sofort ausgesondert.'}],
+'sicher-8':[
+{q:'Wofür steht O im STOP-Prinzip?',a:['Organisatorische Maßnahmen','Oberflächenschutz','Ordnungsdienst','Optische Warnung'],e:'S Substitution, T technisch, O organisatorisch, P persönlich.'},
+{q:'Wie bewertet man ein Risiko?',a:['Wahrscheinlichkeit × Schwere','Kosten × Zeit','Lautstärke × Dauer','Anzahl der Mitarbeiter'],e:'Risiko = Wahrscheinlichkeit × Schwere.'},
+{q:'Wer bleibt für den Arbeitsschutz verantwortlich, obwohl eine Sicherheitsfachkraft berät?',a:['Arbeitgeber und Vorgesetzte','Die Sicherheitsfachkraft','Der Betriebsarzt','Die Azubis'],e:'Berater beraten, Verantwortung bleibt beim Arbeitgeber.'}],
+'recht-5':[
+{q:'Was hilft gegen Überfüllung?',a:['Kartenkontingent und Zählsysteme','Lautere Musik','Mehr Nebel','Längere Show'],e:'Zählen verhindert Überfüllung.'},
+{q:'Wozu dienen Wellenbrecher?',a:['Sie teilen das Publikum und verhindern Gedränge','Sie verstärken den Bass','Sie halten Regen ab','Sie tragen Traversen'],e:'Wellenbrecher gliedern Besucherbereiche gegen Druck nach vorn.'},
+{q:'Was gehört zur Einweisung des Ordnungsdienstes?',a:['Rettungswege, Feuerlöscher, Funk und Verhalten bei Räumung','Nur die Uhrzeit','Die Setlist','Das Catering'],e:'Einweisung: Wege, Löschmittel, Erste Hilfe, Funk, Räumung, Konflikte.'},
+{q:'Was ist vorbereitet, damit bei einer Räumung alle dasselbe hören?',a:['Durchsagetexte','Ein Lichtcue mit Strobo','Eine Playlist','Pyrotechnik'],e:'Für Räumungen gibt es vorbereitete Durchsagetexte.'}],
+'recht-6':[
+{q:'Wie lange gilt das Urheberrecht nach dem Tod des Urhebers?',a:['70 Jahre','10 Jahre','25 Jahre','für immer'],e:'Schutz bis 70 Jahre nach dem Tod.'},
+{q:'Was sagt die DSGVO zu Gästelisten?',a:['Nur nötige Daten, sicher speichern, nach Zweck löschen','Alles für immer speichern','Frei an Sponsoren weitergeben','Sie gilt nicht für Events'],e:'Datensparsamkeit, Sicherheit und Löschung nach Zweck.'},
+{q:'Wann darf eine Person ohne Einwilligung im Bild sein?',a:['Als Teil einer Menschenmenge bei einer Veranstaltung','Immer, wenn sie zahlt','Wenn sie in der ersten Reihe sitzt','Nie, ohne Ausnahme'],e:'Ausnahmen: Menschenmengen, Beiwerk, Personen der Zeitgeschichte.'}],
+'recht-8':[
+{q:'Wer ist der Veranstalter?',a:['Wer die Veranstaltung organisiert und durchführt','Wer die Halle besitzt','Wer das Licht fährt','Die Feuerwehr'],e:'Betreiber = Stätte, Veranstalter = Veranstaltung.'},
+{q:'Was ist die Verkehrssicherungspflicht?',a:['Wer eine Gefahrenquelle schafft, muss andere davor schützen','Pflicht zum Führerschein','Pflicht, Verkehrsschilder aufzustellen','Pflicht zur Kfz-Versicherung'],e:'Wege sicher, Bauten standsicher, Lärm begrenzt.'},
+{q:'Womit plant man die Größe des Sanitätsdienstes?',a:['Mit Berechnungsmodellen wie dem Maurer-Schema','Nach Gefühl','Nur nach der Bühnengröße','Gar nicht'],e:'Das Maurer-Schema berücksichtigt Besucherzahl, Art und Risiko.'}],
+'recht-9':[
+{q:'Was darf man mit Brandschutztüren nie tun?',a:['Sie verkeilen','Sie schließen','Sie kennzeichnen','Sie prüfen'],e:'Brandschutztüren schließen selbst und werden nie verkeilt.'},
+{q:'Wozu dient der Rauchabzug über der Bühne?',a:['Rauch und Hitze ziehen nach oben ab','Nebel für Effekte erzeugen','Kühle Luft hereinholen','Licht hineinlassen'],e:'Bei Brand öffnen die Rauchabzugsöffnungen.'}],
+'wiso-17':[
+{q:'Wie hoch kann das Bußgeld bei Verstößen gegen das BBiG sein?',a:['bis 5000 €','bis 50 €','bis 50.000 €','Es gibt keins'],e:'Verstöße sind Ordnungswidrigkeiten, Bußgeld bis 5000 €.'},
+{q:'Wer hilft zuerst bei Streit in der Ausbildung?',a:['Die Ausbildungsberatung der IHK','Die Polizei','Das Arbeitsgericht sofort','Der Kunde'],e:'Erste Anlaufstelle: Ausbildungsberatung der IHK.'},
+{q:'Wer unterschreibt den Ausbildungsvertrag bei Minderjährigen mit?',a:['Die Eltern','Die Berufsschule','Die IHK','Niemand'],e:'Bei Minderjährigen unterschreiben die Eltern mit (§ 10).'}],
+'gp-1':[
+{q:'Wie lange ist ein Angebot unter Anwesenden bindend?',a:['Nur sofort','Eine Woche','Einen Monat','Unbegrenzt'],e:'Unter Anwesenden (auch Telefon) nur sofort annehmbar.'},
+{q:'Was bedeutet „solange der Vorrat reicht“?',a:['Die Menge ist nicht bindend','Der Preis ist nicht bindend','Gar nichts ist bindend','Lieferung erfolgt sofort'],e:'Freizeichnung nur für die Menge.'}],
+'gp-3':[
+{q:'Was kommt nach dem Bareinkaufspreis in der Bezugskalkulation?',a:['+ Bezugskosten = Bezugspreis','− Rabatt','− Skonto','+ Umsatzsteuer'],e:'Listenpreis − Rabatt − Skonto + Bezugskosten = Bezugspreis.'},
+{q:'Welchem Jahreszins entsprechen 2 % Skonto für 20 Tage etwa?',a:['rund 36 %','rund 2 %','rund 10 %','rund 100 %'],e:'Skonto lohnt sich fast immer.'},
+{q:'2160 € minus 2 % Skonto ergibt?',a:['2116,80 €','2117,00 €','2203,20 €','2140,00 €'],e:'2160 € · 0,98 = 2116,80 €.'}],
+'gp-4':[
+{q:'Wie hoch ist der ermäßigte Umsatzsteuersatz?',a:['7 %','19 %','16 %','5 %'],e:'Regulär 19 %, ermäßigt 7 %.'},
+{q:'Was folgt, wenn ein Kunde nicht zahlt?',a:['Zahlungserinnerung, Mahnung, notfalls Mahnverfahren','Sofort Pfändung','Nichts','Eine neue Rechnung mit Rabatt'],e:'Erinnerung → Mahnung → im Notfall gerichtliches Mahnverfahren.'}],
+'gp-5':[
+{q:'Mit welcher Tastenkombination öffnest du „Zellen formatieren“?',a:['Strg + 1','Strg + P','Strg + S','Alt + F4'],e:'Format → Zellen: Strg + 1.'},
+{q:'Wie werden Zahlen in einer Zelle üblicherweise ausgerichtet?',a:['rechts','links','zentriert','gar nicht'],e:'Text links, Zahlen rechts.'},
+{q:'Was überträgt der Formatpinsel?',a:['Formate einer Zelle auf andere','Formeln','Daten in eine neue Datei','Farben der Diagramme nur'],e:'Der Formatpinsel kopiert die Formatierung.'},
+{q:'Wie heißt eine Datei in Calc oder Excel?',a:['Arbeitsmappe','Tabellenblatt','Zelle','Diagramm'],e:'Datei = Arbeitsmappe, darin Tabellenblätter.'}],
+'ma3-3':[
+{q:'Wie heißt die Station, die eine MA-Net3-Session führt?',a:['Master','Node','Slave-Pult','Client'],e:'Die führende Station heißt Master.'},
+{q:'Was muss im MA-Net für alle Stationen gelten?',a:['Gleiches Netz und gleiche Softwareversion','Unterschiedliche Versionen sind egal','Jede Station ein eigenes Subnetz','Nur WLAN verwenden'],e:'Merke: gleiches Netz, gleiche Version.'},
+{q:'Wann testest du das Backup-Pult?',a:['Vor der Show, bevor es gebraucht wird','Erst wenn der Master ausfällt','Nie','Nach der Tour'],e:'Failover vor der Show testen.'},
+{q:'Wie speicherst du Showfile-Versionen sinnvoll?',a:['Mit Datum als neue Version, zusätzlich auf USB','Immer dieselbe Datei überschreiben','Nur im Pult','Gar nicht, das Pult merkt sich alles'],e:'Versionen nicht überschreiben, zusätzlich auf USB sichern.'}],
+'ma3-4':[
+{q:'Was speichert ein Cue, wenn du mit Presets arbeitest?',a:['Einen Verweis auf das Preset','Nur feste Werte','Die DMX-Adresse','Den Patch'],e:'Cues verweisen auf Presets, Änderungen wirken überall.'},
+{q:'Was passt du auf Tour bei neuer Bühne an?',a:['Nur die Positions-Presets','Alle Cues einzeln','Den kompletten Patch','Die Farbpresets'],e:'Positions-Presets updaten, alle Cues stimmen wieder.'},
+{q:'Was ist ein Embedded Preset?',a:['Ein Preset, das auf ein anderes Preset verweist','Ein Preset im Gerät selbst','Ein gelöschtes Preset','Ein Preset ohne Werte'],e:'Z. B. ein Rot-Wash, das ein Farb-Preset nutzt.'},
+{q:'Was gilt für Global-Presets?',a:['Werte pro Gerätetyp für alle Geräte dieses Typs','Werte nur für die gespeicherten Geräte','Für alle Geräte mit dem Attribut','Nur für Dimmer'],e:'Selective: gespeicherte Geräte, Global: Gerätetyp, Universal: alle mit Attribut.'}],
+'resolume-1':[
+{q:'Wie holst du unter Windows Bilder anderer Programme lokal in Resolume?',a:['Spout','Syphon','Dante','DMX'],e:'Windows: Spout, Mac: Syphon, Netzwerk: NDI.'},
+{q:'Wofür sind Masken im Slice da?',a:['Teile eines Slices ausblenden','Farben korrigieren','Ton stummschalten','Clips speichern'],e:'Masken blenden z. B. Bereiche hinter Bühnenelementen aus.'},
+{q:'Womit prüfst du ein pixelgenaues LED-Mapping?',a:['Testbild mit Gitter','Lautstärkepegel','Farbtemperatur','Timecode'],e:'Das Testgitter zeigt jede Verschiebung.'},
+{q:'Wie viele Slices kann ein Screen haben?',a:['Viele','Genau einen','Höchstens zwei','Keinen'],e:'Ein Ausgang, viele Slices.'}],
+'resolume-3':[
+{q:'Was sollte am Showtag immer griffbereit sein?',a:['Ein Notfall-Clip, z. B. das Logo','Ein Strobo-Effekt','Ein leerer Layer','Das Update-Programm'],e:'Notfall-Clip immer bereit.'},
+{q:'Was muss beim Timecode überall gleich sein?',a:['Die Bildrate','Die Lautstärke','Die IP-Adresse','Die Farbtemperatur'],e:'Merke: gleiche Bildrate überall.'},
+{q:'Was schaltest du am Show-Rechner vor der Show aus?',a:['Energiesparmodus und Updates','Die Grafikkarte','Den Monitor für immer','Die Netzwerkkarte für Art-Net'],e:'Kein Schlafmodus, keine Updates während der Show.'}],
+'resolume-4':[
+{q:'Was brauchst du wegen großer DXV-Dateien?',a:['Schnelle SSDs','Eine Soundkarte','Mehr DMX-Universen','Ein langsameres Netzwerk'],e:'DXV ist größer als H.264.'},
+{q:'Womit wandelst du Clips in DXV um?',a:['Mit Alley oder einem Encoder','Mit dem Lichtpult','Mit Dante Controller','Gar nicht nötig'],e:'Resolume Alley wandelt Clips um.'},
+{q:'Wie zeigt Resolume fehlende Dateien an?',a:['Rot','Grün','Gar nicht','Als Ton'],e:'Fehlende Dateien erscheinen rot.'},
+{q:'Wofür eignet sich ProRes eher?',a:['Für den Schnitt, hohe Qualität, große Dateien','Für Streaming im Internet','Für Audio','Für DMX'],e:'ProRes: hohe Qualität, groß, eher Schnitt.'}],
+'qlab-1':[
+{q:'Mit welcher Taste stoppst du in QLab alles?',a:['Esc','Leertaste','Enter','Tab'],e:'Leertaste = GO, Esc = alles stoppen.'},
+{q:'Was braucht ein Fade Cue immer?',a:['Ein Ziel (Target)','Einen Timecode','Ein Video','Eine Gruppe'],e:'Merke: Fade Cue braucht ein Ziel.'}],
+'qlab-2':[
+{q:'Welche Video-Ebene liegt vorne?',a:['Die höhere','Die niedrigere','Immer Ebene 1','Die zuletzt geladene'],e:'Höhere Ebene = vorne.'},
+{q:'Was zeigt ein Camera Cue?',a:['Ein Live-Signal, z. B. über Capture-Karte oder NDI','Ein Standbild','Einen Text','Einen Timecode'],e:'Camera Cues zeigen Live-Video, mit Latenz.'},
+{q:'Was beendet einen Cue hart?',a:['Stop Cue','Fade Cue','Group Cue','Memo Cue'],e:'Stop Cue beendet hart, Fade Cue weich.'},
+{q:'Was verbindet mehrere Beamer zu einem Bild?',a:['Edge Blending','Corner Pin','Auto-Follow','Panic'],e:'Edge Blending überblendet die Ränder mehrerer Beamer.'}],
+'qlab-3':[
+{q:'Was passiert, wenn du Panic doppelt drückst?',a:['Alles stoppt sofort','Alle Cues starten neu','Die Show wird gespeichert','Nichts'],e:'Einmal: kurzes Ausblenden, doppelt: sofortiger Stopp.'},
+{q:'In welchem Modus probst du?',a:['Edit Mode','Show Mode','Panic Mode','Safe Mode'],e:'Proben im Edit Mode, Vorstellung im Show Mode.'},
+{q:'Wie bekommen Haupt- und Backup-Mac ihr GO?',a:['Gleichzeitig, z. B. per OSC','Nacheinander per Hand','Gar nicht, nur der Haupt-Mac läuft','Per E-Mail'],e:'Zwei Macs, ein GO.'}],
+'qlab-4':[
+{q:'Welchen UDP-Port nutzt QLab standardmäßig für OSC?',a:['53000','6454','80','5004'],e:'QLab: UDP 53000. Art-Net: 6454.'},
+{q:'Was ist ein Vorteil von OSC gegenüber MIDI?',a:['Lesbare Adressen und beliebige Werte übers Netzwerk','Nur 16 Kanäle','Es braucht kein Netzwerk','Es überträgt Audio'],e:'OSC: lesbare Adressen, Werte, über Netzwerk verteilt.'},
+{q:'Womit siehst du, ob OSC-Nachrichten ankommen?',a:['Mit einem OSC-Monitor','Mit einem Multimeter','Mit dem Lichtplan','Gar nicht'],e:'Tools wie ein OSC-Monitor zeigen eingehende Nachrichten.'}],
+'dante-0':[
+{q:'Welches Protokoll synchronisiert Dante-Geräte?',a:['PTP (Precision Time Protocol)','DMX','MIDI-Clock','HTTP'],e:'Alle Geräte laufen per PTP synchron.'},
+{q:'Was schickt ein Signal an viele Empfänger?',a:['Multicast','Unicast','Broadcast-Kabel','Ein Y-Kabel'],e:'Ein Signal an viele: Multicast.'},
+{q:'Womit sendet und empfängt ein Computer Dante-Kanäle?',a:['Dante Virtual Soundcard','Dante Controller allein','Art-Net-Node','QLab Panic'],e:'Die Dante Virtual Soundcard macht den Rechner zum Dante-Gerät.'},
+{q:'Von welcher Firma stammt Dante?',a:['Audinate','Shure','MA Lighting','Apple'],e:'Dante ist von Audinate.'}],
+'dante-1':[
+{q:'Welche Switch-Funktion hilft bei Multicast?',a:['IGMP Snooping','EEE','DHCP','PoE'],e:'IGMP Snooping verteilt Multicast gezielt.'},
+{q:'Wie heißt der Port, der mehrere VLANs zwischen Switches transportiert?',a:['Trunk','Uplink-DMX','Primary','Mirror'],e:'Ein Trunk-Port trägt mehrere VLANs.'},
+{q:'Was machst du vor dem Aufbau eines Dante-Netzes?',a:['Einen Netzplan mit IP-Schema zeichnen','Alle Switches zusammenstecken','Primary und Secondary verbinden','WLAN einschalten'],e:'Netzplan vor dem Aufbau.'},
+{q:'Welche Kabel nutzt du mindestens?',a:['Cat5e oder besser','Cat3','Lautsprecherkabel','Koax 75 Ω'],e:'Cat5e oder besser, etherCON für robuste Stecker.'}],
+'dante-2':[
+{q:'Wo stehen im Dante Controller die Sender?',a:['Oben','Links','Unten','Rechts'],e:'Transmitter oben, Receiver links.'},
+{q:'Was speichert ein Dante-Preset?',a:['Das komplette Routing','Die Lautstärke','Die Firmware','Den Clock-Leader'],e:'Presets laden das ganze Routing.'},
+{q:'Warum gibst du Geräten Namen wie „Stagebox-SL“?',a:['Damit du alles schneller findest','Weil es Pflicht ist','Damit die Latenz sinkt','Für die Sample Rate'],e:'Gute Namen sparen Zeit.'}],
+'dante-3':[
+{q:'Was deutet auf ein Netzproblem hin?',a:['Der Leader wechselt ständig','Alle Haken sind grün','Gleiche Sample Rate','Feste IP-Adressen'],e:'Wechselnder Leader = Netzproblem.'},
+{q:'In welcher Reihenfolge suchst du Fehler systematisch?',a:['Von unten nach oben: Kabel, Netz, Clock, Routing, Gerät','Erst Gerät tauschen','Erst Firmware updaten','Zufällig'],e:'Merke: von unten nach oben.'},
+{q:'Was tust du bei Knacksern zuerst an der Latenz?',a:['Empfangslatenz erhöhen, z. B. von 0,5 auf 1 ms','Latenz auf 0 stellen','Latenz ignorieren','Sample Rate halbieren'],e:'Höhere Latenz gibt dem Netz mehr Puffer.'}],
+'dante-4':[
+{q:'Welche anderen Audio-over-IP-Systeme gibt es neben Dante?',a:['Ravenna, Livewire+, Q-LAN','Art-Net, sACN','HDMI, SDI','DMX, RDM'],e:'AES67 verbindet diese Systeme.'},
+{q:'Wie lang ist die Paketzeit bei AES67 meist?',a:['1 ms','1 s','10 ms','0,01 ms'],e:'Paketzeit meist 1 ms.'},
+{q:'Was musst du vor AES67-Interoperabilität tun?',a:['Testen: Abtastrate, Paketzeit, Multicast und Takt abgleichen','Nichts, das klappt immer','Nur die Kabelfarbe prüfen','Alle Geräte auf DHCP stellen'],e:'Interoperabilität klappt nicht automatisch.'}],
+'netz-0':[
+{q:'Welchen UDP-Port nutzt Art-Net?',a:['6454','53000','80','443'],e:'Art-Net: UDP-Port 6454.'},
+{q:'Was verteilt sACN häufig per Multicast?',a:['DMX-Universen','Audiokanäle','Videosignale','Strom'],e:'sACN (E1.31) überträgt DMX oft per Multicast.'}],
+'netz-1':[
+{q:'Welcher Frequenzbereich ist seit der Digitalen Dividende für Funkmikros tabu?',a:['790–862 MHz','470–608 MHz','1785–1805 MHz','2,4 GHz komplett'],e:'790–862 MHz gehört dem Mobilfunk, inzwischen auch 694–790 MHz.'},
+{q:'Warum ist WLAN für kritische Showsteuerung unsicher?',a:['Viele Handys stören das Funknetz','WLAN ist zu schnell','WLAN braucht kein Passwort','WLAN überträgt kein DMX'],e:'Für kritische Signale Kabel nutzen.'},
+{q:'Was machst du vor der Show mit Funkfrequenzen?',a:['Frequenz-Scan vor Ort','Nichts','Alle auf dieselbe Frequenz','Akkus leer lassen'],e:'Scan vor Ort und Frequenzen koordinieren.'},
+{q:'Wie stellst du Empfangsantennen auf?',a:['Frei, mit Sichtverbindung zur Bühne','Hinter dem Rack','Im Case','Unter der Bühne'],e:'Antennen frei mit Sichtverbindung.'},
+{q:'Was hältst du für den Funk bereit?',a:['Ersatzfrequenzen und volle Akkus','Nur ein Kabelmikro','Einen zweiten Laptop','Nichts'],e:'Plan B: Ersatzfrequenzen und Akkus.'}],
+'pyro-0':[
+{q:'Wer darf T2-Bühnenpyrotechnik verantwortlich zünden?',a:['Personen mit Erlaubnis oder Befähigungsschein nach SprengG','Jede volljährige Person','Azubis ab dem 2. Lehrjahr','Nur die Feuerwehr'],e:'T2 und F4 nur mit Erlaubnis (§ 7) oder Befähigungsschein (§ 20 SprengG).'},
+{q:'Was gehört zu einer sicheren Zündanlage?',a:['Schlüsselschalter und getrennte Freigabe- und Zündtaste','Ein einfacher Lichtschalter','Zündung per Funk ohne Sicht','Eine Taste für alles'],e:'Schlüsselschalter, getrennte Tasten, Durchgangsprüfung, Sichtkontakt.'},
+{q:'Was tust du nach der Show bei Pyro-Effekten?',a:['Auf Versager kontrollieren','Sofort alles wegwerfen','Nichts, die Show ist vorbei','Restliche Effekte zünden'],e:'Zum Ablauf gehört die Kontrolle auf Versager.'},
+{q:'Wie lange vorher wird ein Pyro-Einsatz meist bei der Behörde angezeigt?',a:['Etwa 2 Wochen','Am Showtag','1 Stunde vorher','Gar nicht'],e:'Die Anzeige erfolgt meist rund 2 Wochen vorher.'}],
+'pyro-1':[
+{q:'Was musst du mit der Haustechnik klären, bevor Nebel eingesetzt wird?',a:['Die Rauchmelder bzw. Brandmeldeanlage','Die WLAN-Passwörter','Die Catering-Zeiten','Die Parkplätze'],e:'Sonst löst die Brandmeldeanlage aus.'},
+{q:'Was gilt für Nebelfluids?',a:['Zugelassenes Fluid, nicht mischen, Datenblatt beachten','Jedes Öl geht','Verschiedene Fluids mischen spart Geld','Wasser mit Spülmittel nehmen'],e:'Nur zugelassene Fluids, nicht mischen.'},
+{q:'Wie setzt du Haze richtig ein?',a:['So viel wie nötig, so wenig wie möglich','So dicht wie möglich','Nur bei offenen Türen','Ohne Rücksicht auf Lüftung'],e:'Zu viel Haze reizt Atemwege und Augen.'},
+{q:'Wann darf ein Laser ins Publikum strahlen?',a:['Nur nach Berechnung der MZB-Werte in geprüfter Konstellation','Immer bei Klasse 4','Wenn es dunkel ist','Wenn das Publikum weit weg ist'],e:'Publikumsbestrahlung nur nach MZB-Berechnung.'},
+{q:'Wo verlaufen Laserstrahlen im Normalfall?',a:['Über Kopfhöhe','Auf Augenhöhe','In den Zuschauerraum','Auf den Boden der Bühne'],e:'Strahlen über Kopfhöhe, Mindestabstände einhalten.'}],
+'pyro-2':[
+{q:'Wie lagert man Pyrotechnik?',a:['Verschlossen, trocken, fern von Zündquellen','Offen im Backstage','Neben der Heizung','Im Pausenraum'],e:'Pyro unter Verschluss, nur für Befugte.'},
+{q:'Was gehört bei Gefahrguttransport ins Fahrzeug?',a:['Ein Feuerlöscher','Ein Nebelfluid','Ein Funkmikro','Nichts Besonderes'],e:'ADR: Kennzeichnung, Freimengen, Feuerlöscher an Bord.'},
+{q:'Wohin kommen nicht verwendete Pyro-Effekte?',a:['Zurück an Hersteller oder Fachfirma','In den Hausmüll','In den Gelben Sack','In den Container hinter der Halle'],e:'Pyro nie in den Hausmüll.'},
+{q:'Welches Regelwerk gilt für den Straßentransport von Pyrotechnik?',a:['ADR','DGUV V3','VStättVO','DIN 15560'],e:'Gefahrgut auf der Straße: ADR.'}],
+'pyro-3':[
+{q:'Gelten kalte Funken (Sparkular) rechtlich als Pyrotechnik?',a:['Nein, aber die Funken sind trotzdem heiß','Ja, Kategorie T2','Ja, Kategorie F4','Nur draußen'],e:'Kalt heißt nicht ungefährlich.'},
+{q:'Welche Schaltung brauchen Flammenprojektoren?',a:['Not-Aus mit Totmannschaltung','Einen normalen Lichtschalter','Eine Zeitschaltuhr','Keine'],e:'Flammen: Totmannschaltung und Brandsicherheitswache.'},
+{q:'Worauf achtest du nach einem Konfetti-Effekt?',a:['Rutschgefahr auf der Bühne','Auf die Farbtemperatur','Auf den Pegel','Auf nichts'],e:'Konfetti kann die Bühne rutschig machen.'},
+{q:'Wie sicherst du CO2-Druckflaschen?',a:['Gegen Umfallen','Gar nicht','Liegend im Publikum','Mit Gaffa am Boden'],e:'Druckflaschen gegen Umfallen sichern.'}],
+'event-0':[
+{q:'Ab wie vielen Besuchern verlangt die MVStättV ein Sicherheitskonzept?',a:['Mehr als 5.000','Mehr als 200','Mehr als 50','Mehr als 50.000'],e:'Bei Versammlungsstätten mit mehr als 5.000 Besucherplätzen.'},
+{q:'Was steht beim STOP-Prinzip an erster Stelle?',a:['Substitution','Persönliche Schutzausrüstung','Organisation','Technik'],e:'Erst ersetzen, dann technisch, dann organisatorisch, zuletzt PSA.'},
+{q:'Wer leitet und beaufsichtigt die technischen Arbeiten?',a:['Verantwortliche:r für Veranstaltungstechnik','Der Ordnungsdienst','Das Publikum','Der Caterer'],e:'Die verantwortliche Person für VT leitet die Technik.'},
+{q:'Was gilt für die Sicherheitsbeleuchtung während der Veranstaltung?',a:['Sie bleibt immer an','Sie wird für die Show ausgeschaltet','Sie wird nur bei Regen genutzt','Sie ist optional'],e:'Sicherheitsbeleuchtung bleibt immer an.'},
+{q:'Warum dokumentiert man Abnahmen und Prüfungen?',a:['Im Schadensfall zählt, was belegt ist','Damit man Papier verbraucht','Weil es schön aussieht','Nur für das Berichtsheft'],e:'Nicht dokumentiert heißt vor Gericht oft: nicht gemacht.'}],
+'event-3':[
+{q:'Was steht auf dem Day Sheet?',a:['Load-in, Soundcheck, Doors, Show, Curfew, Load-out','Nur die Gage','Die Getränkekarte','Die Gästeliste'],e:'Das Day Sheet ist der Tagesablauf.'},
+{q:'Was ist ein Changeover?',a:['Die Umbauzeit zwischen zwei Acts','Ein Kabeltyp','Ein Schichtwechsel im Catering','Eine Lichtstimmung'],e:'Die Running Order zeigt Acts mit Umbauzeiten.'},
+{q:'Was gilt für Truck-Slots in der Ladezone?',a:['Sie werden vorab vergeben, wer zu spät kommt, wartet','Wer zuerst kommt, lädt','Es gibt keine Regeln','Man parkt in der Feuerwehrzufahrt'],e:'Ladezone und Rettungswege bleiben frei.'},
+{q:'Wie verhältst du dich backstage?',a:['Pass sichtbar tragen, keine Fotos ohne Erlaubnis','Garderoben betreten, wenn sie offen sind','Fotos von Künstler:innen posten','Pass in die Tasche stecken'],e:'Backstage ist Arbeitsplatz.'}],
+'medien-0':[
+{q:'Braucht ein Werk ein ©-Zeichen, um geschützt zu sein?',a:['Nein, der Schutz entsteht automatisch','Ja, sonst ist es frei','Nur bei Musik','Nur bei Software'],e:'Kein © nötig: Geschützt ist ein Werk von Anfang an.'},
+{q:'Was droht bei Urheberrechtsverstößen?',a:['Abmahnung, Unterlassung und Schadensersatz','Nichts','Nur eine Verwarnung','Ein Punkt in Flensburg'],e:'Dazu werden Streams oft automatisch gesperrt.'},
+{q:'Darf man ein fremdes Showfile einfach für eine andere Show kopieren?',a:['Nein, es kann ein eigenes Werk sein','Ja, immer','Ja, wenn es auf USB liegt','Nur im Winter'],e:'Ein Showfile kann ein geschütztes Werk des Designers sein.'},
+{q:'Was bedeutet „gemeinfrei“?',a:['Der Urheberrechtsschutz ist abgelaufen','Das Werk gehört der GEMA','Das Werk ist geheim','Das Werk darf nie genutzt werden'],e:'70 Jahre nach dem Tod endet der Schutz.'}],
+'medien-1':[
+{q:'Was ist die GEMA?',a:['Die Verwertungsgesellschaft für Musik','Eine Behörde für Lärmschutz','Ein Ton-Hersteller','Eine Gewerkschaft'],e:'Sie nimmt Rechte von Komponist:innen, Textdichter:innen und Verlagen wahr.'},
+{q:'Wonach richtet sich die Höhe der GEMA-Gebühr?',a:['Tarif, Raumgröße und Eintrittspreis','Zahl der Lautsprecher','Länge der Kabel','Wetter'],e:'Zahlen muss der Veranstalter.'},
+{q:'Was ist GEMA-freie Musik?',a:['Musik von Nicht-Mitgliedern oder unter freien Lizenzen','Musik, die man im Radio gehört hat','Jede Musik aus dem Internet','Musik unter 3 Minuten'],e:'Lizenzbedingungen trotzdem prüfen, z. B. Namensnennung.'},
+{q:'Was rätst du der Technikfirma bei GEMA?',a:['Auf die Anmeldung durch den Veranstalter hinweisen','Selbst zahlen','Die Musik leiser machen','Nichts sagen'],e:'Die Technikfirma ist meist nicht zuständig, weist aber hin.'}],
+'medien-2':[
+{q:'Was ist eine Datenpanne?',a:['Z. B. ein verlorener Laptop mit Teilnehmerdaten','Ein Stromausfall','Ein falscher Cue','Ein kaputtes Kabel'],e:'Sofort Bescheid sagen, ggf. Meldung in 72 Stunden.'},
+{q:'Was braucht die Verarbeitung personenbezogener Daten nach DSGVO?',a:['Eine Rechtsgrundlage','Nur einen Computer','Eine GEMA-Lizenz','Nichts'],e:'Einwilligung, Vertrag oder berechtigtes Interesse.'},
+{q:'Wohin gehören Gästelisten nicht?',a:['Auf private Sticks oder in offene Cloud-Ordner','In das Produktionsbüro','In den Laptop der Firma','In die Akkreditierung'],e:'Daten sicher speichern.'},
+{q:'Darfst du Bühnenfotos einer Künstlerin für Werbung nutzen?',a:['Nur mit ihrer Zustimmung','Ja, sie steht öffentlich auf der Bühne','Ja, wenn das Foto gut ist','Ja, nach einer Woche'],e:'Vermarktung braucht Zustimmung.'}],
+'stream-0':[
+{q:'Was passiert bei großer Blendenzahl (z. B. f/11)?',a:['Wenig Licht, viel Schärfentiefe','Viel Licht, wenig Schärfentiefe','Mehr Rauschen','Farbe wird blau'],e:'Kleine Blendenzahl, großes Loch.'},
+{q:'Welche drei Werte bilden das Belichtungsdreieck?',a:['Blende, Verschlusszeit, ISO/Gain','Zoom, Fokus, Weißabgleich','Bitrate, Codec, Auflösung','Pegel, Gain, EQ'],e:'Jeder Wert hat eine Nebenwirkung.'},
+{q:'Welche Farbtemperatur hat Tageslicht ungefähr?',a:['5.600 K','3.200 K','1.000 K','10.000 K'],e:'Halogen 3.200 K, Tageslicht 5.600 K.'},
+{q:'Warum müssen mehrere Kameras gleich abgeglichen sein?',a:['Sonst springen die Farben beim Umschnitt','Damit der Ton synchron ist','Wegen der GEMA','Damit der Akku hält'],e:'Gleicher Weißabgleich für alle Kameras.'},
+{q:'Welche Bildraten nutzt man in Europa?',a:['25 oder 50 Bilder pro Sekunde','24 oder 30','60 oder 120','12 oder 15'],e:'Passend zu 50 Hz Netzfrequenz.'}],
+'stream-1':[
+{q:'Wie groß sollte der Upload im Vergleich zur Stream-Bitrate sein?',a:['Etwa doppelt so groß','Genau gleich','Halb so groß','Egal'],e:'Faustregel: doppelte Bitrate als Upload.'},
+{q:'Welche Software ist ein Encoder?',a:['OBS','QLab','grandMA3','Dante Controller'],e:'OBS oder vMix sind Software-Encoder.'},
+{q:'Welche Lautheit ist für Stream-Ton ein guter Richtwert?',a:['Um −14 LUFS','0 dBFS','−60 dB','+6 dBu'],e:'Nicht zu leise und nicht zu laut.'},
+{q:'Was ist die Latenz bei einem Stream?',a:['Die Verzögerung, oft mehrere Sekunden','Die Bildschärfe','Die Farbtiefe','Die Zahl der Zuschauer'],e:'Antworten auf Chatfragen kommen verzögert an.'},
+{q:'Was machst du vor dem Stream?',a:['Speedtest vor Ort und Probe-Stream','Nichts, es klappt schon','WLAN statt Kabel nutzen','Encoder ausschalten'],e:'Dazu eine Backup-Leitung planen.'}],
+'stream-2':[
+{q:'Wie kommen Remote-Gäste meist ins Event?',a:['Über eine Videokonferenz wie Zoom oder Teams','Per Funkmikro','Über DMX','Per Fax'],e:'Bild in den Bildmischer, Ton ins Pult.'},
+{q:'Was bekommt jeder Remote-Gast vor dem Event?',a:['Einen Technikcheck','Eine GEMA-Anmeldung','Einen AAA-Pass','Nichts'],e:'Kamera, Licht, Mikro und Internet prüfen.'},
+{q:'Was passiert, wenn ein Remote-Gast sich selbst zurückbekommt?',a:['Er hört sich als Echo','Er hört nichts','Das Bild friert ein','Nichts'],e:'Darum gibt es den Mix-Minus.'},
+{q:'Was plant man für einen Verbindungsabbruch?',a:['Ersatzfolie und Moderation überbrückt','Die Show abbrechen','Lauter machen','Nichts'],e:'Immer einen Plan B haben.'}],
+'funk-0':[
+{q:'Aus welchen Teilen besteht eine Funkstrecke?',a:['Sender und Empfänger','Nur einem Mikro','Pult und Endstufe','Antenne und Lautsprecher'],e:'Beide auf derselben Frequenz.'},
+{q:'Mit welchem Dienst teilen sich Funkmikros den Bereich 470–694 MHz?',a:['Fernsehen (DVB-T2)','Mobilfunk 5G','WLAN','Radio UKW'],e:'Im UHF-Bereich liegt auch DVB-T2.'},
+{q:'Welcher Bereich ist anmeldefrei nutzbar?',a:['1.785–1.805 MHz','790–862 MHz','694–790 MHz','2,6 GHz LTE'],e:'Auch 863–865 MHz ist per Allgemeinzuteilung nutzbar.'},
+{q:'Was gilt auf Festivals mit vielen Bühnen?',a:['Frequenzkoordination: jede Bühne bekommt Frequenzen','Jeder sendet, wo er will','Funk ist dort verboten','Nur eine Bühne darf funken'],e:'Wer eigenmächtig sendet, stört andere.'}],
+'funk-1':[
+{q:'Wie lauten die IM3-Produkte von f1 und f2?',a:['2·f1 − f2 und 2·f2 − f1','f1 + f2','f1 · f2','f1 − f2'],e:'Zweimal die eine minus die andere.'},
+{q:'Was passiert, wenn man Frequenzgruppen mischt?',a:['Es gibt oft Intermodulationsprobleme','Der Empfang wird besser','Nichts','Die Akkus halten länger'],e:'Alle Frequenzen aus einer Gruppe wählen.'},
+{q:'Was tust du mit Sendern, die gerade nicht gebraucht werden?',a:['Ausschalten','Auf dieselbe Frequenz stellen','Direkt nebeneinanderlegen','Lauter drehen'],e:'Ungenutzte Sender erhöhen die Intermodulation.'},
+{q:'Was prüfst du zuerst bei Aussetzern?',a:['Batteriestand, Antennenkabel, Abstand, Sichtverbindung','Die Farbe des Mikros','Die GEMA-Liste','Die Lichtstimmung'],e:'Ein neuer Scan zeigt neue Störquellen.'}],
+'funk-2':[
+{q:'Wie berechnet man die Wellenlänge?',a:['λ = c / f','λ = f / c','λ = c · f','λ = U / I'],e:'Bei 600 MHz: 0,5 m.'},
+{q:'Wofür nutzt man Antennen-Splitter?',a:['Wenige Antennen versorgen viele Empfänger','Um Sender zu laden','Um DMX zu verteilen','Um Ton zu mischen'],e:'Weniger Antennen, ordentlicher Aufbau.'},
+{q:'Was bringt eine Richtantenne (Paddle, Helix)?',a:['Sie empfängt vor allem aus einer Richtung','Sie sendet in alle Richtungen gleich','Sie ersetzt den Empfänger','Sie lädt Akkus'],e:'Auf die Bühne gerichtet, Störungen ausgeblendet.'},
+{q:'Wie bringt man mehrere IEM-Sender auf eine Antenne?',a:['Über einen Combiner','Über einen Splitter','Über ein Y-Kabel','Gar nicht'],e:'Combiner bündelt die Sender.'},
+{q:'Was schützt Musiker:innen beim In-Ear-Monitoring?',a:['Ein Limiter und angepasste Ohrstücke','Mehr Lautstärke','Ein Equalizer am Pult','Gar nichts'],e:'In-Ears sitzen direkt im Ohr.'}],
+'funk-3':[
+{q:'Was ist ein Matrix-Intercom?',a:['Gezielte Verbindungen zwischen einzelnen Stellen','Alle hören immer alle','Ein Funkgerät für Zuschauer','Ein Lichtpult'],e:'Party-Line: alle hören alle; Matrix: gezielt.'},
+{q:'Wie meldest du dich korrekt im Funk?',a:['„Bühne für Ton“','„Hallo, wer ist da?“','Gar nicht, einfach reden','Mit langer Erklärung'],e:'Rufname nennen, kurz sprechen, bestätigen.'},
+{q:'Was hat im Funk immer Vorrang?',a:['Notfälle','Catering-Fragen','Private Gespräche','Der Soundcheck'],e:'Notfälle haben immer Vorrang.'},
+{q:'Was sagt die Inspizienz, bevor ein Cue ausgelöst wird?',a:['„Stand-by“','„Ende“','„Pause“','„Abbruch“'],e:'Erst Stand-by, dann Go.'}],
+'green-0':[
+{q:'Was spart beim Aggregat zusätzlich Diesel?',a:['Kombination mit Batteriespeicher','Größeres Aggregat','Dauerhafter Leerlauf','Zwei Aggregate parallel ohne Last'],e:'Aggregat nach Last wählen, Speicher puffern.'},
+{q:'Was tust du mit Endstufen zwischen Probe und Show?',a:['Ausschalten, wenn es den Ablauf nicht stört','Immer anlassen','Lauter drehen','Abbauen'],e:'Auch Leerlauf zieht Strom.'},
+{q:'Was spart beim Transport CO₂?',a:['Gut gepackte Lkw, weniger Fahrten, regionale Dienstleister','Mehr Sprinter','Leere Fahrten','Längere Wege'],e:'Transport ist oft der größte Posten.'},
+{q:'Was ist nachhaltiger als Einwegkauf?',a:['Mietmaterial und wiederverwendbare Bühnenbilder','Alles neu kaufen','Deko nach der Show wegwerfen','Mehr Kabelbinder'],e:'Wiederverwenden spart Ressourcen.'}],
+'green-1':[
+{q:'Was steht in der Abfallhierarchie ganz unten?',a:['Beseitigung','Vermeidung','Recycling','Wiederverwendung'],e:'Vermeidung oben, Beseitigung zuletzt.'},
+{q:'Nach welchem Gesetz ist defekte Elektrotechnik Elektroschrott?',a:['ElektroG','SprengG','KUG','ArbZG'],e:'Elektroschrott gehört nicht in den Restmüll.'},
+{q:'Wohin gehören Reste von Nebelfluid?',a:['Nicht in den Ausguss, sondern fachgerecht entsorgen','In den Ausguss','In den Restmüll','In den Gelben Sack'],e:'Auch Farben und Lösemittel nicht in den Ausguss.'},
+{q:'Welche Behälter erleichtern Recycling backstage?',a:['Getrennt für Pappe, Folie, Restmüll und Elektro','Ein Container für alles','Keine','Nur Restmüll'],e:'Getrennte Sammlung.'}],
+'green-2':[
+{q:'Was ist EMAS?',a:['Ein Umweltmanagementsystem','Ein Funkstandard','Ein Lichtpult','Eine Steckerart'],e:'Neben ISO 20121 ein Weg zu nachhaltigen Events.'},
+{q:'Warum nutzt man regionale Dienstleister?',a:['Kürzere Wege sparen Transport','Sie sind immer billiger','Weil es Pflicht ist','Wegen der GEMA'],e:'Material auch vor Ort mieten.'},
+{q:'Wie bringt man das Publikum zu nachhaltigem Verhalten?',a:['Durch Information, z. B. Mehrweg und Anreise mit Bus und Bahn','Gar nicht','Durch Strafen','Durch lautere Musik'],e:'Maßnahmen wirken nur, wenn alle mitmachen.'},
+{q:'Was fordern Zertifikate wie ISO 20121?',a:['Ziele, Maßnahmen und Messung','Nur eine Urkunde','Mehr Technik','Nichts Konkretes'],e:'Messen gehört dazu.'}],
+};
+/* ================= v25: Lernfelder neu, Quiz 10 Fragen, Bilder, Formeln, Animationen ================= */
+/* ---- Lernfelder nach Lokxis Aufteilung ---- */
+(function(){const M={
+ 1:'licht-0 licht-1 licht-3 licht-4 licht-5 licht-17 licht-18 licht-15 ton-19 ton-0 ton-6 ton-21 ton-1 ton-20 ton-2 ton-5',
+ 2:'elektro-0 elektro-4 elektro-13 elektro-1 elektro-19 elektro-20 elektro-5 elektro-21 elektro-16 elektro-2 elektro-8 elektro-15 elektro-12 elektro-9 elektro-18 elektro-3 elektro-22',
+ 3:'recht-11 recht-0 recht-2 sicher-0 sicher-1 sicher-2 buehne-15 sicher-5 sicher-6 sicher-9 sicher-12 sicher-13 sicher-15 sicher-3 sicher-4 sicher-10 buehne-0 buehne-9 buehne-1 buehne-4 buehne-2 buehne-13 buehne-7',
+ 4:'rigging-0 rigging-5 rigging-6 rigging-3 rigging-1 rigging-4 rigging-12 rigging-17 rigging-14 rigging-7 rigging-15 sicher-7 licht-6',
+ 5:'elektro-6 elektro-7 elektro-10 elektro-23 elektro-24 elektro-14 elektro-17 licht-11 licht-2 licht-20 licht-10 licht-7 licht-8 licht-19 licht-13 licht-9 licht-12 licht-16',
+ 6:'video-0 video-7 video-3 video-1 video-15 video-9 video-17 video-18 video-4 video-5 video-14 video-6 video-2 video-10 video-8 video-12 video-13 video-16 recht-6',
+ 7:'rigging-9 rigging-2 rigging-11 rigging-8 rigging-16 rigging-10 rigging-13 buehne-3 buehne-10',
+ 8:'ton-3 ton-9 ton-4 ton-7 ton-8 ton-10 ton-12 ton-13 ton-14 ton-15 ton-17 ton-22'};
+ const D={1:'Licht- und Schall-Grundlagen: Lichtgrößen, Scheinwerfer, DMX-Basics, Schall, Pegel-Basics, Mikrofone, Mischpult und Lautsprecher.',
+  2:'Elektrotechnik-Grundlagen: Ohmsches Gesetz, Schaltungen, Schutzmaßnahmen, Netzsysteme, Steckverbinder, Messen und Prüfen.',
+  3:'Versammlungsstätten und Sicherheit: VStättVO, Rettungswege, Brandschutz, Arbeitsschutz, Erste Hilfe, Bühnenformen und Bestuhlung.',
+  4:'Rigging und Statik-Grundlagen: Anschlagmittel, Traversen, Kettenzüge, Prüfung, Lastarten, Arbeiten in der Höhe.',
+  5:'Elektrotechnik vertieft (Stromverteilung, Leitungen, Schutzorgane, Leistung), danach Licht vertieft: Optik, Pulte, Lichtplan, Netzwerk.',
+  6:'Video- und Medientechnik: Signale, Schnittstellen, Kameras, Bildregie, Projektion, LED-Wände, Medienserver.',
+  7:'Statik und Rigging vertieft: Kräfte und Momente, Hängepunkte, Standsicherheit, Ground Support, Bühnenmaschinerie.',
+  8:'Beschallungstechnik: Raumakustik, Mikrofone, Monitoring, Digitaltechnik, Line-Array, Dynamik und Messtechnik.'};
+ for(const n in M){const f=LF[n-1];if(!f)continue;const old=f.L.slice();f.L.length=0;M[n].split(' ').forEach(k=>{const[id,i]=[k.replace(/-\d+$/,''),+k.match(/\d+$/)[0]];const t=getT(id);if(t&&t.L[i])f.L.push(k)});f.d=D[n]}
+ for(const k in LFOF)delete LFOF[k];LF.forEach(f=>f.L.forEach(k=>{if(!LFOF[k])LFOF[k]=f.n}));
+ for(const f of LF){const seen=new Set();f.L.splice(0,f.L.length,...f.L.filter(k=>LFOF[k]===f.n&&!seen.has(k)&&seen.add(k)))}})();
+/* ---- Lektionskarten: Mini-Spiel raus, Bildkarte rein ---- */
+{const _c25=cardsOf;cardsOf=function(t,i){const out=_c25(t,i);if(!out._v25){for(let j=out.length-1;j>=0;j--)if(out[j]&&out[j].mg)out.splice(j,1);const ids=PICL[t.id+'-'+i];if(ids)out.splice(1,0,picCard(ids));out._v25=1}return out}}
+/* ---- Fragen: ~10 pro Lektion, ohne Doppelte ---- */
+const QN=s=>String(s).toLowerCase().replace(/<[^>]+>/g,'').replace(/[^a-zäöüß0-9]+/g,' ').trim();
+function lesTerms(t,i){const out=[],cnt={};for(const c of cardsOf(t,i)){if(!c||!c.b||c.pic)continue;const re=/<li><b>([^<]{2,40})<\/b>\s*(?:\([^)]*\))?\s*[:–-]\s*(.*?)<\/li>/g;let m;while((m=re.exec(c.b))){const a=m[1].trim(),b=m[2].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().replace(/[.;:]$/,'');cnt[a.toLowerCase()]=(cnt[a.toLowerCase()]||0)+1;if(b.length<6||b.length>110||b.split(' ').length<2||/\b(ca|z|bzw|u|d)\.?$/i.test(b))continue;out.push([a,b])}}
+ const seenB=new Set(),seenA=new Set();return out.filter(([a,b])=>!seenA.has(a.toLowerCase())&&seenA.add(a.toLowerCase())&&!seenB.has(b)&&seenB.add(b))}
+function calcMC(g){const r=g.f(),d=r.d??2,fmt=x=>Number(x.toFixed(d)).toLocaleString('de-DE')+(r.u?' '+r.u:''),c=fmt(r.a);const opts=new Set([c]);
+ const fac=r.tol===0?[1,-1,2,-2,3]:[2,.5,1.732,1/1.732,10,.1,1.5,.75];for(const f of fac){if(opts.size>=4)break;const v=r.tol===0?r.a+f:r.a*f;if(r.tol===0&&v<0)continue;opts.add(fmt(v))}
+ if(opts.size<4)return null;return{q:r.q,a:[...opts],e:r.sol||'',calc:1}}
+function lessonQs(t,i){const L=t.L[i],k=t.id+'-'+i,seen=new Set(),out=[];const add=(q,ref)=>{const n=QN(q.q)+(q.pic?'|'+q.a[0]:'');if(!n||seen.has(n)||out.length>=10&&ref.includes('x'))return;seen.add(n);out.push({...q,ref})};
+ L.Q.forEach((q,j)=>add(q,k+'-'+j));
+ const ids=PICL[k];if(ids)picQ(ids.slice(0,2)).forEach((q,j)=>add(q,k+'-xp'+j));
+ (QX25[k]||[]).forEach((q,j)=>add(q,k+'-xq'+j));
+ const tm=lesTerms(t,i);let tq=0;
+ if(tm.length>=4)for(const[j,[a,b]]of tm.entries()){if(out.length>=10)break;const oth=shuffle(tm.filter((_,x)=>x!==j)).slice(0,3);
+  if(j%2===0||b.toLowerCase().includes(a.toLowerCase()))add({q:`Was passt zu <b>${esc17(a)}</b>?`,a:[b,...oth.map(o=>o[1])],e:`${a}: ${b}.`},k+'-xt'+j);
+  else add({q:`Welcher Begriff ist gemeint? <i>„${esc17(b)}“</i>`,a:[a,...oth.map(o=>o[0])],e:`${a}: ${b}.`},k+'-xt'+j);tq++}
+ const cm=CALCMAP.filter(([re])=>re.test(L.t)).map(x=>x[1]);for(const n of cm){if(out.length>=10)break;const g=CALC.find(c=>c.n===n);if(!g)continue;for(let z=0;z<2&&out.length<10;z++){const q=calcMC(g);if(q)add(q,k+'-xc'+z)}}
+ return out}
+let LASTQ=null;
+startQuiz=function(t,i){const d=S.diff||'m';const qs=shuffle(lessonQs(t,i)).map(q=>{let o=q.a.map((x,j)=>({x,ok:j===0}));if(d==='l')o=[o[0],pk(o.slice(1))];return{...q,o:shuffle(o)}});LASTQ={k:t.id+'-'+i,qs,ans:[]};go('quiz',{t:t.id,i,n:0,right:0,d,qs})};
+{const _q25=quiz;quiz=function(){_q25();if(!LASTQ||LASTQ.qs!==ctx.qs)return;const n=ctx.n;if(LASTQ.ans[n]===undefined)LASTQ.ans[n]=-1;app.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(LASTQ.ans[n]===-1)LASTQ.ans[n]=+b.dataset.o},{capture:true}))}}
+/* Doppelte Fragen in Pools und Spielen vermeiden */
+{const _mp=mcPool;mcPool=function(tp){const s=new Set();return _mp(tp).filter(([q])=>{const n=QN(q.q);return!s.has(n)&&s.add(n)})}}
+{const _qp=qPool;qPool=function(){const s=new Set();return _qp().filter(q=>{const n=QN(q.q);return!s.has(n)&&s.add(n)})}}
+{const _tg=tGame;tGame=function(id,secs,next,pts){const seen=new Set();return _tg(id,secs,()=>{let c,k=0;do{c=next();k++}while(seen.has(QN(c.q+'|'+(c.e||'')))&&k<30);seen.add(QN(c.q+'|'+(c.e||'')));return c},pts)}}
+{const _be=buildExam;buildExam=function(ar,quick){const X=_be(ar,quick);const s=new Set();X.items=X.items.filter(it=>{const n=QN(it.q);return!s.has(n)&&s.add(n)});return X}}
+/* ---- Stecker-Profi mit Bildern, neues Spiel „Was ist das?“ ---- */
+{const P_PLUG=['xlr3','xlr5','speakon','powercon','true1','cee16b','cee16r','cee32r','schuko','harting','soca','powerlock','ethercon','bnc','hdmi','klinke','cinch'];
+ const P_RIG=['rund','seil','kette','schaekel','karabiner','steelflex','coupler','truss3','truss4','konus','hoist'];
+ const picRound=pool=>()=>{const id=pk(pool);const oth=shuffle(pool.filter(x=>x!==id)).slice(0,3);return{pre:`<div class="qpic">${picSVG(id,170)}</div>`,q:'Was ist das?',e:`${PIC[id][0]}: ${PIC[id][1]}`,o:shuffle([{x:PIC[id][0],ok:true},...oth.map(x=>({x:PIC[x][0],ok:false}))])}};
+ const _plug=G2.plug;G2.plug=()=>{const pr=picRound(P_PLUG);let alt=0;tGame('plug',60,()=>{alt++;if(alt%2)return pr();const i=Math.floor(Math.random()*PLUGS.length);return{q:'Wofür nimmst du <b>'+PLUGS[i][0]+'</b>?',e:PLUGS[i][0]+' → '+PLUGS[i][1],o:opts(PLUGS,i,1)}})};
+ G.push({id:'pics',name:'Was ist das?',lv:16,d:'Stecker, Anschlagmittel und Traversen am Bild erkennen.',art:'plug'});
+ G2.pics=()=>tGame('pics',60,picRound(P_PLUG.concat(P_RIG)));if(typeof GMAP!=='undefined')GMAP.pics='rig'}
+/* ---- XP sichtbar, Wiederholungs-XP ---- */
+{const _ax=addXP;addXP=function(n,why){_ax(n,why);if(n>0&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const f=document.createElement('div');f.className='xpfly';f.textContent='+'+n+' XP';document.body.append(f);const l=$('lvl');if(l){const r=l.getBoundingClientRect();f.style.setProperty('--tx',(r.left+r.width/2-innerWidth/2)+'px');f.style.setProperty('--ty',(r.top+r.height/2-innerHeight*.45)+'px');setTimeout(()=>{l.classList.add('lvpulse');setTimeout(()=>l.classList.remove('lvpulse'),600)},850)}setTimeout(()=>f.remove(),1300)}}}
+{const _fi=finish;finish=function(){const k=ctx.t+'-'+ctx.i,r=ctx.right,d=ctx.d;_fi();if(view==='result'&&d!=='l'&&!ctx.xp&&r>0){S.prx=S.prx||{};const td=today();if(S.prx[k]!==td){S.prx[k]=td;const x=r*2;ctx.xp=x;addXP(x,'Wiederholung');result()}}}}
+/* ---- Ergebnis: Auswertung + Konfetti ---- */
+{const _r25=result;result=function(){_r25();const ok=ctx.sc>=.8&&ctx.d!=='l';
+ const p=app.querySelector('.lcard.res p');if(p&&ctx.xp)p.innerHTML=p.innerHTML.replace(/Keine neuen XP:[^.]*\./,'');
+ if(ok&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const c=document.createElement('div');c.className='confw';c.innerHTML=Array.from({length:28},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#ffd23f','#a78bfa','#f472b6','#60a5fa','#4ade80'][i%5]};animation-delay:${Math.random()*.4}s;--r:${Math.random()*720-360}deg"></i>`).join('');document.body.append(c);setTimeout(()=>c.remove(),2200)}
+ const Q=LASTQ;if(!Q||Q.k!==ctx.t+'-'+ctx.i||!Q.qs.length)return;const card=app.querySelector('.lcard.res');if(!card)return;
+ card.insertAdjacentHTML('afterend',`<details class="qeval" open><summary>Auswertung: ${ctx.r} von ${ctx.n} richtig</summary><ol>${Q.qs.map((q,j)=>{const a=Q.ans[j],okj=a!=null&&a>=0&&q.o[a]&&q.o[a].ok,cor=q.o.find(o=>o.ok);return`<li class="${okj?'y':'n'}"><span class="qi">${okj?'✓':'✗'}</span><div><p>${q.q}</p>${okj?'':`<small>${a>=0&&q.o[a]?'Deine Antwort: <s>'+q.o[a].x+'</s><br>':'Keine Antwort<br>'}Richtig: <b>${cor?cor.x:''}</b></small>`}${q.e?`<em>${q.e}</em>`:''}</div></li>`}).join('')}</ol></details>`)}}
+/* ---- Startanimation ---- */
+(function(){try{if(sessionStorage.getItem('bs-splash'))return;sessionStorage.setItem('bs-splash','1')}catch(e){}if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const s=document.createElement('div');s.className='bsplash';s.innerHTML=`<div class="bsin"><div class="bsav">${avatarSVG(null,110)}</div><b>Backstage</b><small>Bühne frei für deine Ausbildung</small></div>`;document.body.append(s);setTimeout(()=>s.classList.add('out'),1100);setTimeout(()=>s.remove(),1600)})();
+/* ---- Level → Karriere ---- */
+{const e=$('lvl');if(e){const f=()=>{profTab='kar';go('profile')};e.onclick=f;e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f()}}}
+ const _h25=hud;hud=function(){_h25();const e=$('lvl');if(e){const l=level(S.xp);e.setAttribute('aria-label',`Level ${l}. Karriere öffnen`);e.title=`Level ${l} · ${S.xp} XP · Karriere`}}}
+/* ---- Menü: Formelsammlung + Abmelden ---- */
+MENU.forEach(g=>{if(g[0]==='Lernen')g[1].push(['formeln','calc','Formelsammlung','#16a34a'])});
+{const _cm=cur21;cur21=function(){return view==='formeln'?'formeln':_cm()}}
+{const _dm=drawMenu;drawMenu=function(){_dm();const l=$('dlist');if(!l||!window.__sb)return;l.insertAdjacentHTML('beforeend',`<div class="mgrp"><button class="mout" id="mout"><span class="mic" style="--mc:#9ca3af">${ico('lock',18)}</span><span>Abmelden</span></button></div>`);$('mout').onclick=()=>{openMenu(false);const b=document.getElementById('bsout');if(b)b.click();else window.__sb.auth.signOut().then(()=>location.reload())}}}
+/* ---- Formelsammlung ---- */
+const FORM25=[['Elektrotechnik','#f59e0b',[
+ ['Ohmsches Gesetz','U = R · I','U Spannung in V · R Widerstand in Ω · I Strom in A','230 V an 46 Ω → I = 230 ÷ 46 = 5 A'],
+ ['Elektrische Leistung','P = U · I = I² · R = U² ÷ R','P Leistung in W','2000 W an 230 V → I = 2000 ÷ 230 ≈ 8,7 A'],
+ ['Drehstromleistung','P = √3 · U · I · cos φ','U = 400 V (Außenleiterspannung)','16 A, cos φ = 1 → P = 1,73 · 400 · 16 ≈ 11,1 kW'],
+ ['Schein-, Wirk-, Blindleistung','S = U · I · P = S · cos φ · Q = √(S² − P²)','S in VA · P in W · Q in var','S = 1000 VA, cos φ = 0,8 → P = 800 W, Q = 600 var'],
+ ['Reihenschaltung','R = R₁ + R₂ + … · I überall gleich','Spannungen addieren sich','10 Ω + 20 Ω = 30 Ω'],
+ ['Parallelschaltung','1/R = 1/R₁ + 1/R₂ + … · U überall gleich','Ströme addieren sich','zwei 8 Ω parallel → 4 Ω'],
+ ['Leitungswiderstand','R = (2 · l) ÷ (κ · A)','l einfache Länge in m · κ Kupfer = 56 m/(Ω·mm²) · A in mm²','50 m, 2,5 mm² → R = 100 ÷ 140 ≈ 0,71 Ω'],
+ ['Spannungsfall (1-phasig)','ΔU = (2 · l · I · cos φ) ÷ (κ · A)','Δu in % = ΔU ÷ U · 100','50 m, 16 A, 2,5 mm² → ΔU ≈ 11,4 V ≈ 5 %'],
+ ['Spannungsfall (Drehstrom)','ΔU = (√3 · l · I · cos φ) ÷ (κ · A)','U = 400 V',''],
+ ['Elektrische Arbeit','W = P · t','W in kWh · t in h','2 kW · 5 h = 10 kWh']]],
+['Licht','#c026d3',[
+ ['Beleuchtungsstärke (Abstandsgesetz)','E = I ÷ r²','E in lx · I Lichtstärke in cd · r Abstand in m','10.000 cd in 5 m → E = 400 lx'],
+ ['Beleuchtungsstärke aus Lichtstrom','E = Φ ÷ A','Φ Lichtstrom in lm · A Fläche in m²','4000 lm auf 10 m² → 400 lx'],
+ ['Lichtkegel-Durchmesser','d = 2 · r · tan(α ÷ 2)','α Abstrahlwinkel · r Abstand','r = 10 m, α = 20° → d ≈ 3,5 m'],
+ ['Lichtausbeute','η = Φ ÷ P','η in lm/W','10.000 lm bei 100 W → 100 lm/W']]],
+['Ton und Pegel','#0ea5e9',[
+ ['Spannungspegel','L = 20 · lg(U ÷ U₀)','dBu: U₀ = 0,775 V · dBV: U₀ = 1 V','1,55 V → 20 · lg 2 ≈ +6 dBu'],
+ ['Leistungspegel','L = 10 · lg(P ÷ P₀)','doppelte Leistung = +3 dB','100 W → 200 W: +3 dB'],
+ ['Abstandsgesetz Schall','ΔL = 20 · lg(r₂ ÷ r₁)','Punktquelle: −6 dB je Entfernungsverdopplung','von 1 m auf 4 m → −12 dB'],
+ ['Pegel addieren','L = 10 · lg(10^(L₁/10) + 10^(L₂/10))','zwei gleiche Pegel → +3 dB','90 dB + 90 dB = 93 dB'],
+ ['Wellenlänge','λ = c ÷ f','c ≈ 343 m/s (20 °C)','100 Hz → λ ≈ 3,43 m'],
+ ['Laufzeit / Delay','t = s ÷ c','1 m ≈ 2,9 ms','Delay-Line 34 m entfernt → ≈ 100 ms']]],
+['Rigging und Statik','#ef4444',[
+ ['Gewichtskraft','F = m · g','g ≈ 9,81 m/s² (Faustwert 10) · 100 kg ≈ 1 kN','250 kg → ≈ 2,5 kN'],
+ ['Moment und Hebelgesetz','M = F · a · F₁ · a₁ = F₂ · a₂','a Hebelarm in m','2 kN im Abstand 1,5 m → 3 kNm'],
+ ['Auflagerkräfte (Punktlast)','F_A = F · b ÷ l · F_B = F · a ÷ l','a, b Abstand der Last zu den Auflagern · l Spannweite','F = 4 kN, a = 2 m, b = 6 m, l = 8 m → F_A = 3 kN, F_B = 1 kN'],
+ ['Streckenlast','q = F ÷ l · F = q · l','q in kN/m','0,5 kN/m auf 10 m → 5 kN, je Auflager 2,5 kN'],
+ ['Zweistrang-Anschlag (Spreizwinkel β)','S = F ÷ (2 · cos(β ÷ 2))','Ab 60° steigt die Strangkraft deutlich','F = 10 kN, β = 60° → S ≈ 5,8 kN je Strang'],
+ ['Tragfähigkeit (WLL)','WLL = Bruchlast ÷ Sicherheitsfaktor','Faktor z. B. Rundschlinge 7, Stahlseil 5 (über Personen 10–12)',''],
+ ['Flaschenzug','F = G ÷ n','n Anzahl tragender Seilstränge','4 Stränge, 2 kN → 0,5 kN']]],
+['Video','#22c55e',[
+ ['Bildbreite Projektion','B = Abstand ÷ Throw-Ratio','Throw-Ratio z. B. 1,5:1','12 m Abstand, 1,5:1 → 8 m Bildbreite'],
+ ['Seitenverhältnis','H = B ÷ 16 · 9','für 16:9','B = 8 m → H = 4,5 m'],
+ ['Datenrate unkomprimiert','R = Breite · Höhe · Bit · Kanäle · fps','Ergebnis in bit/s','1920 · 1080 · 8 · 3 · 50 ≈ 2,5 Gbit/s'],
+ ['Betrachtungsabstand LED','Mindestabstand (m) ≈ Pixel Pitch (mm)','Faustregel','3,9 mm Pitch → ab ca. 4 m']]]];
+function formeln(){const q=(window.__fq||'').toLowerCase();
+ app.innerHTML=phead(null,'Formelsammlung','')+`<section><div class="wrap"><label class="tfs fsq">${ico('calc',18)}<input id="fsq" type="search" placeholder="Formel suchen, z. B. Pegel" value="${esc17(q)}"></label>
+ <div class="fchips">${FORM25.map(([n,c],i)=>`<a href="#fs${i}" style="--fc:${c}">${n}</a>`).join('')}</div>
+ ${FORM25.map(([n,c,it],i)=>{const f=it.filter(x=>!q||x.join(' ').toLowerCase().includes(q));return f.length?`<h2 class="fsh" id="fs${i}" style="--fc:${c}">${n}</h2><div class="fsl">${f.map(([t,fo,v,b])=>`<div class="fsi" style="--fc:${c}"><b>${t}</b><div class="fsf">${fo}</div><small>${v}</small>${b?`<em>Beispiel: ${b}</em>`:''}</div>`).join('')}</div>`:''}).join('')}</div></section>`;
+ const i=$('fsq');i.oninput=()=>{window.__fq=i.value;const p=i.selectionStart;formeln();const j=$('fsq');j.focus();j.setSelectionRange(p,p)};
+ app.querySelectorAll('.fchips a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})}
+{const _x25=extras;extras=function(){_x25();const b=app.querySelector('.xbig');if(b)b.insertAdjacentHTML('beforeend',`<button class="xcard" data-go="formeln" style="--ac:#16a34a"><span class="xi">${ico('calc',30)}</span><span><b>Formelsammlung</b><small>Elektro, Licht, Pegel, Rigging, Video</small></span></button>`)}}
+/* ---- Karriere aufräumen ---- */
+{const _p25=profile;profile=function(){_p25();if(profTab!=='kar')return;
+ app.querySelectorAll('.btn2').forEach(b=>{if(/Levelleiter/.test(b.textContent)){const w=b.closest('.wrap');(w&&w.children.length===1?w:b).remove()}});
+ const secs=[...app.querySelectorAll('section')];const byH=h=>secs.find(s=>{const x=s.querySelector('.sh h2,h2');return x&&x.textContent.trim().startsWith(h)});
+ const tour=byH('Deine Tour');if(tour)tour.remove();
+ const wege=byH('Karrierewege'),grid=secs.find(s=>s.querySelector('.cgrid'));if(wege&&grid)grid.after(wege);
+ const auf=byH('Karriere-Aufträge');if(auf){auf.querySelectorAll('.sh p').forEach(p=>p.remove());const ms=auf.querySelector('.msns');if(ms)[...ms.children].slice(3).forEach(c=>c.remove())}
+ const zer=byH('Zertifikate');if(zer){zer.querySelectorAll('.sh p').forEach(p=>p.remove());zer.querySelectorAll('.cert b').forEach(b=>b.textContent=b.textContent.replace('Lernfeld ','LF '));
+  const hx=[...zer.querySelectorAll('h3.ch')].find(h=>/Extra/.test(h.textContent));if(hx){const g=hx.nextElementSibling;const d=document.createElement('details');d.className='xcert';d.innerHTML='<summary>Zertifikate Extra-Wissen</summary>';hx.replaceWith(d);if(g)d.append(g)}
+  zer.classList.add('zer25')}
+ app.querySelector('.cgrid')&&app.querySelector('.cgrid').classList.add('cg25')}}
 
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}

@@ -433,6 +433,19 @@ const dm=d=>String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padSt
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const pymd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const uid=()=>Math.random().toString(36).slice(2,9);
+function isoMon(key){const m=/^(\d{4})-W(\d{2})$/.exec(key);if(!m)return null;const y=+m[1],w=+m[2];const j=new Date(y,0,4);const d=(j.getDay()||7);const mo=new Date(y,0,4-d+1+(w-1)*7);return mo}
+function abtFromTyp(typ,t){const l=(typ||"").toLowerCase();if(/schule/.test(l))return"schule";if(/urlaub/.test(l))return"urlaub";if(/krank|arbeitsunf/.test(l))return"krank";if(/feiertag/.test(l))return"feiertag";if(/frei/.test(l))return"frei";
+ for(const[re,id]of L_TYP)if(re.test(l))return id==="common"?"lager":id;const c=lClassify(t||"");return ABT.some(a=>a.id===c)?c:"lager"}
+function importWeeks(raw){const by={};for(const e of raw||[]){if(!/^\d{4}-W\d{2}$/.test(e.week))continue;(by[e.week]||(by[e.week]=[])).push(e)}let n=0;
+ const ymd2=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ for(const[k,es]of Object.entries(by)){const old=LS.get(k);if(old&&old.days&&Object.values(old.days).some(d=>d&&(d.abt||(d.entries||[]).length)))continue;const mo=isoMon(k);if(!mo)continue;
+  const days={};for(const[dk]of DAYS)days[dk]={abt:"",absH:null,entries:[]};
+  const order=["mo","di","mi","do","fr"];let fi=0,fh=0;const per=num(profile.tag)||8;
+  for(const e of es){let dk=e.day&&days[e.day]?e.day:null;if(!dk){dk=order[Math.min(fi,4)];fh+=num(e.h)||0;if(fh>=per&&fi<4){fi++;fh=0}}
+   const d=days[dk];const a=abtFromTyp(e.typ,e.t);if(!d.abt)d.abt=a;const ab=ABT.find(x=>x.id===a);if(ab&&ab.abs){d.absH=num(e.h)||null;continue}d.entries.push({id:uid(),t:e.t,h:+(num(e.h)||0).toFixed(2)})}
+  if(!Object.values(days).some(d=>d.abt||d.entries.length))continue;LS.set(k,{start:ymd2(mo),days});n++}
+ return n}
+setTimeout(()=>{try{if(!LS.get("wkimp25")){const r=LS.get("learnedRaw");if(r&&r.length){const n=importWeeks(r);if(n){toast(n+" Wochen aus deinen hochgeladenen Berichten übernommen");if(typeof render==="function")render()}}LS.set("wkimp25",1)}}catch(e){console.warn(e)}},1500);
 const clone=o=>JSON.parse(JSON.stringify(o));
 function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -658,18 +671,18 @@ function lDate(rest){let m=rest.match(/(\d{1,2})\.\s*([A-Za-zäÄ]{3,5})\.?\s*(\
  m=rest.match(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})/);if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[2]-1,+m[1])}return null}
 // Zeilen (Strings) -> Einträge {typ, t, h, week}
 function parseReportLines(lines){
- const out=[],seen=new Set();let typ="",wkKey="",last=null,nrKey="";
+ const out=[],seen=new Set();let typ="",wkKey="",last=null,nrKey="",curDay="";
  const setWk=k=>{wkKey=k;seen.add(k)};
  for(let raw of lines){let line=raw.replace(/\s+/g," ").trim();if(!line)continue;
   const nrM=line.match(/Ausbildungsnachweis[- ]?(?:Nr|Nummer)\.?:?\s*(\d+)/i);if(nrM){nrKey="nr-"+nrM[1];setWk(nrKey);last=null}
   const zrM=line.match(/(?:Zeitraum|Ausbildungswoche|Woche)\b.*?(\d{1,2}\.\d{1,2}\.\d{2,4})/i);if(zrM){const dt=lDate(zrM[1]);if(dt){if(nrKey){seen.delete(nrKey);nrKey=""}setWk(wk(monday(dt)))}last=null;continue}
   const artM=line.match(/\bArt:\s*([A-Za-zÄÖÜäöüß\- ]+?)\s*$/);
   if(artM&&!L_DAY.test(line)){typ=artM[1].trim();line=line.slice(0,artM.index).trim();last=null;const dt=lDate(line);if(dt){if(nrKey){seen.delete(nrKey);nrKey=""}setWk(wk(monday(dt)));continue}if(!line||!L_TIME.test(line))continue}
-  const dm_=line.match(L_DAY);
+  const dm_=line.match(L_DAY);if(dm_){const dn=dm_[1].toLowerCase();curDay=dn.startsWith("mo")?"mo":dn.startsWith("di")?"di":dn.startsWith("mi")?"mi":dn.startsWith("do")?"do":dn.startsWith("fr")?"fr":dn.startsWith("sa")?"sa":"so"}
   if(dm_){const rest=dm_[2];const dt=lDate(rest);if(dt){if(nrKey){seen.delete(nrKey);nrKey=""}setWk(wk(monday(dt)))}const am=rest.match(/Art:\s*(.+)$/i);typ=am?am[1].trim():"";last=null;continue}
   if(L_SKIP.test(line)){last=null;continue}
   const tm=line.match(L_TIME);
-  if(tm&&wkKey){const t=line.slice(0,tm.index).trim();if(!tm[2]&&!tm[3]){if(last&&line.length<140)last.t+=" "+line;continue}const h=+tm[1]+(tm[2]?(tm[2].length===2&&/:/.test(tm[0])?+tm[2]/60:+("0."+tm[2])):0);if(t.length>=2){last={typ,t,h,week:wkKey};out.push(last)}else last=null;continue}
+  if(tm&&wkKey){const t=line.slice(0,tm.index).trim();if(!tm[2]&&!tm[3]){if(last&&line.length<140)last.t+=" "+line;continue}const h=+tm[1]+(tm[2]?(tm[2].length===2&&/:/.test(tm[0])?+tm[2]/60:+("0."+tm[2])):0);if(t.length>=2){last={typ,t,h,week:wkKey,day:curDay};out.push(last)}else last=null;continue}
   if(last&&line.length<140&&!/:\s*$/.test(line))last.t+=" "+line;
  }
  for(const e of out)e.t=lfix(e.t);
@@ -860,7 +873,7 @@ function learnUI(dark,onDone,onSkip){
     for(const k of ents.weeksSeen)wset.add(k);LS.set("learnedWeeks",[...wset]);const wks=ents.weeksSeen.length;row.textContent=f.name+" – "+(wks?wks+(wks===1?" Woche":" Wochen")+" erkannt":"keine Berichte erkannt");row.classList.add(wks?"ok":"bad")}
    catch(e){console.error(e);row.textContent=f.name+" – konnte nicht gelesen werden ("+String(e&&e.message||e).slice(0,80)+")";row.classList.add("bad")}}
   LS.set("learnedRaw",raw);show()});
- done.addEventListener("click",()=>{LEARN=buildLearned(raw,[...wset]);LS.set("learned",LEARN);applyLearned();scanOwn();onDone&&onDone(LEARN)});
+ done.addEventListener("click",()=>{try{const n=importWeeks(raw);if(n)toast(n+(n===1?" Woche":" Wochen")+" ins Berichtsheft übernommen")}catch(e){console.warn(e)}LEARN=buildLearned(raw,[...wset]);LS.set("learned",LEARN);applyLearned();scanOwn();onDone&&onDone(LEARN)});
  w.append(inp,pick,list,stat,done);
  {const pl=el("button",dark?"sp-link small":"linkbtn","PDF klappt nicht? Text einfügen");pl.type="button";const box=el("div","lpaste");box.hidden=true;
   const ta=el("textarea");ta.rows=6;ta.placeholder="PDF öffnen, alles markieren, kopieren und hier einfügen …";const tb=el("button",dark?"sp-btn ghost":"btn soft","Text übernehmen");tb.type="button";box.append(ta,tb);
@@ -1013,7 +1026,7 @@ let route={v:"week",day:"mo"},abtOpen=false,compOpen=false;
 const dayName=k=>DAYS.find(x=>x[0]===k)[2];
 const dayShort=k=>DAYS.find(x=>x[0]===k)[1];
 const dayIdx=k=>DAYS.findIndex(x=>x[0]===k);
-const dayDone=k=>{const d=week.days[k];return isWE(k)&&!filled(d)?true:filled(d)&&hours(d)>=target(d)};
+const dayDone=k=>{const d=week.days[k];return isWE(k)&&!filled(d)?true:filled(d)};
 const ICON={back:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
  chev:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
  gear:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
@@ -1600,7 +1613,8 @@ const PRODG={
  log:[["Entladen von mehreren Eventtrailern unter Beachtung aller Sicherheitsvorschriften",2],["Beladen von mehreren Eventtrailern unter Beachtung aller Sicherheitsvorschriften",2],["Transport und Sortierung von Leergut nach Gewerk zum Lagerort",1],
   ["Gefährdungsbeurteilung und Besprechung der Sicherheitsmaßnahmen vor Aufbaubeginn",1],["Rückcheck des Materials nach der Veranstaltung auf Vollständigkeit",2]]};
 const GMAP=(()=>{const m={};for(const[g,l]of Object.entries(PRODG))for(const[t]of l)m[nrm(t)]=g;return m})();
-function gewerkOf(t){const k=nrm(t);if(GMAP[k])return GMAP[k];const s=t.toLowerCase();
+const LOADRE=/(be|ent|ver|aus|ein|um|auf|ab)?-?lad(en|ung|e)\b|laden\b|verlad|ladungssich|ladefl|lkw|sprinter|transporter|trailer|kommissionier|packliste|tour(vor|nach)bereit/i;
+function gewerkOf(t){if(LOADRE.test(t))return"log";const k=nrm(t);if(GMAP[k])return GMAP[k];const s=t.toLowerCase();
  if(/trailer|leergut|transport|shutteln|beladen|entladen|laden\b/.test(s))return"log";if(/podest|bühnenelem|molton|treppe|geländer|kabelbrück|stagehand|umbau/.test(s))return"buehne";
  const tr=tracksOf({t});for(const g of["licht","ton","video","rig"])if(tr.includes(g))return g;return""}
 
