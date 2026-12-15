@@ -695,6 +695,26 @@ body.calcon main{padding-bottom:min(78vh,560px)}
 .zfi{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--bg);border-radius:12px;padding:6px 6px 6px 12px;font-size:14px;font-weight:600}
 .zfi span{min-width:0;overflow-wrap:anywhere}
 .zfi input{width:70px;flex:none;text-align:center;font:800 18px Archivo,Inter,sans-serif;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+
+/* v22: Online */
+.olfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px;color:var(--mute);font-size:14px}.olfoot span{flex:1 1 100%}
+.olsort{margin-bottom:12px;flex-wrap:wrap}
+.olrank{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.olrank li,.olduel{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 10px}
+.olrank li.me{border-color:var(--lila);background:color-mix(in srgb,var(--lila) 12%,var(--card))}
+.olpos{width:28px;text-align:center;font:900 16px Archivo,Inter,sans-serif;color:var(--mute);flex:none}
+.olpos.p0{color:#eab308}.olpos.p1{color:#94a3b8}.olpos.p2{color:#c2410c}
+.olav{flex:none;display:grid}.olav svg{width:40px;height:40px}
+.oln{flex:1;min-width:0;display:grid}.oln b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.oln small{color:var(--mute);font-size:12px}
+.olv{display:grid;text-align:right;flex:none}.olv b{font:900 17px Archivo,Inter,sans-serif}.olv small{color:var(--mute);font-size:11px}
+.olch{min-height:40px;min-width:44px;padding:0 10px;flex:none}
+.olduel{margin-bottom:8px;flex-wrap:wrap}.olduel.turn{border-color:var(--acc)}.olduel.win{border-color:var(--ok)}.olduel.lose{opacity:.85}
+.olst{display:grid;text-align:right;flex:none}.olst small{color:var(--mute);font-size:12px}
+.olduel.turn .olst b{color:var(--acc)}.olduel.win .olst b{color:var(--ok)}
+.olplay{min-height:42px;padding:8px 16px}
+.olgame{display:grid;gap:14px}.olgh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.olgh span{color:var(--mute)}
+.oltime{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.oltime b{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--lila));transition:width .1s linear}
+.olend h2{display:flex;align-items:center;gap:8px}
 </style>
 </head>
 <body>
@@ -2474,7 +2494,7 @@ let view='home',ctx={};
 for(const b of document.querySelectorAll('#nav button'))b.innerHTML=ico(b.dataset.ic,20)+'<span>'+b.textContent+'</span>';
 function go(v,c={}){clearInterval(qtm);view=v;ctx=c;render();window.scrollTo(0,0)}
 function render(){hud();for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',String(b.dataset.go===(['games','game'].includes(view)?'games':['learn','lf','topic','lesson','quiz','result','sheet','cards'].includes(view)||(view==='drill'&&ctx.mode==='mix')?'learn':['track','profile'].includes(view)?'career':['bhw','bhp'].includes(view)?'bh':['exam','xrun','xcheck','xres','drill'].includes(view)?'info':view)));
- ({home,learn,lf:lfv,sheet,cards,bh,bhw,bhp,topic,lesson,quiz,result,games,game,profile,career,track,exam:examHome,info,xrun,xcheck,xres,drill,dash,avatar,noten,vok,vokd,vokq,vokg,extras})[view]()}
+ ({home,learn,lf:lfv,sheet,cards,bh,bhw,bhp,topic,lesson,quiz,result,games,game,profile,career,track,exam:examHome,info,xrun,xcheck,xres,drill,dash,avatar,noten,vok,vokd,vokq,vokg,extras,online})[view]()}
 
 const stageSVG=`<svg class="stage" viewBox="0 0 600 380" role="img" aria-label="Bühne mit Traverse und Scheinwerfern">
 <defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f" stop-opacity=".75"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></linearGradient>
@@ -6912,6 +6932,92 @@ noten=function(){infoTab='noten';go('info')};
 
 /* ---- Avatar-Hinweis im Profil ---- */
 {const _p2=profile;profile=function(){_p2();const ac=app.querySelector('.avcard');if(!ac)return;const b=ac.querySelector('[data-go=avatar]');if(b)b.outerHTML=`<small class="avhint">${ico('pen',12)} Bearbeiten kannst du deinen Avatar auf der Startseite: Tippe dort auf dein Bild.</small>`}}
+
+/* ================= v22: ONLINE – Rangliste und Duelle (nur Web-Version mit Supabase) ================= */
+I.cup='<path d="M7 3h10v3h3v2a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V19h3v2H8v-2h3v-3.1A5 5 0 0 1 8.6 13 5 5 0 0 1 4 8V6h3zm0 5V8H6a3 3 0 0 0 1.2 2.4zm10 0v2.4A3 3 0 0 0 18 8z" fill="currentColor"/>';
+const OLT={p:'backstage_players',d:'backstage_duels',r:'backstage_duel_runs'};
+const OL={
+ ok(){return!!(window.__OLmock||window.__sb)},
+ sb(){return window.__sb},
+ async uid(){if(window.__OLmock)return window.__OLmock.uid;if(OL._uid)return OL._uid;const r=await OL.sb().auth.getUser();OL._uid=r&&r.data&&r.data.user?r.data.user.id:null;return OL._uid},
+ async me(){if(window.__OLmock)return window.__OLmock.me();const u=await OL.uid();const{data,error}=await OL.sb().from(OLT.p).select('*').eq('user_id',u).maybeSingle();if(error)throw error;return data},
+ async saveMe(row){if(window.__OLmock)return window.__OLmock.saveMe(row);const u=await OL.uid();const{error}=await OL.sb().from(OLT.p).upsert({...row,user_id:u,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error},
+ async leave(){if(window.__OLmock)return window.__OLmock.leave();const u=await OL.uid();const{error}=await OL.sb().from(OLT.p).delete().eq('user_id',u);if(error)throw error},
+ async players(col){if(window.__OLmock)return window.__OLmock.players(col);const{data,error}=await OL.sb().from(OLT.p).select('user_id,nick,xp,lvl,lessons,bh_weeks,badges,wins,duels,avatar').order(col,{ascending:false}).limit(100);if(error)throw error;return data||[]},
+ async duels(){if(window.__OLmock)return window.__OLmock.duels();const{data,error}=await OL.sb().from(OLT.d).select('*').order('created_at',{ascending:false}).limit(40);if(error)throw error;const ds=data||[];
+  if(!ds.length)return{ds,runs:[],names:{}};const ids=ds.map(d=>d.id),us=[...new Set(ds.flatMap(d=>[d.a,d.b]))];
+  const[r1,r2]=await Promise.all([OL.sb().from(OLT.r).select('duel_id,user_id,score,done_at').in('duel_id',ids),OL.sb().from(OLT.p).select('user_id,nick,avatar').in('user_id',us)]);if(r1.error)throw r1.error;
+  const names={};(r2.data||[]).forEach(p=>names[p.user_id]=p);return{ds,runs:r1.data||[],names}},
+ async newDuel(b,topic,qs){if(window.__OLmock)return window.__OLmock.newDuel(b,topic,qs);const{data,error}=await OL.sb().from(OLT.d).insert({b,topic,qs}).select().single();if(error)throw error;return data},
+ async addRun(id,score,answers){if(window.__OLmock)return window.__OLmock.addRun(id,score,answers);const{error}=await OL.sb().from(OLT.r).insert({duel_id:id,score,answers});if(error)throw error}};
+const olAv=a=>{if(!a||typeof a!=='object')return null;const d=av2Def(),o={v:2};for(const k in d){const v=a[k];if(typeof d[k]==='number'&&Number.isInteger(v)&&v>=0&&v<40)o[k]=v;else if(typeof d[k]==='string'&&typeof v==='string'&&/^[a-zA-Z0-9äöüÄÖÜß]{1,14}$/.test(v))o[k]=v}return o};
+const olErr=e=>{const m=String(e&&(e.message||e.code)||e);if(/relation|does not exist|42P01/.test(m))return'Die Online-Tabellen fehlen noch. Führe das neue SQL-Skript in Supabase aus (siehe ANLEITUNG).';if(/23505|duplicate/.test(m))return'Dieser Spitzname ist schon vergeben.';if(/fetch|network/i.test(m))return'Keine Verbindung. Prüfe dein Internet.';return'Fehler: '+m.slice(0,120)};
+let olTab='rang',olSort='xp',olMe=undefined,olCache=null;
+function olStats(){const st=bhStats()||{};return{xp:S.xp|0,lvl:level(S.xp),lessons:Object.keys(S.best).filter(passed).length,bh_weeks:+(st.done||0),badges:S.badges.length,avatar:S.av?avOf2(S.av):null}}
+async function olSync(){if(!OL.ok()||!olMe)return;const s=olStats();const ch=['xp','lvl','lessons','bh_weeks','badges'].some(k=>olMe[k]!==s[k])||JSON.stringify(olMe.avatar)!==JSON.stringify(s.avatar);if(!ch)return;try{await OL.saveMe({nick:olMe.nick,wins:olMe.wins||0,duels:olMe.duels||0,...s});Object.assign(olMe,s)}catch(e){}}
+const OLSORT=[['xp','XP'],['bh_weeks','Berichtsheft'],['wins','Duell-Siege'],['lessons','Lektionen']];
+function online(){const head=phead(null,'Online','Rangliste und Duelle mit anderen Azubis.');
+ if(!OL.ok()){app.innerHTML=head+`<section><div class="wrap"><div class="pset"><h2>${ico('cup',20)} Nur in der Web-Version</h2><p class="hint" style="margin:0">Rangliste und Duelle brauchen ein Konto. Öffne Backstage über deine Web-Version mit Login (GitHub Pages). Dort meldest du dich an und kannst gegen andere spielen.</p></div></div></section>`;return}
+ app.innerHTML=head+`<section><div class="wrap" id="olw"><p class="hint">Lädt …</p></div></section>`;olLoad()}
+async function olLoad(){const w=$('olw');if(!w)return;try{if(olMe===undefined)olMe=await OL.me();await olSync();olDraw()}catch(e){if(w)w.innerHTML=`<div class="pset"><p style="margin:0">${esc17(olErr(e))}</p><button class="btn2" id="olre">Nochmal versuchen</button></div>`;const b=$('olre');if(b)b.onclick=()=>{olMe=undefined;olLoad()}}}
+function olDraw(){const w=$('olw');if(!w)return;
+ if(!olMe){w.innerHTML=`<div class="pset"><h2>${ico('cup',20)} Mitmachen</h2><p class="hint" style="margin:0">Wähle einen Spitznamen. In der Rangliste sehen andere nur: Spitzname, Avatar, Level, XP, bestandene Lektionen, Abzeichen, Duell-Siege und die <b>Anzahl</b> deiner fertigen Berichtsheft-Wochen. Inhalte deines Berichtshefts bleiben privat.</p>
+  <label class="pf"><span>Spitzname (3 bis 20 Zeichen)</span><input id="olnick" maxlength="20" autocomplete="nickname" placeholder="z. B. RiggingRiri"></label>
+  <label class="vcb"><input type="checkbox" id="olok"><span>Ich bin einverstanden, dass diese Angaben für andere Nutzer:innen sichtbar sind.</span></label>
+  <button class="btn" id="oljoin">${ico('check',18)} Mitmachen</button></div>`;
+  $('oljoin').onclick=async()=>{const n=$('olnick').value.trim();if(!/^[\wäöüÄÖÜß .\-]{3,20}$/.test(n))return toast('Spitzname: 3 bis 20 Zeichen, nur Buchstaben, Zahlen, Leerzeichen, Punkt, Strich');if(!$('olok').checked)return toast('Bitte zuerst zustimmen');
+   try{const row={nick:n,wins:0,duels:0,...olStats()};await OL.saveMe(row);olMe=row;toast('Willkommen in der Rangliste!');olDraw()}catch(e){toast(olErr(e))}};return}
+ const tabs=[['rang','cup','Rangliste'],['duel','pad','Duelle']];
+ w.innerHTML=`<div class="ltabs">${tabs.map(([v,ic,n])=>`<button data-olt="${v}" aria-pressed="${olTab===v}">${ico(ic,18)}${n}</button>`).join('')}</div><div id="olb" style="margin-top:16px"><p class="hint">Lädt …</p></div>
+  <div class="olfoot"><span>Du spielst als <b>${esc17(olMe.nick)}</b></span><button class="btn2" id="olinv">Freunde einladen</button><button class="btn2" id="olleave">Austreten</button></div>`;
+ for(const b of w.querySelectorAll('[data-olt]'))b.onclick=()=>{olTab=b.dataset.olt;olDraw()};
+ $('olinv').onclick=async()=>{const url=location.href.split('#')[0],txt='Lern mit mir für die Prüfung in Backstage und fordere mich zum Duell heraus: '+url;try{if(navigator.share)await navigator.share({title:'Backstage',text:txt,url});else{await navigator.clipboard.writeText(txt);toast('Einladungslink kopiert ✓')}}catch(e){}};
+ $('olleave').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Wirklich austreten?';return}try{await OL.leave();olMe=null;toast('Du bist nicht mehr in der Rangliste');olDraw()}catch(er){toast(olErr(er))}};
+ if(olTab==='rang')olRang();else olDuels()}
+async function olRang(){const b=$('olb');b.innerHTML=`<div class="seg olsort" role="group" aria-label="Sortieren">${OLSORT.map(([k,n])=>`<button data-ols="${k}" aria-pressed="${olSort===k}">${n}</button>`).join('')}</div><div id="ollist"><p class="hint">Lädt …</p></div>`;
+ for(const x of b.querySelectorAll('[data-ols]'))x.onclick=()=>{olSort=x.dataset.ols;olRang()};
+ let ps;try{ps=await OL.players(olSort)}catch(e){$('ollist').innerHTML=`<p>${esc17(olErr(e))}</p>`;return}
+ const me=await OL.uid(),lab={xp:'XP',bh_weeks:'Wochen',wins:'Siege',lessons:'Lektionen'}[olSort];
+ $('ollist').innerHTML=ps.length?`<ol class="olrank">${ps.map((p,i)=>`<li class="${p.user_id===me?'me':''}"><span class="olpos ${i<3?'p'+i:''}">${i+1}</span><span class="olav">${avatarSVG(olAv(p.avatar),40)}</span><span class="oln"><b>${esc17(p.nick)}</b><small>Level ${p.lvl|0} · ${(p.lessons|0)} Lektionen · ${(p.wins|0)} Siege</small></span><span class="olv"><b>${(p[olSort]|0).toLocaleString('de-DE')}</b><small>${lab}</small></span>${p.user_id!==me?`<button class="btn2 olch" data-olch="${esc17(p.user_id)}" data-oln="${esc17(p.nick)}" aria-label="${esc17(p.nick)} zum Duell herausfordern">${ico('pad',16)}</button>`:''}</li>`).join('')}</ol>`:'<p class="hint">Noch niemand da. Lade Freunde ein!</p>';
+ for(const x of $('ollist').querySelectorAll('[data-olch]'))x.onclick=()=>olChallenge(x.dataset.olch,x.dataset.oln)}
+function olChallenge(uid,nick){const b=$('olb');const ts=T.filter(t=>!t.x);olTab='duel';
+ for(const x of document.querySelectorAll('[data-olt]'))x.setAttribute('aria-pressed',String(x.dataset.olt==='duel'));
+ b.innerHTML=`<div class="pset"><h2>Duell gegen ${esc17(nick)}</h2><p class="hint" style="margin:0">10 Fragen, 20 Sekunden pro Frage. Ihr bekommt dieselben Fragen. Punkte gibt es für richtige Antworten, und je schneller, desto mehr.</p>
+  <label class="pf"><span>Thema</span><select id="oltp"><option value="all">Gemischt aus allem</option>${ts.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</select></label>
+  <div class="zact"><button class="btn" id="olgo">${ico('play',18)} Duell starten</button><button class="btn2" id="olx">Abbrechen</button></div></div>`;
+ $('olx').onclick=()=>{olTab='rang';olDraw()};
+ $('olgo').onclick=async e=>{e.currentTarget.disabled=true;const tp=$('oltp').value,pool=[];for(const t of (tp==='all'?ts:[getT(tp)]))t.L.forEach((L,i)=>L.Q.forEach((_,j)=>pool.push(t.id+'-'+i+'-'+j)));
+  const qs=shuffle(pool).slice(0,10);try{const d=await OL.newDuel(uid,tp,qs);olPlay(d,nick)}catch(er){toast(olErr(er));e.currentTarget.disabled=false}}}
+const olQ=ref=>{const m=/^([a-z0-9]+)-(\d+)-(\d+)$/.exec(String(ref));if(!m)return null;const t=getT(m[1]),L=t&&t.L[+m[2]];return L&&L.Q[+m[3]]};
+async function olDuels(){const b=$('olb');let r;try{r=await OL.duels()}catch(e){b.innerHTML=`<p>${esc17(olErr(e))}</p>`;return}
+ const me=await OL.uid(),{ds,runs,names}=r;let wins=0,played=0;
+ const rows=ds.map(d=>{const opp=d.a===me?d.b:d.a,mr=runs.find(x=>x.duel_id===d.id&&x.user_id===me),or=runs.find(x=>x.duel_id===d.id&&x.user_id===opp),nm=names[opp]?names[opp].nick:'Unbekannt';
+  let st,cls='';if(!mr){st='Du bist dran';cls='turn'}else if(!or)st='Wartet auf '+nm;else{played++;if(mr.score>or.score){wins++;st='Gewonnen';cls='win'}else if(mr.score<or.score){st='Verloren';cls='lose'}else st='Unentschieden';
+   const k='ol'+d.id;S.olx=S.olx||{};if(!S.olx[k]){S.olx[k]=1;addXP(mr.score>or.score?30:mr.score===or.score?15:5,mr.score>or.score?'Duell gewonnen':'Duell beendet')}}
+  const tp=d.topic==='all'?'Gemischt':(getT(d.topic)||{}).name||'Gemischt';
+  return`<div class="olduel ${cls}"><span class="olav">${avatarSVG(olAv(names[opp]&&names[opp].avatar),40)}</span><span class="oln"><b>${esc17(nm)}</b><small>${esc17(tp)} · ${new Date(d.created_at).toLocaleDateString('de-DE')}</small></span><span class="olst"><b>${st}</b>${mr&&or?`<small>${mr.score} : ${or.score}</small>`:mr?`<small>Deine Punkte: ${mr.score}</small>`:''}</span>${!mr?`<button class="btn olplay" data-olp="${esc17(d.id)}" data-oln="${esc17(nm)}">Spielen</button>`:''}</div>`});
+ b.innerHTML=`<div class="zact" style="margin-bottom:12px"><button class="btn2" id="olnew">${ico('pad',16)} Neues Duell</button><button class="btn2" id="olref">Aktualisieren</button></div>${rows.length?rows.join(''):'<p class="hint">Noch keine Duelle. Fordere jemanden aus der Rangliste heraus.</p>'}`;
+ $('olnew').onclick=()=>{olTab='rang';olDraw();toast('Wähle jemanden aus der Rangliste')};$('olref').onclick=()=>olDuels();
+ for(const x of b.querySelectorAll('[data-olp]'))x.onclick=()=>{const d=ds.find(z=>z.id===x.dataset.olp);if(d)olPlay(d,x.dataset.oln)};
+ if(olMe&&(olMe.wins!==wins||olMe.duels!==played)){olMe.wins=wins;olMe.duels=played;OL.saveMe({...olMe,...olStats()}).catch(()=>{})}}
+let olGame=null;
+function olPlay(d,nick){const qs=(Array.isArray(d.qs)?d.qs:[]).map(olQ).filter(Boolean);if(!qs.length)return toast('Fragen nicht gefunden. Bitte App aktualisieren.');
+ olGame={d,nick,qs:qs.map(q=>({q:q.q,o:shuffle(q.a.map((x,j)=>({x,ok:j===0}))),e:q.e})),n:0,pts:0,ans:[],t0:0,tm:null};olStep()}
+function olStep(){const g=olGame,w=$('olw');if(!w||!g)return;clearInterval(g.tm);
+ if(g.n>=g.qs.length)return olFinish();const q=g.qs[g.n];g.t0=Date.now();
+ w.innerHTML=`<div class="olgame"><div class="olgh"><b>Duell gegen ${esc17(g.nick)}</b><span>Frage ${g.n+1} von ${g.qs.length} · ${g.pts} Punkte</span></div><div class="oltime"><b id="oltb"></b></div>
+  <div class="lcard"><h3>${q.q}</h3></div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-olo="${i}">${o.x}</button>`).join('')}</div></div>`;
+ const tick=()=>{const left=Math.max(0,20-(Date.now()-g.t0)/1000);const tb=$('oltb');if(tb)tb.style.width=left/20*100+'%';if(left<=0)olAns(-1)};g.tm=setInterval(tick,100);tick();
+ for(const b of w.querySelectorAll('[data-olo]'))b.onclick=()=>olAns(+b.dataset.olo)}
+function olAns(i){const g=olGame;if(!g||g.lock)return;g.lock=true;clearInterval(g.tm);const q=g.qs[g.n],ok=i>=0&&q.o[i].ok,left=Math.max(0,20-(Date.now()-g.t0)/1000),p=ok?10+Math.round(left/2):0;g.pts+=p;g.ans.push(ok?1:0);
+ const bs=document.querySelectorAll('[data-olo]');bs.forEach((b,j)=>{b.disabled=true;if(q.o[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('no')});
+ setTimeout(()=>{g.lock=false;g.n++;olStep()},ok?700:1400)}
+async function olFinish(){const g=olGame,w=$('olw');olGame=null;const r=g.ans.filter(Boolean).length;
+ w.innerHTML=`<div class="pset olend"><h2>${ico('cup',22)} ${g.pts} Punkte</h2><p style="margin:0">${r} von ${g.qs.length} richtig. Dein Ergebnis wird gespeichert …</p></div>`;
+ try{await OL.addRun(g.d.id,g.pts,g.ans);addXP(10,'Duell gespielt');w.querySelector('p').textContent=`${r} von ${g.qs.length} richtig. ${esc17(g.nick)} sieht jetzt dein Ergebnis. Sobald beide gespielt haben, steht der Sieger fest.`}catch(e){w.querySelector('p').textContent=olErr(e)}
+ w.insertAdjacentHTML('beforeend',`<button class="btn2" id="olback">Zu den Duellen</button>`);$('olback').onclick=()=>{olTab='duel';olDraw()}}
+MENU[0][1].splice(3,0,['online','cup','Online & Duelle']);
+{const _c=cur21;cur21=function(){return view==='online'?'online':_c()}}
 
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}
