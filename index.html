@@ -904,6 +904,24 @@ section[hidden]{display:none!important}
 @media(max-width:700px){.avprev .avbtns{min-width:0}.avstat small{display:none}}
 @media(max-width:400px){.avb2{grid-template-columns:1fr}.avprev .btn,.avprev .btn2{padding-left:8px;padding-right:8px;font-size:14px}}
 
+/* v28 */
+.gap28{display:inline-block;min-width:60px;border-bottom:2px solid var(--lila2,#a78bfa);color:transparent}
+.hplay{display:grid;place-items:center;width:84px;height:84px;margin:4px auto 6px;border-radius:50%;border:0;background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff;box-shadow:0 8px 24px rgba(124,58,237,.45);cursor:pointer;transition:transform .15s}
+.hplay.on{animation:hp28 1.1s ease}
+@keyframes hp28{0%{box-shadow:0 0 0 0 rgba(192,38,211,.6)}100%{box-shadow:0 0 0 26px rgba(192,38,211,0)}}
+.hzsvg{display:block;width:100%;height:auto;border-radius:14px;margin:6px 0 4px;touch-action:manipulation}
+.hzsvg .hzt{cursor:pointer}
+.hzl{margin:8px 0 0;padding-left:18px}.hzl li{margin:3px 0}.hzl li.y{color:var(--ok,#16a34a)}.hzl li.n{color:var(--bad,#dc2626)}.hzl li.f{color:var(--mute)}
+.pmem .mc{display:grid;place-items:center;padding:4px;font-size:12px;line-height:1.2}
+.pmem .mc svg{width:100%;height:auto;max-width:90px}
+.est{display:grid;gap:8px;margin:10px 0}
+.est output{font:800 28px Archivo,Inter,sans-serif;text-align:center;color:var(--lila2,#a78bfa)}
+.est input[type=range]{width:100%;accent-color:#7c3aed;height:34px}
+.estl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.msnd{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
+.msnd span{font-size:18px}
+.qpic svg{max-width:100%}
+
 </style>
 </head>
 <body>
@@ -2717,7 +2735,7 @@ function homeOld(){
  <p>${tot} Lektionen mit ${nq} Quizfragen. Lies eine Lektion, bestehe das Quiz und schalte mit jedem Level neue Minispiele frei.</p>
  <div class="chips"><span class="chip">${ico('star',16)}<b>Level ${l}</b>${lname(l)}</span><span class="chip"><b>${S.xp}</b>XP</span><span class="chip">${ico('check',16)}<b>${done}/${tot}</b>bestanden</span>${S.streak?`<span class="chip">${ico('flame',16)}<b>${S.streak}</b>${S.streak===1?'Tag':'Tage'} in Folge</span>`:''}</div>
  </div>
- ${nx?`<button class="cont" id="cont"><span class="lbl">${S.xp?'Weiterlernen':'Hier anfangen'}</span><div class="hd"><div class="ic" style="background:${nx.t.col}">${ico(nx.t.ic,28)}</div><div><small>${nx.t.name} · Lektion ${nx.i+1} von ${nx.t.L.length}</small><h3>${nx.t.L[nx.i].t}</h3></div></div><div class="bar"><b style="width:${topicDone(nx.t)/nx.t.L.length*100}%"></b></div><div class="go"><span>${cardsOf(nx.t,nx.i).length} Karten · ${nx.t.L[nx.i].Q.length} Fragen · bis zu ${20+nx.t.L[nx.i].Q.length*10+50} XP</span><span class="cta" style="padding:10px 18px;min-height:0">${ico('play',18)}Los</span></div></button>`:`<button class="cont" data-go="games"><span class="lbl">Alles bestanden</span><h3>Stark! Ab zu den Minispielen.</h3></button>`}
+ ${nx?`<button class="cont" id="cont"><span class="lbl">${S.xp?'Weiterlernen':'Hier anfangen'}</span><div class="hd"><div class="ic" style="background:${nx.t.col}">${ico(nx.t.ic,28)}</div><div><small>${nx.t.name} · Lektion ${nx.i+1} von ${nx.t.L.length}</small><h3>${nx.t.L[nx.i].t}</h3></div></div><div class="bar"><b style="width:${topicDone(nx.t)/nx.t.L.length*100}%"></b></div><div class="go"><span>${cardsOf(nx.t,nx.i).length} Karten · ${lessonQs(nx.t,nx.i).length} Fragen · bis zu ${20+lessonQs(nx.t,nx.i).length*10+50} XP</span><span class="cta" style="padding:10px 18px;min-height:0">${ico('play',18)}Los</span></div></button>`:`<button class="cont" data-go="games"><span class="lbl">Alles bestanden</span><h3>Stark! Ab zu den Minispielen.</h3></button>`}
  </div></div>
  <section><div class="wrap"><div class="sh2"><div><h2>Lernfelder</h2><p>${homeTab==='exam'?'Alles, was in der IHK-Abschlussprüfung drankommt.':'Show-Software und Spezialwissen über den Prüfungsstoff hinaus.'}</p></div>
  <div class="seg" role="group" aria-label="Lernfelder filtern"><button data-tab="exam" aria-pressed="${homeTab==='exam'}">Prüfungsstoff<span>${ex.length}</span></button><button data-tab="extra" aria-pressed="${homeTab==='extra'}">Extras<span>${xt.length}</span></button></div></div>
@@ -2731,7 +2749,7 @@ function phead(t,title,sub){return`<div class="ph" style="background:${t?t.col:'
 const getT=id=>T.find(t=>t.id===id);
 function topic(){curLF=0;const t=getT(ctx.t),n=t.L.length,d=topicDone(t),ni=nextIn(t);
  const step=(l,i)=>{const k=key(t.id,i),b=S.best[k],ok=passed(k),now=i===ni;
-  return`<button class="pstep ${ok?'done':''} ${now?'now':''} ${b>=1?'perf':''} ${i===n-1||i===base-1?'last':''}" data-les="${i}"><span class="node">${ok?ico('check',30):now?ico('play',28):i+1}</span><span class="plab"><span class="row2"><b>${l.t}</b>${now?'<span class="pill gold">Als Nächstes</span>':b!=null?`<span class="pill ${b>=1?'gold':''}">${Math.round(b*100)} %</span>`:''}</span><small>Lektion ${i+1} · ${cardsOf(t,i).length} Karten · ${l.Q.length} Fragen</small></span></button>`};
+  return`<button class="pstep ${ok?'done':''} ${now?'now':''} ${b>=1?'perf':''} ${i===n-1||i===base-1?'last':''}" data-les="${i}"><span class="node">${ok?ico('check',30):now?ico('play',28):i+1}</span><span class="plab"><span class="row2"><b>${l.t}</b>${now?'<span class="pill gold">Als Nächstes</span>':b!=null?`<span class="pill ${b>=1?'gold':''}">${Math.round(b*100)} %</span>`:''}</span><small>Lektion ${i+1} · ${cardsOf(t,i).length} Karten · ${lessonQs(t,i).length} Fragen</small></span></button>`};
  const base=Math.min(t.base||n,n);
  app.innerHTML=phead(t,t.name,t.sub)+`<section style="--tc:${t.col}"><div class="wrap"><div class="path">
  <div class="tsum"><div class="m"><b>${d===n?'Lernfeld abgeschlossen!':d+' von '+n+' Lektionen bestanden'}</b><div class="bar"><b style="width:${d/n*100}%"></b></div></div>${ni>=0?`<button class="btn" id="tgo">${d?'Weiter':'Starten'}: Lektion ${ni+1}</button>`:''}</div>
@@ -3158,7 +3176,7 @@ function learn(){const tabs=[['lf','Lernfelder','route'],['les','Themen','book']
  const vis=T.filter(t=>t.L.some((_,i)=>inLJ(t,i)));const nx=nextUp();
  const tileL=t=>{const ids=t.L.map((_,i)=>i).filter(i=>inLJ(t,i));const d=ids.filter(i=>passed(key(t.id,i))).length,n=ids.length;return`<button class="tile ${d===n?'full':''}" data-${learnTab==='sheet'?'sheet':'topic'}="${t.id}" style="--tc:${t.col}"><div class="ic" style="background:${t.col}">${ico(t.ic,28)}</div><h3>${t.name}</h3><p>${learnTab==='sheet'?'Formeln, Merksätze und Prüfungsfakten':t.sub}</p><div class="prog"><div class="bar"><b style="width:${n?d/n*100:0}%"></b></div>${learnTab==='sheet'?n+' Lernzettel':d+' von '+n+' Lektionen'}</div></button>`};
  let body='';
- if(learnTab==='les')body=`${nx?`<button class="cont" id="cont" style="box-shadow:none;border:2px solid var(--line);margin-bottom:22px"><span class="lbl">Weiterlernen</span><div class="hd"><div class="ic" style="background:${nx.t.col}">${ico(nx.t.ic,28)}</div><div><small>${nx.t.name} · Lektion ${nx.i+1} von ${nx.t.L.length}${ljL(nx.t,nx.i)?' · '+ljL(nx.t,nx.i)+'. Lehrjahr':''}</small><h3>${nx.t.L[nx.i].t}</h3></div></div><div class="go"><span>${cardsOf(nx.t,nx.i).length} Karten · ${nx.t.L[nx.i].Q.length} Fragen</span><span class="cta" style="padding:10px 18px;min-height:0">${ico('play',18)}Los</span></div></button>`:''}<div class="tiles">${vis.map(tileL).join('')}</div>`;
+ if(learnTab==='les')body=`${nx?`<button class="cont" id="cont" style="box-shadow:none;border:2px solid var(--line);margin-bottom:22px"><span class="lbl">Weiterlernen</span><div class="hd"><div class="ic" style="background:${nx.t.col}">${ico(nx.t.ic,28)}</div><div><small>${nx.t.name} · Lektion ${nx.i+1} von ${nx.t.L.length}${ljL(nx.t,nx.i)?' · '+ljL(nx.t,nx.i)+'. Lehrjahr':''}</small><h3>${nx.t.L[nx.i].t}</h3></div></div><div class="go"><span>${cardsOf(nx.t,nx.i).length} Karten · ${lessonQs(nx.t,nx.i).length} Fragen</span><span class="cta" style="padding:10px 18px;min-height:0">${ico('play',18)}Los</span></div></button>`:''}<div class="tiles">${vis.map(tileL).join('')}</div>`;
  if(learnTab==='lf')body=`<p class="hint" style="margin-top:0">Sortiert wie der Rahmenlehrplan der Berufsschule (KMK): 11 Lernfelder über drei Ausbildungsjahre. Tippe ein Lernfeld an, um seine Lektionen zu sehen.</p>${lfList()}`;
  if(learnTab==='sheet')body=`<p class="hint" style="margin-top:0">Lernzettel fassen jede Lektion kurz zusammen: Formeln, Praxistipps und die wichtigsten Prüfungsfakten. Ideal zum Wiederholen kurz vor der Prüfung.</p><div class="tiles">${vis.map(tileL).join('')}</div>`;
  if(learnTab==='quiz')body=`<p class="hint" style="margin-top:0">10 zufällige Fragen aus dem gewählten Lehrjahr. Falsche Antworten landen im Fehlertraining.</p><div class="tiles"><button class="tile" data-qz="all" style="--tc:var(--lila)"><div class="ic" style="background:var(--lila)">${ico('star',28)}</div><h3>Gemischt</h3><p>Alle Lernfelder</p></button>${vis.map(t=>`<button class="tile" data-qz="${t.id}" style="--tc:${t.col}"><div class="ic" style="background:${t.col}">${ico(t.ic,28)}</div><h3>${t.name}</h3><p>10 Fragen</p></button>`).join('')}</div>`;
@@ -4271,7 +4289,7 @@ function lfv(){const f=LF.find(x=>x.n===ctx.lf);curLF=f.n;const it=f.L.map(k=>{c
  app.innerHTML=phead(null,'Lernfeld '+f.n+': '+f.t,f.lj+'. Ausbildungsjahr · '+f.h+' Stunden Berufsschule')+`<section><div class="wrap"><div class="path">
  <div class="lcard" style="margin-bottom:16px"><b>Darum geht es laut Rahmenlehrplan:</b> ${f.d}</div>
  <div class="tsum"><div class="m"><b>${d===it.length?'Lernfeld abgeschlossen!':d+' von '+it.length+' Lektionen bestanden'}</b><div class="bar"><b style="width:${d/it.length*100}%"></b></div></div>${ni>=0?`<button class="btn" id="tgo">${d?'Weiter':'Starten'}</button>`:''}</div>
- ${it.map((x,j)=>{const b=S.best[x.k],ok=passed(x.k),now=j===ni;return`<button class="pstep ${ok?'done':''} ${now?'now':''} ${j===it.length-1?'last':''}" data-lk="${x.k}" style="--tc:${x.t.col}"><span class="node">${ok?ico('check',30):now?ico('play',28):j+1}</span><span class="plab"><span class="row2"><b>${x.L.t}</b>${now?'<span class="pill gold">Als Nächstes</span>':b!=null?`<span class="pill">${Math.round(b*100)} %</span>`:''}</span><small>${x.t.name} · ${cardsOf(x.t,x.i).length} Karten · ${x.L.Q.length} Fragen</small></span></button>`}).join('')}
+ ${it.map((x,j)=>{const b=S.best[x.k],ok=passed(x.k),now=j===ni;return`<button class="pstep ${ok?'done':''} ${now?'now':''} ${j===it.length-1?'last':''}" data-lk="${x.k}" style="--tc:${x.t.col}"><span class="node">${ok?ico('check',30):now?ico('play',28):j+1}</span><span class="plab"><span class="row2"><b>${x.L.t}</b>${now?'<span class="pill gold">Als Nächstes</span>':b!=null?`<span class="pill">${Math.round(b*100)} %</span>`:''}</span><small>${x.t.name} · ${cardsOf(x.t,x.i).length} Karten · ${lessonQs(x.t,x.i).length} Fragen</small></span></button>`}).join('')}
  </div></div></section>`;
  for(const b of app.querySelectorAll('[data-lk]'))b.onclick=()=>{const m=b.dataset.lk.match(/^(.+)-(\d+)$/);go('lesson',{t:m[1],i:+m[2],p:0,lf:f.n})};
  const g=$('tgo');if(g)g.onclick=()=>{const x=it[ni];go('lesson',{t:x.t.id,i:x.i,p:0,lf:f.n})}}
@@ -8391,6 +8409,199 @@ const avMood27=m=>Object.assign(av27Of(null),m==='top'?{eyes:'sterne',mouth:'jub
 {const _q27=quiz;quiz=function(){_q27();const fb=$('fb');if(!fb||!window.MutationObserver)return;new MutationObserver(()=>{const b=fb.querySelector('.expl>b');if(!b||fb.querySelector('.avq'))return;b.insertAdjacentHTML('beforebegin',`<span class="avq">${avatarSVG(avMood27(b.classList.contains('y')?'y':'n'),34)}</span>`)}).observe(fb,{childList:true})}}
 
 }
+/* ===== v28: Quiz-Fixes ===== */
+DIFF.l[1]='2 Antwortmöglichkeiten · bestanden ab 8 von 10 richtigen';DIFF.m[1]='4 Antwortmöglichkeiten · bestanden ab 8 von 10 richtigen';DIFF.s[1]='4 Antwortmöglichkeiten, 20 Sekunden pro Frage · +15 Bonus-XP';
+/* Leicht zählt jetzt auch fürs Bestehen */
+{const _f28=finish;finish=function(){if(ctx&&ctx.d==='l'){ctx.d='m';ctx._easy=1}try{_f28()}catch(e){console.error(e);const t=getT(ctx.t);go('result',{t:t.id,i:ctx.i,r:ctx.right,n:ctx.qs.length,xp:0,sc:ctx.right/ctx.qs.length,d:'m'})}}}
+/* Ähnliche Fragen erkennen */
+const TOK28=s=>new Set(String(s).toLowerCase().replace(/<[^>]+>/g,' ').split(/[^a-zäöüß0-9]+/).filter(w=>w.length>3&&!['eine','einer','einem','einen','welche','welcher','welches','wird','werden','durch','beim','oder','nicht','sind','dass','wofür','warum','wann','kann','muss','dein','deine'].includes(w)));
+const SIM28=(a,b)=>{let n=0;for(const w of a)if(b.has(w))n++;return n/Math.max(1,Math.min(a.size,b.size))};
+const KCQ28=(t,i)=>{const L=t.L[i];return L.Q.length>2?[L.Q[L.Q.length-1],...(L.Q.length>3?[L.Q[L.Q.length-2]]:[])]:[]};
+{const _lq=lessonQs;lessonQs=function(t,i){const k=t.id+'-'+i;if(!lessonQs._c)lessonQs._c={};if(lessonQs._c[k])return lessonQs._c[k];
+ const L=t.L[i],kc=new Set(KCQ28(t,i));const base=[];const seen=[];const add=(q,ref)=>{if(base.length>=10)return;const tk=TOK28(q.q+' '+q.a[0]),ta=TOK28(q.a[0]);
+  for(const s of seen){if(!q.pic&&(SIM28(tk,s.tk)>=.7||(ta.size>1&&SIM28(ta,s.ta)>=.8&&!s.pic)))return}seen.push({tk,ta,pic:q.pic});base.push({...q,ref})};
+ const all=_lq(t,i);/* eigene Fragen außer Kurz-Check zuerst, dann der Rest */
+ L.Q.forEach((q,j)=>{if(!kc.has(q))add(q,k+'-'+j)});
+ for(const q of all){if(/^.+-\d+-\d+$/.test(q.ref)&&!/-x/.test(q.ref))continue;add(q,q.ref)}
+ /* Auffüllen: notfalls Kurz-Check-Fragen */
+ if(base.length<8)L.Q.forEach((q,j)=>{if(kc.has(q))add(q,k+'-'+j)});
+ /* mehr Begriffsfragen, falls noch Platz */
+ if(base.length<10){const tm=lesTerms(t,i);for(const[j,[x,y]]of tm.entries()){if(base.length>=10)break;const oth=shuffle(tm.filter((_,z)=>z!==j)).slice(0,3);if(oth.length<3)break;
+  add({q:`Welcher Begriff ist gemeint? <i>„${esc17(y)}“</i>`,a:[x,...oth.map(o=>o[0])],e:`${x}: ${y}.`},k+'-xt'+(j+50));add({q:`Was passt zu <b>${esc17(x)}</b>?`,a:[y,...oth.map(o=>o[1])],e:`${x}: ${y}.`},k+'-xt'+(j+80))}}
+ if(base.length<10){const cz=cloze28(t,i);for(const q of cz){if(base.length>=10)break;add(q,k+'-xz'+cz.indexOf(q))}}
+ if(base.length<10){const cm=CALCMAP.filter(([re])=>re.test(L.t)).map(x=>x[1]);for(const n of cm){const g=CALC.find(c=>c.n===n);if(!g)continue;for(let z=0;z<4&&base.length<10;z++){const q=calcMC(g);if(q)add(q,k+'-xc'+(z+5))}}}
+ return lessonQs._c[k]=base}}
+/* Quiz-Fragen zufällig mischen, aber je Durchgang stabil */
+/* Lektionsliste: echte Fragenanzahl */
+/* Fakten-Karte: alles, was im Quiz gefragt wird, muss vorher in der Lektion stehen */
+{const _c28=cardsOf;cardsOf=function(t,i){const out=_c28(t,i);if(out._v28)return out;out._v28=1;
+ const txt=stripT(out.map(p=>(p.h||'')+' '+(p.b||'')+' '+(p.tip||'')+' '+(p.merke||'')+' '+(p.facts?p.facts.map(q=>q.a[0]+' '+q.e).join(' '):'')).join(' '));
+ const miss=lessonQs(t,i).filter(q=>!q.pic&&!/-x[tc]\d+$/.test(q.ref)).filter(q=>{const w=stripT(q.a[0]).split(/[^a-zäöüß0-9,.%²³°ω]+/).filter(x=>x.length>2&&!STW.has(x));if(!w.length)return false;return w.filter(x=>txt.includes(x)).length/w.length<.6});
+ if(miss.length){let fc=out.find(p=>p.facts);if(fc){for(const q of miss)if(!fc.facts.includes(q))fc.facts.push(q)}else{const sumI=out.findIndex(p=>p.sum);const card={h:'Das solltest du außerdem wissen',facts:miss};if(sumI>=0)out.splice(sumI,0,card);else out.push(card)}}
+ return out}}
+
+function cloze28(t,i){const L=t.L[i],cs=[...L.p,...(EXT[t.id+'-'+i]||[])];const bold=new Set();const sents=[];
+ for(const c of cs){const b=String(c.b||'').replace(/<\/?(li|p|ul|ol|br)[^>]*>/g,'. ');for(const m of b.matchAll(/<b>([^<]{3,30})<\/b>/g))bold.add(m[1].trim());
+  for(const x of b.split(/(?<=[.!?:])\s+/)){const pl=x.replace(/<(?!\/?b>)[^>]+>/g,'').trim();const mm=pl.match(/<b>([^<]{3,30})<\/b>/);if(!mm)continue;const txt=pl.replace(/<\/?b>/g,'');if(txt.length<35||txt.length>190)continue;sents.push([mm[1].trim(),pl])}}
+ const B=[...bold];const out=[];const used=new Set();
+ for(const[w,pl]of shuffle(sents)){if(used.has(w.toLowerCase()))continue;const wl=w.toLowerCase();const oth=shuffle(B.filter(x=>{const xl=x.toLowerCase();return xl!==wl&&!xl.includes(wl)&&!wl.includes(xl)&&/\d/.test(x)===/\d/.test(w)})).slice(0,3);if(oth.length<3)break;used.add(w.toLowerCase());
+  const q=pl.replace('<b>'+w+'</b>','<b class="gap28">_____</b>').replace(/<\/?b>(?!_)/g,'').replace(/<b class="gap28">_____/,'<b class="gap28">_____</b>');
+  out.push({q:'Welches Wort fehlt? <i>„'+q.replace(/\.\.$/,'.').replace(/<b class="gap28">_____<\/b><\/b>/,'<b class="gap28">_____</b>')+'“</i>',a:[w,...oth],e:pl.replace(/<\/?b>/g,'')})}
+ return out}
+
+/* ===== v28: Schilder, Schaltzeichen, Scheinwerfer, Mikrofone ===== */
+{const S8=(inner)=>`<g transform="translate(18 3) scale(.84)">${inner}</g>`;
+ const VB=i=>`<circle cx="50" cy="50" r="43" fill="#fff" stroke="#d32f2f" stroke-width="9"/>${i}<path d="M20 20 L80 80" stroke="#d32f2f" stroke-width="9"/>`;
+ const GB=i=>`<circle cx="50" cy="50" r="46" fill="#1565c0"/>${i}`;
+ const WN=i=>`<path d="M50 7 L95 89 H5Z" fill="#fbc02d" stroke="#111" stroke-width="6" stroke-linejoin="round"/>${i}`;
+ const RT=i=>`<rect x="2" y="10" width="96" height="80" rx="7" fill="#2e7d32"/>${i}`;
+ const BR=i=>`<rect x="2" y="10" width="96" height="80" rx="7" fill="#c62828"/>${i}`;
+ const per=(x,y,s,c,run)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}" stroke="${c}"><circle cx="0" cy="-22" r="6" stroke="none"/><path d="M-2 -14 L2 4 ${run?'L12 18 M2 4 L-8 20 M-1 -10 L-12 -2 M0 -10 L12 -6':'L6 22 M2 4 L-4 22 M-1 -10 L-10 4 M0 -10 L10 4'}" stroke-width="5.5" stroke-linecap="round" fill="none"/></g>`;
+ const N={
+ v_rauch:['Rauchen verboten','Verbotszeichen: rund, rot umrandet, mit Querbalken.',VB(`<rect x="22" y="48" width="46" height="9" fill="#111"/><rect x="68" y="48" width="9" height="9" fill="#e65100"/><path d="M73 42 Q68 34 74 28 Q80 22 74 16" stroke="#111" stroke-width="3" fill="none"/>`)],
+ v_feuer:['Keine offene Flamme','Feuer, offenes Licht und Rauchen verboten.',VB(`<path d="M50 20 C66 38 66 54 60 66 C57 58 54 55 52 50 C50 58 43 60 43 70 C34 58 37 40 50 20Z" fill="#111"/><rect x="38" y="72" width="24" height="6" fill="#111"/>`)],
+ v_zutritt:['Zutritt für Unbefugte verboten','Nur befugte Personen dürfen den Bereich betreten.',VB(per(50,58,1.1,'#111'))],
+ v_wasser:['Mit Wasser löschen verboten','Z. B. bei Elektroanlagen oder Metallbränden.',VB(`<path d="M30 30 H52 V40 H44 V46 H38 V40 H30Z" fill="#111"/><path d="M41 52 Q35 62 41 66 Q47 62 41 52Z M56 60 Q50 70 56 74 Q62 70 56 60Z" fill="#111"/>`)],
+ g_helm:['Kopfschutz benutzen','Gebotszeichen: rund und blau.',GB(`<path d="M24 62 Q24 30 50 30 Q76 30 76 62Z" fill="#fff"/><rect x="18" y="60" width="64" height="8" rx="4" fill="#fff"/><path d="M50 30 V60" stroke="#1565c0" stroke-width="4"/>`)],
+ g_gehoer:['Gehörschutz benutzen','Pflicht in Lärmbereichen ab 85 dB(A).',GB(`<circle cx="50" cy="52" r="15" fill="#fff"/><path d="M28 56 Q26 22 50 22 Q74 22 72 56" stroke="#fff" stroke-width="5" fill="none"/><rect x="18" y="46" width="14" height="22" rx="6" fill="#fff"/><rect x="68" y="46" width="14" height="22" rx="6" fill="#fff"/>`)],
+ g_schuh:['Fußschutz benutzen','Sicherheitsschuhe mit Zehenschutzkappe.',GB(`<path d="M34 24 H54 V54 Q76 56 80 66 V74 H26 V60Z" fill="#fff"/><path d="M26 74 H80" stroke="#1565c0" stroke-width="3"/>`)],
+ g_hand:['Handschutz benutzen','Handschuhe tragen, z. B. beim Rigging.',GB(`<path d="M36 78 V46 Q36 40 40 40 V26 Q40 22 44 22 Q48 22 48 26 V40 V22 Q48 18 52 18 Q56 18 56 22 V40 V26 Q56 22 60 22 Q64 22 64 26 V44 L70 38 Q74 34 77 38 L66 62 Q62 72 60 78Z" fill="#fff"/>`)],
+ g_auge:['Augenschutz benutzen','Schutzbrille tragen, z. B. beim Bohren.',GB(`<rect x="20" y="40" width="26" height="20" rx="8" fill="#fff"/><rect x="54" y="40" width="26" height="20" rx="8" fill="#fff"/><path d="M46 48 H54 M14 46 H20 M80 46 H86" stroke="#fff" stroke-width="4"/>`)],
+ g_gurt:['Auffanggurt benutzen','PSA gegen Absturz bei Arbeiten in der Höhe.',GB(per(50,58,1.05,'#fff')+`<path d="M40 40 L60 66 M60 40 L40 66 M50 30 V20" stroke="#fff" stroke-width="3" fill="none"/>`)],
+ w_strom:['Warnung vor elektrischer Spannung','Warnzeichen: gelbes Dreieck mit schwarzem Rand.',WN(`<path d="M55 34 L40 62 H51 L45 82 L63 54 H52 L58 34Z" fill="#111"/>`)],
+ w_last:['Warnung vor schwebender Last','Nie unter schwebenden Lasten aufhalten.',WN(`<path d="M50 30 V44" stroke="#111" stroke-width="4"/><path d="M44 44 Q44 52 50 52 Q56 52 56 46" stroke="#111" stroke-width="4" fill="none"/><path d="M50 52 L36 64 M50 52 L64 64" stroke="#111" stroke-width="3"/><rect x="32" y="64" width="36" height="16" fill="#111"/>`)],
+ w_laser:['Warnung vor Laserstrahl','Laser der Klasse 3B und 4 sind gefährlich für Augen.',WN(`<circle cx="38" cy="64" r="6" fill="#111"/>${[0,1,2,3,4,5,6,7].map(k=>`<path d="M${38+Math.cos(k*.785)*9} ${64+Math.sin(k*.785)*9} L${38+Math.cos(k*.785)*15} ${64+Math.sin(k*.785)*15}" stroke="#111" stroke-width="2.6"/>`).join('')}<path d="M44 64 H80" stroke="#111" stroke-width="3.5"/>`)],
+ w_stolper:['Warnung vor Hindernissen am Boden','Stolpergefahr, z. B. durch Kabel.',WN(per(48,64,.85,'#111',1)+`<rect x="56" y="76" width="22" height="6" fill="#111"/>`)],
+ w_absturz:['Warnung vor Absturzgefahr','Kanten, Bühnenränder, Orchestergraben.',WN(`<path d="M18 80 H48 V60 H82" stroke="#111" stroke-width="4" fill="none"/>`+`<g transform="rotate(35 62 58)">${per(62,58,.75,'#111')}</g>`)],
+ w_allg:['Allgemeines Warnzeichen','Achtung, Gefahrstelle.',WN(`<rect x="45" y="34" width="10" height="30" rx="3" fill="#111"/><circle cx="50" cy="74" r="6" fill="#111"/>`)],
+ r_notaus:['Notausgang','Rettungszeichen: grün und rechteckig.',RT(`<rect x="62" y="22" width="26" height="56" fill="#fff"/><rect x="66" y="26" width="18" height="52" fill="#2e7d32"/>${per(44,56,1.05,'#fff',1)}`)],
+ r_hilfe:['Erste Hilfe','Hier gibt es Erste-Hilfe-Material.',RT(`<rect x="38" y="24" width="24" height="52" fill="#fff"/><rect x="24" y="38" width="52" height="24" fill="#fff"/>`)],
+ r_sammel:['Sammelstelle','Treffpunkt bei einer Räumung.',RT(`${[[32,40],[68,40],[32,66],[68,66]].map(([x,y])=>`<circle cx="${x}" cy="${y-6}" r="4" fill="#fff"/><rect x="${x-3}" y="${y-2}" width="6" height="10" rx="2" fill="#fff"/>`).join('')}<path d="M14 50 H26 M86 50 H74 M50 18 V30 M50 82 V72" stroke="#fff" stroke-width="3"/>`)],
+ b_loescher:['Feuerlöscher','Brandschutzzeichen: rot und rechteckig.',BR(`<rect x="40" y="32" width="20" height="44" rx="6" fill="#fff"/><path d="M46 32 V24 H60 L68 30" stroke="#fff" stroke-width="4" fill="none"/><path d="M68 30 Q74 42 70 54" stroke="#fff" stroke-width="3" fill="none"/>`)],
+ b_melder:['Brandmelder (manuell)','Druckknopfmelder: Alarm auslösen.',BR(`<rect x="26" y="24" width="48" height="52" rx="4" fill="none" stroke="#fff" stroke-width="4"/><circle cx="50" cy="50" r="10" fill="#fff"/><path d="M60 60 L80 82" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`)]
+ };
+ for(const k in N)PIC[k]=[N[k][0],N[k][1],S8(N[k][2])];
+ /* Schaltzeichen */
+ const W='stroke="#e5e7eb" stroke-width="3" fill="none"';
+ const SZ={
+ sz_r:['Widerstand','Schaltzeichen: Rechteck in der Leitung.',`<path d="M10 45 H38 M82 45 H110" ${W}/><rect x="38" y="35" width="44" height="20" ${W}/>`],
+ sz_lampe:['Lampe / Leuchtmittel','Kreis mit Kreuz.',`<path d="M10 45 H44 M76 45 H110" ${W}/><circle cx="60" cy="45" r="16" ${W}/><path d="M49 34 L71 56 M71 34 L49 56" ${W}/>`],
+ sz_schalter:['Schalter','Unterbrochene Leitung mit schrägem Kontakt.',`<path d="M10 52 H46 M74 52 H110" ${W}/><path d="M46 52 L72 34" ${W}/><circle cx="46" cy="52" r="3" fill="#e5e7eb"/>`],
+ sz_sich:['Sicherung','Rechteck mit durchgehender Linie.',`<path d="M10 45 H110" ${W}/><rect x="40" y="37" width="40" height="16" ${W}/>`],
+ sz_erde:['Erde / Schutzleiter','Linie mit drei kürzer werdenden Strichen.',`<path d="M60 10 V46 M38 46 H82 M45 56 H75 M52 66 H68" ${W}/>`],
+ sz_quelle:['Spannungsquelle (Batterie)','Lange und kurze Platte: Plus und Minus.',`<path d="M10 45 H54 M66 45 H110 M54 25 V65" ${W}/><path d="M66 33 V57" stroke="#e5e7eb" stroke-width="6"/><text x="44" y="22" fill="#e5e7eb" font-size="12" font-weight="700">+</text>`],
+ sz_kond:['Kondensator','Zwei parallele Platten.',`<path d="M10 45 H54 M66 45 H110 M54 25 V65 M66 25 V65" ${W}/>`],
+ sz_diode:['Diode','Dreieck mit Strich: Strom nur in eine Richtung.',`<path d="M10 45 H110 M70 30 V60" ${W}/><path d="M48 30 L70 45 L48 60Z" fill="#e5e7eb"/>`],
+ sz_motor:['Motor','Kreis mit M.',`<path d="M10 45 H44 M76 45 H110" ${W}/><circle cx="60" cy="45" r="16" ${W}/><text x="60" y="51" text-anchor="middle" fill="#e5e7eb" font-size="17" font-weight="800">M</text>`]};
+ for(const k in SZ)PIC[k]=SZ[k];
+ /* Scheinwerfer (Seitenansicht) */
+ const B='#3f3f46',C='#18181b',Y='#fde68a';
+ const SW={
+ fx_par:['PAR-Scheinwerfer','Röhrenförmig, festes Licht, einfach und robust.',`<path d="M48 16 L48 74" stroke="${B}" stroke-width="4"/><path d="M30 22 L82 30 L82 60 L30 68Z" fill="${C}" stroke="${B}" stroke-width="2"/><path d="M82 30 L112 18 V72 L82 60Z" fill="${Y}" opacity=".35"/><path d="M40 80 H56" stroke="${B}" stroke-width="5"/>`],
+ fx_fresnel:['Stufenlinse (Fresnel)','Weiches Licht mit Stufenlinse, Torblende vorn.',`<rect x="30" y="24" width="50" height="42" rx="6" fill="${C}" stroke="${B}" stroke-width="2"/>${[0,1,2,3].map(k=>`<path d="M${80+k*0} ${30+k*8} q6 4 0 8" stroke="#a1a1aa" stroke-width="2" fill="none"/>`).join('')}<path d="M80 24 L96 14 M80 66 L96 76" stroke="${B}" stroke-width="4"/><path d="M80 30 L116 20 V70 L80 60Z" fill="${Y}" opacity=".25"/><path d="M50 66 L50 80" stroke="${B}" stroke-width="4"/>`],
+ fx_profil:['Profilscheinwerfer','Lange Bauform, scharfe Kanten, Gobos und Blendenschieber.',`<rect x="14" y="32" width="26" height="26" rx="4" fill="${C}" stroke="${B}" stroke-width="2"/><path d="M40 36 L92 32 V58 L40 54Z" fill="${C}" stroke="${B}" stroke-width="2"/><path d="M56 30 V24 M66 30 V24 M62 58 V64" stroke="#a1a1aa" stroke-width="3"/><path d="M92 34 L118 28 V62 L92 56Z" fill="${Y}" opacity=".35"/>`],
+ fx_mh:['Moving Head','Kopf dreht sich (Pan/Tilt), Bügel auf Base.',`<rect x="36" y="66" width="48" height="16" rx="4" fill="${C}" stroke="${B}" stroke-width="2"/><path d="M42 66 V34 M78 66 V34" stroke="${B}" stroke-width="7"/><circle cx="60" cy="38" r="17" fill="${C}" stroke="${B}" stroke-width="2"/><circle cx="60" cy="38" r="9" fill="${Y}" opacity=".6"/><path d="M68 30 L104 4 L118 18 L76 44Z" fill="${Y}" opacity=".2"/>`],
+ fx_fluter:['Fluter','Breites, gleichmäßiges Licht für Flächen.',`<path d="M30 24 H74 L82 66 H22Z" fill="${C}" stroke="${B}" stroke-width="2"/><path d="M82 66 L118 84 L118 6 L74 24Z" fill="${Y}" opacity=".18"/><path d="M52 66 V80" stroke="${B}" stroke-width="4"/>`],
+ fx_blinder:['Blinder','Mehrere PAR-Lampen, blendet das Publikum kurz an.',`<rect x="22" y="22" width="76" height="46" rx="6" fill="${C}" stroke="${B}" stroke-width="2"/>${[[42,36],[78,36],[42,56],[78,56]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${Y}" opacity=".85"/>`).join('')}`]};
+ for(const k in SW)PIC[k]=SW[k];
+ /* Richtcharakteristik */
+ const pol=(f,lbl)=>{let d='';for(let a=0;a<=360;a+=6){const r=Math.max(0,f(a*Math.PI/180))*30;const x=60+r*Math.sin(a*Math.PI/180),y=46-r*Math.cos(a*Math.PI/180);d+=(a?' L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return`<circle cx="60" cy="46" r="30" stroke="#52525b" stroke-width="1" fill="none"/><circle cx="60" cy="46" r="15" stroke="#3f3f46" stroke-width="1" fill="none"/><path d="M60 12 V80 M26 46 H94" stroke="#3f3f46" stroke-width="1"/><path d="${d}Z" fill="#a78bfa" fill-opacity=".35" stroke="#c4b5fd" stroke-width="2.4"/><path d="M60 4 l-4 7 h8z" fill="#fde047"/><text x="66" y="11" fill="#a1a1aa" font-size="8">vorne</text>`};
+ const PO={
+ po_kugel:['Kugel','Nimmt aus allen Richtungen gleich auf.',pol(()=>1)],
+ po_niere:['Niere','Vorne laut, hinten fast taub. Typisch für Gesangsmikros.',pol(a=>.5+.5*Math.cos(a))],
+ po_super:['Superniere','Enger als Niere, kleine Keule hinten.',pol(a=>Math.abs(.37+.63*Math.cos(a)))],
+ po_acht:['Acht','Vorne und hinten gleich, seitlich taub.',pol(a=>Math.abs(Math.cos(a)))]};
+ for(const k in PO)PIC[k]=PO[k];
+ Object.assign(PICL,{'sicher-0':['w_allg','v_zutritt','g_helm','r_notaus'],'sicher-2':['b_loescher','b_melder','v_feuer','v_wasser'],'sicher-3':['w_allg','v_rauch','g_schuh','r_hilfe'],'sicher-4':['g_helm','g_gehoer','g_schuh','g_hand','g_auge','g_gurt'],'sicher-5':['r_hilfe','r_sammel','r_notaus'],'sicher-9':['g_gehoer'],'sicher-1':['w_stolper','w_absturz','w_last','w_strom'],'sicher-7':['w_absturz','g_gurt'],'recht-9':['r_notaus','r_sammel','b_loescher'],'recht-2':['r_notaus','r_sammel'],'event-1':['r_sammel','r_notaus'],'buehne-10':['w_absturz','g_gurt'],'pyro-1':['w_laser'],
+  'elektro-0':['sz_quelle','sz_r','sz_lampe','sz_schalter'],'elektro-4':['sz_r','sz_quelle'],'elektro-1':['sz_erde','sz_sich'],'elektro-10':['sz_sich'],'elektro-13':['sz_kond'],'elektro-22':['sz_lampe','sz_schalter'],'elektro-21':['w_strom','sz_erde'],'elektro-5':['w_strom'],'elektro-18':['sz_sich','sz_lampe'],
+  'licht-1':['fx_par','fx_fresnel','fx_profil','fx_mh','xlr5','xlr3','true1','ethercon'],'licht-5':['fx_mh'],'licht-17':['fx_blinder','fx_fluter','w_laser'],'licht-18':['fx_profil','fx_fresnel','fx_par'],'licht-3':['fx_par','fx_fresnel'],'licht-14':['fx_fresnel','fx_profil'],
+  'ton-4':['po_kugel','po_niere','po_super','po_acht'],'ton-20':['po_kugel','po_niere','po_super','po_acht'],'ton-1':['po_niere','xlr3','klinke','cinch'],'ton-9':['g_gehoer'],'sicher-6':['w_allg']});
+ /* bessere Ablenker: gleiche Gruppe */
+ const GRP=id=>id.slice(0,2)==='v_'||id.slice(0,2)==='g_'||id.slice(0,2)==='w_'||id.slice(0,2)==='r_'||id.slice(0,2)==='b_'?'sign':id.slice(0,3)==='sz_'?'sz':id.slice(0,3)==='fx_'?'fx':id.slice(0,3)==='po_'?'po':['rund','seil','kette','schaekel','karabiner','steelflex','coupler','truss3','truss4','konus','hoist'].includes(id)?'rig':'plug';
+ window.__grp28=GRP;
+ picQ=function(ids){return ids.map(id=>{const pool=Object.keys(PIC).filter(x=>x!==id&&GRP(x)===GRP(id));return{q:`<span class="qpic">${picSVG(id,150)}</span>${GRP(id)==='sign'?'Was bedeutet dieses Zeichen?':GRP(id)==='sz'?'Welches Schaltzeichen ist das?':GRP(id)==='po'?'Welche Richtcharakteristik ist das?':'Was ist auf dem Bild zu sehen?'}`,a:[PIC[id][0],...shuffle(pool).slice(0,3).map(x=>PIC[x][0])],e:`${PIC[id][0]}: ${PIC[id][1]}`,pic:1}})};
+ /* Schilder-Spiel mit echten Zeichen */
+ const SG=Object.keys(N);G2.sign=()=>tGame('sign',60,()=>{const id=pk(SG);const oth=shuffle(SG.filter(x=>x!==id)).slice(0,3);return{pre:`<div class="qpic">${picSVG(id,170)}</div>`,q:'Was bedeutet das Zeichen?',e:`${PIC[id][0]}: ${PIC[id][1]}`,o:shuffle([{x:PIC[id][0],ok:true},...oth.map(x=>({x:PIC[x][0],ok:false}))])}});
+ {const g=G.find(x=>x.id==='sign');if(g)g.d='Echte Sicherheitszeichen: Verbot, Gebot, Warnung, Rettung, Brandschutz.'}
+ const _pics=G2.pics;G2.pics=()=>{const ids=Object.keys(PIC);tGame('pics',60,()=>{const id=pk(ids);const oth=shuffle(ids.filter(x=>x!==id&&GRP(x)===GRP(id))).slice(0,3);return{pre:`<div class="qpic">${picSVG(id,170)}</div>`,q:'Was ist das?',e:`${PIC[id][0]}: ${PIC[id][1]}`,o:shuffle([{x:PIC[id][0],ok:true},...oth.map(x=>({x:PIC[x][0],ok:false}))])}})};
+ {const g=G.find(x=>x.id==='pics');if(g)g.d='Stecker, Anschlagmittel, Scheinwerfer, Schaltzeichen und Mikrofone am Bild erkennen.'}
+}
+
+/* ===== v28: 4 neue Spiele mit eigener Mechanik (35 gesamt) ===== */
+let AC28=null;const ac28=()=>{try{AC28=AC28||new (window.AudioContext||window.webkitAudioContext)();if(AC28.state==='suspended')AC28.resume();return AC28}catch(e){return null}};
+function tone28(f,dur=.25,type='sine',vol=.18,when=0){const c=ac28();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;const t=c.currentTime+when;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0005,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.05)}
+/* Hör-Check */
+G.push({id:'hoer',name:'Hör-Check',lv:17,d:'Hör genau hin: Welche Frequenz spielt der Ton? Trainiert dein Ohr für EQ und Rückkopplung.',art:'unit'});GMAP.hoer='ton';
+G2.hoer=()=>{const F=[63,125,250,500,1000,2000,4000,8000];let sc=0,n=0,left=75,cur;
+ const fl=f=>f>=1000?(f/1000)+' kHz':f+' Hz';
+ const draw=()=>{if(!$('ga'))return;const i=Math.floor(Math.random()*F.length);let o=[i];while(o.length<4){const j=Math.max(0,Math.min(F.length-1,i+pk([-3,-2,-1,1,2,3])));if(!o.includes(j))o.push(j)}cur={f:F[i],o:shuffle(o).map(j=>({x:fl(F[j]),ok:j===i}))};
+  $('ga').innerHTML=`<div class="hud"><span>Punkte: ${sc}</span><span>Töne: ${n}</span><span id="tl">Zeit: ${left} s</span></div><div class="lcard" style="text-align:center"><button class="hplay" id="hp" aria-label="Ton abspielen">${ico('play',34)}</button><p class="q">Welche Frequenz hörst du?</p><p class="hint" style="margin-top:-6px">Tipp: Kopfhörer helfen. Tippe auf Play zum Wiederholen.</p><div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">${cur.o.map((o,j)=>`<button class="opt" data-i="${j}" style="justify-content:center;font-weight:800">${o.x}</button>`).join('')}</div><div id="sol"></div></div>`;
+  const play=()=>{tone28(cur.f,1.1,'sine',.22);const b=$('hp');if(b){b.classList.add('on');setTimeout(()=>b&&b.classList.remove('on'),1100)}};$('hp').onclick=play;play();
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(left<=0)return;const o=cur.o[+b.dataset.i];n++;if(o.ok)sc+=10;app.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(cur.o[j].ok)x.classList.add('ok');else if(x===b)x.classList.add('no')});$('sol').innerHTML=o.ok?'':`<div class="expl"><b class="n">Daneben.</b> Das war ${fl(cur.f)}.</div>`;setTimeout(()=>left>0&&draw(),o.ok?700:1600)})};
+ gt=setInterval(()=>{left--;const e=$('tl');if(e)e.textContent='Zeit: '+left+' s';if(left<=0){clearInterval(gt);endGame('hoer',sc,sc/5,`${n} Töne, ${sc/10} richtig erkannt.`)}},1000);draw()};
+/* Gefahren-Suchbild */
+const HZ28=[
+ {id:'kabel',x:150,y:196,bad:'Kabel liegt lose quer im Fluchtweg',ok:'Kabel liegt in einer Kabelbrücke',
+  s:b=>b?`<path d="M60 196 Q110 186 150 198 T250 194" stroke="#111" stroke-width="5" fill="none"/>`:`<path d="M60 196 H120 M180 196 H250" stroke="#111" stroke-width="5"/><path d="M118 204 L126 188 H174 L182 204Z" fill="#facc15" stroke="#111" stroke-width="2"/>`},
+ {id:'exit',x:322,y:118,bad:'Notausgang mit Cases zugestellt',ok:'Notausgang ist frei',
+  s:b=>`<rect x="300" y="84" width="44" height="96" fill="#14532d" stroke="#052e16" stroke-width="2"/><rect x="304" y="68" width="36" height="14" rx="2" fill="#16a34a"/><text x="322" y="79" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">EXIT</text>`+(b?`<rect x="290" y="132" width="40" height="48" rx="3" fill="#27272a" stroke="#52525b"/><rect x="312" y="150" width="38" height="30" rx="3" fill="#3f3f46" stroke="#52525b"/>`:'')},
+ {id:'safety',x:110,y:52,bad:'Scheinwerfer ohne Sicherungsseil',ok:'Scheinwerfer mit Sicherungsseil',
+  s:b=>`<rect x="96" y="52" width="22" height="20" rx="3" fill="#18181b" stroke="#52525b"/><path d="M107 38 V52" stroke="#71717a" stroke-width="3"/>`+(b?'':`<path d="M100 40 Q96 50 102 56 Q110 60 114 52 Q116 44 110 40" stroke="#f97316" stroke-width="2.2" fill="none"/>`)},
+ {id:'last',x:210,y:110,bad:'Person steht unter schwebender Last',ok:'Bereich unter der Last ist abgesperrt',
+  s:b=>`<path d="M210 38 V78" stroke="#71717a" stroke-width="2"/><rect x="194" y="78" width="32" height="20" fill="#52525b"/>`+(b?`<circle cx="210" cy="132" r="7" fill="#fcd34d"/><path d="M210 140 V168 M210 150 L200 160 M210 150 L220 160 M210 168 L202 186 M210 168 L218 186" stroke="#fcd34d" stroke-width="4" stroke-linecap="round"/>`:`<path d="M186 186 L196 150 M234 186 L224 150 M190 166 H230" stroke="#dc2626" stroke-width="3"/><path d="M190 166 H230" stroke="#fff" stroke-width="3" stroke-dasharray="5 5"/>`)},
+ {id:'steck',x:66,y:166,bad:'Mehrfachsteckdosen hintereinander gesteckt',ok:'Eine Mehrfachsteckdose am eigenen Abgang',
+  s:b=>`<rect x="40" y="160" width="34" height="10" rx="3" fill="#e5e7eb"/>`+(b?`<rect x="70" y="170" width="34" height="10" rx="3" fill="#e5e7eb"/><rect x="58" y="178" width="34" height="10" rx="3" fill="#e5e7eb"/><path d="M74 165 L80 170 M90 180 L86 182" stroke="#111" stroke-width="2"/>`:'')},
+ {id:'kante',x:180,y:170,bad:'Bühnenkante nicht markiert',ok:'Bühnenkante weiß markiert',
+  s:b=>b?'':`<path d="M20 172 H360" stroke="#f5f5f4" stroke-width="3" stroke-dasharray="14 6"/>`},
+ {id:'loesch',x:268,y:150,bad:'Halterung leer: Feuerlöscher fehlt',ok:'Feuerlöscher hängt an seinem Platz',
+  s:b=>`<rect x="258" y="122" width="20" height="8" fill="#a1a1aa"/>`+(b?'':`<rect x="260" y="128" width="16" height="34" rx="5" fill="#dc2626"/><path d="M266 128 V122 H276" stroke="#111" stroke-width="2" fill="none"/>`)},
+ {id:'becher',x:40,y:122,bad:'Getränk steht offen auf dem Pult',ok:'Pult ist frei',
+  s:b=>`<rect x="14" y="128" width="64" height="14" rx="3" fill="#27272a"/>${[0,1,2,3,4,5].map(k=>`<rect x="${20+k*9}" y="131" width="4" height="8" fill="#71717a"/>`).join('')}`+(b?`<path d="M36 112 H48 L46 128 H38Z" fill="#fde047" stroke="#111"/>`:'')}];
+G.push({id:'hazard',name:'Gefahren-Suchbild',lv:18,d:'Finde alle Sicherheitsmängel auf der Bühne. Tippe sie an und drück „Fertig“.',art:'plug'});GMAP.hazard='rig';
+G2.hazard=()=>{let round=0,sc=0,hits=0,miss=0,fals=0;const R=3;
+ const next=()=>{round++;if(round>R)return endGame('hazard',Math.max(0,sc),Math.max(0,sc)/4,`${hits} Mängel gefunden, ${miss} übersehen, ${fals} Fehlalarme.`);
+  const bad=new Set(shuffle(HZ28.map(h=>h.id)).slice(0,2+Math.floor(Math.random()*3)));const tapped=new Set();
+  const scene=()=>`<svg viewBox="0 0 360 220" class="hzsvg" role="img" aria-label="Bühnenbild"><rect width="360" height="220" fill="#1e1b4b"/><rect y="172" width="360" height="48" fill="#3f3f46"/><rect x="20" y="40" width="300" height="6" fill="#52525b"/><path d="M20 46${Array.from({length:30},(_,i)=>` L${25+i*10} 40 L${30+i*10} 46`).join('')}" stroke="#71717a" fill="none"/>${HZ28.map(h=>h.s(bad.has(h.id))).join('')}${HZ28.map(h=>`<circle class="hzt ${tapped.has(h.id)?'on':''}" data-hz="${h.id}" cx="${h.x}" cy="${h.y}" r="26" fill="transparent"/>`).join('')}${[...tapped].map(id=>{const h=HZ28.find(x=>x.id===id);return`<circle cx="${h.x}" cy="${h.y}" r="22" fill="none" stroke="#ffd23f" stroke-width="3" pointer-events="none"/>`}).join('')}</svg>`;
+  const draw=()=>{if(!$('ga')||ctx.g!=='hazard')return;$('ga').innerHTML=`<div class="hud"><span>Bild ${round} von ${R}</span><span>Punkte: ${sc}</span><span>Markiert: ${tapped.size}</span></div><div class="lcard"><p class="q" style="margin-top:0">Wo stimmt etwas nicht?</p>${scene()}<div class="acts" style="justify-content:center"><button class="btn" id="hzok">Fertig</button></div><div id="sol"></div></div>`;
+   app.querySelectorAll('[data-hz]').forEach(c=>c.addEventListener('click',()=>{const id=c.dataset.hz;tapped.has(id)?tapped.delete(id):tapped.add(id);draw()}));
+   $('hzok').onclick=()=>{let h=0,f=0,m=0;for(const x of HZ28){const b=bad.has(x.id),t=tapped.has(x.id);if(b&&t)h++;else if(!b&&t)f++;else if(b&&!t)m++}hits+=h;fals+=f;miss+=m;sc+=h*15-f*5;
+    $('sol').innerHTML=`<div class="expl"><b class="${m||f?'n':'y'}">${h} von ${bad.size} gefunden${f?', '+f+' Fehlalarm'+(f>1?'e':''):''}.</b><ul class="hzl">${HZ28.filter(x=>bad.has(x.id)||tapped.has(x.id)).map(x=>`<li class="${bad.has(x.id)?(tapped.has(x.id)?'y':'n'):'f'}">${bad.has(x.id)?x.bad:'Kein Mangel: '+x.ok}</li>`).join('')}</ul></div><div class="acts" style="justify-content:center"><button class="btn" id="hznx">${round<R?'Nächstes Bild →':'Auswertung →'}</button></div>`;
+    $('hzok').remove();$('hznx').onclick=next;sfx28&&sfx28(m||f?'no':'ok')}};
+  draw()};next()};
+/* Bild-Memory */
+G.push({id:'pmem',name:'Bild-Memory',lv:19,d:'Finde die Paare aus Bild und Begriff: Zeichen, Stecker, Scheinwerfer, Schaltzeichen.',art:'unit'});GMAP.pmem='licht';
+G2.pmem=()=>{const ids=shuffle(Object.keys(PIC)).slice(0,6);let cards=shuffle(ids.flatMap((id,k)=>[{k,id,pic:1},{k,id,pic:0}]));let open=[],got=0,moves=0,lock=false;const t0=Date.now();
+ const draw=()=>{if(!$('ga')||view!=='game'||ctx.g!=='pmem')return;$('ga').innerHTML=`<div class="hud"><span>Züge: ${moves}</span><span>Paare: ${got}/6</span></div><div class="mem pmem">${cards.map((c,i)=>`<button class="mc ${c.got?'got':c.up?'up':'back'}" data-c="${i}">${c.up||c.got?(c.pic?picSVG(c.id,80):`<span>${PIC[c.id][0]}</span>`):ico('star',36)}</button>`).join('')}</div>`;
+  app.querySelectorAll('.mc').forEach(b=>b.onclick=()=>flip(+b.dataset.c))};
+ const flip=i=>{const c=cards[i];if(lock||c.up||c.got)return;c.up=true;open.push(c);if(open.length===2){moves++;const[a,b]=open;if(a.k===b.k){a.got=b.got=true;got++;open=[];sfx28('ok');if(got===6){draw();const s=Math.max(10,120-moves*5-Math.round((Date.now()-t0)/2000));return setTimeout(()=>endGame('pmem',s,s/4,`${moves} Züge.`),600)}}else{lock=true;setTimeout(()=>{a.up=b.up=false;open=[];lock=false;draw()},1000)}}draw()};draw()};
+/* Schätz-Profi */
+const EST28=[['Zwei gleich laute Quellen mit je 90 dB: Wie laut zusammen?',93,80,110,1,'dB','Doppelte Quellen = +3 dB.'],['Abstand zur Punktquelle verdoppelt: Um wie viel dB sinkt der Pegel?',6,0,20,1,'dB','Abstandsgesetz: −6 dB pro Verdopplung.'],['Höchste Dauerleistung an einer Schuko-Steckdose (16 A, 230 V)?',3680,1000,6000,10,'W','230 V · 16 A = 3.680 W.'],['Farbtemperatur von Halogenlicht?',3200,1500,8000,100,'K','Halogen ca. 3.200 K.'],['Farbtemperatur von Tageslicht?',5600,1500,8000,100,'K','Tageslicht ca. 5.600 K.'],['Schallgeschwindigkeit in Luft bei 20 °C?',343,200,500,1,'m/s','Rund 343 m/s.'],['Wie viele Kanäle hat ein DMX-Universum?',512,100,1000,1,'Kanäle','512 Kanäle pro Universe.'],['Auslösestrom eines Personenschutz-RCD?',30,10,500,10,'mA','30 mA Bemessungsfehlerstrom.'],['Ab welchem Tages-Lärmpegel ist Gehörschutz Pflicht?',85,70,100,1,'dB(A)','Ab 85 dB(A) muss Gehörschutz getragen werden.'],['Spannung der Phantomspeisung?',48,0,100,1,'V','P48: 48 V.'],['Spannung zwischen zwei Außenleitern im Drehstromnetz?',400,100,500,10,'V','Außenleiter zu Außenleiter: 400 V.'],['Kanäle eines Moving Heads im Beispiel-Modus: 16. Startadresse 1. Wo startet das nächste Gerät?',17,1,40,1,'','1 + 16 = 17.'],['Frequenz des Stromnetzes in Europa?',50,0,100,1,'Hz','50 Hz.'],['Wellenlänge bei 343 Hz?',1,0,5,.1,'m','λ = 343 ÷ 343 = 1 m.'],['Ab wie vielen Besucherplätzen gilt die Versammlungsstättenverordnung (Muster)?',200,50,1000,10,'Plätze','Ab 200 Besucherplätzen.'],['Wie viele Sekunden braucht Schall für 34,3 m?',.1,0,1,.01,'s','34,3 m ÷ 343 m/s = 0,1 s.']];
+G.push({id:'schaetz',name:'Schätz-Profi',lv:20,d:'Schieb den Regler auf den richtigen Wert. Je näher, desto mehr Punkte.',art:'unit'});GMAP.schaetz='pm';
+G2.schaetz=()=>{const qs=shuffle(EST28).slice(0,8);let k=0,sc=0;const fmt=v=>(+v).toLocaleString('de-DE');
+ const draw=()=>{if(!$('ga')||ctx.g!=='schaetz')return;if(k>=qs.length)return endGame('schaetz',sc,sc/8,`${qs.length} Schätzungen.`);const[q,ans,mn,mx,st,u,e]=qs[k];const v0=Math.round((mn+(mx-mn)*(.1+Math.random()*.8))/st)*st;
+  $('ga').innerHTML=`<div class="hud"><span>Frage ${k+1} von ${qs.length}</span><span>Punkte: ${sc}</span></div><div class="lcard"><p class="q" style="margin-top:0">${q}</p><div class="est"><output id="ev">${fmt(+v0.toFixed(2))} ${u}</output><input type="range" id="er" min="${mn}" max="${mx}" step="${st}" value="${v0}" aria-label="Schätzwert"><div class="estl"><span>${fmt(mn)}</span><span>${fmt(mx)}</span></div></div><div class="acts" style="justify-content:center"><button class="btn" id="eok">Einloggen</button></div><div id="sol"></div></div>`;
+  const r=$('er');r.oninput=()=>$('ev').textContent=fmt(+(+r.value).toFixed(2))+' '+u;
+  $('eok').onclick=()=>{const v=+r.value,err=Math.abs(v-ans)/(mx-mn),p=Math.max(0,Math.round(20*(1-err*8)));sc+=p;r.disabled=true;$('eok').remove();sfx28(p>=14?'ok':'no');
+   $('sol').innerHTML=`<div class="expl"><b class="${p>=14?'y':'n'}">${p>=18?'Volltreffer!':p>=14?'Gut geschätzt!':'Daneben.'} +${p}</b> Richtig: <b>${fmt(ans)} ${u}</b>. ${e}</div><div class="acts" style="justify-content:center"><button class="btn" id="enx">${k<qs.length-1?'Weiter →':'Auswertung →'}</button></div>`;$('enx').onclick=()=>{k++;draw()}}};draw()};
+
+/* ===== v28: Sounds (abschaltbar) ===== */
+function sfx28(k){if(S.snd===false)return;const T={ok:()=>{tone28(660,.12,'sine',.12);tone28(990,.18,'sine',.12,.09)},no:()=>{tone28(180,.22,'triangle',.14);tone28(140,.25,'triangle',.12,.1)},
+ xp:()=>{tone28(1320,.08,'square',.05);tone28(1760,.12,'square',.05,.06)},tap:()=>tone28(520,.04,'sine',.05),
+ pass:()=>[523,659,784,1047].forEach((f,i)=>tone28(f,.22,'triangle',.12,i*.11)),lvl:()=>[392,523,659,784,1047,1319].forEach((f,i)=>tone28(f,.26,'triangle',.12,i*.09)),
+ start:()=>{tone28(392,.18,'sine',.08);tone28(587,.3,'sine',.08,.12)},end:()=>[784,659,784,1047].forEach((f,i)=>tone28(f,.2,'triangle',.1,i*.1))};
+ try{(T[k]||(()=>{}))()}catch(e){}}
+/* Antworten: richtig/falsch */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.opt');if(!b)return;setTimeout(()=>{if(b.classList.contains('ok'))sfx28('ok');else if(b.classList.contains('no'))sfx28('no')},10)});
+{const _x=addXP;addXP=function(n,w){_x(n,w);if(n>0)setTimeout(()=>sfx28('xp'),250)}}
+if(typeof levelUp==='function'){const _l=levelUp;levelUp=function(a){sfx28('lvl');return _l(a)}}
+{const _r=result;result=function(){_r();if(ctx&&ctx.sc>=.8)setTimeout(()=>sfx28('pass'),350)}}
+{const _e=endGame;endGame=function(...a){_e(...a);sfx28('end')}}
+/* Schalter im Menü */
+{const _dm=drawMenu;drawMenu=function(){_dm();const p=document.querySelector('.dpanel');if(!p||p.querySelector('#msnd'))return;const on=S.snd!==false;
+ const b=document.createElement('button');b.id='msnd';b.className='msnd';b.innerHTML=`<span>${on?'🔊':'🔇'}</span>Sounds ${on?'an':'aus'}`;b.setAttribute('aria-pressed',on);
+ b.onclick=()=>{S.snd=!(S.snd!==false);save();b.innerHTML=`<span>${S.snd?'🔊':'🔇'}</span>Sounds ${S.snd?'an':'aus'}`;b.setAttribute('aria-pressed',S.snd);if(S.snd)sfx28('ok')};
+ const mo=p.querySelector('#mout');if(mo)mo.before(b);else p.append(b)}}
+
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}
  const tp=e.target.closest('[data-topic]');if(tp)return go('topic',{t:tp.dataset.topic});
