@@ -2816,7 +2816,7 @@ async function push(){if(!ref)return;if(writing){again=true;return}writing=true;
 (async()=>{try{if(!window.claude||!window.claude.use)return;const [db,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;const r=db.doc('data/users/'+id+'/progress');const snap=await r.get();if(snap.exists){const d=snap.data();if((d.t||0)>(S.t||0)){S=Object.assign(blank(),JSON.parse(JSON.stringify(d)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}}ref=r;if(!snap.exists||(S.t||0)>((snap.exists&&snap.data().t)||0))push();document.getElementById('sync').textContent='Fortschritt wird in deinem Konto gespeichert.'}catch(e){}})();
 
 const level=x=>{let l=1;for(let i=0;i<LV.length;i++)if(x>=LV[i])l=i+1;return l};
-const lname=l=>LN[Math.min(l,LN.length)-1];
+const lname=l=>{try{if(S.career&&TRK[S.career])return tInfo(S.career,trackXP()[S.career]).title}catch(e){}return LN[Math.min(l,LN.length)-1]};
 const key=(t,i)=>t+'-'+i;
 const passed=k=>(S.best[k]||0)>=0.8;
 const topicDone=t=>t.L.filter((_,i)=>passed(key(t.id,i))).length;
@@ -10218,8 +10218,7 @@ let tgNow33=false;
  const tg=app.querySelector('.gs33tag');if(tg)tg.onclick=()=>{clearInterval(gt);go('game',{g:g.id})}}}
 
 /* ===== v33: Karriere im Profil: nur Gewerk + Tour ===== */
-{const _p33=profile;profile=function(){if(kt26==='wege')kt26='uebersicht';_p33();if(profTab!=='kar')return;
- const w=app.querySelector('[data-kt="wege"]');if(w)w.remove();
+{const _p33=profile;profile=function(){_p33();if(profTab!=='kar')return;
  const cp=app.querySelector('.crewpass');if(!cp||app.querySelector('.gw33'))return;
  const ids=Object.keys(TRK);cp.insertAdjacentHTML('afterend',`<div class="gw33"><h3>Dein Gewerk</h3><p class="hint">Darauf sammelst du Karrierepunkte. Du kannst jederzeit wechseln.</p><div class="gw33l">${ids.map(id=>`<button class="${S.career===id?'on':''}" data-gw="${id}" style="--c:${TRK[id].c}">${ico(TRK[id].ic,20)}<span>${TRK[id].n}</span></button>`).join('')}</div></div>`);
  app.querySelectorAll('[data-gw]').forEach(b=>b.onclick=()=>{S.career=b.dataset.gw;save();toast('Gewerk: '+TRK[S.career].n);profile()})}}
