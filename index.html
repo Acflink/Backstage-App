@@ -1035,6 +1035,30 @@ section:has(>.wrap>.dg29:first-child),section:has(>.wrap>.wrap>.dg29:first-child
 .fx32 summary{cursor:pointer;font-weight:700;display:flex;align-items:center;gap:8px}
 .fx32l{display:grid;gap:8px;margin-top:8px;font-size:15px}.fx32l input{width:18px;height:18px;vertical-align:-3px;margin-right:6px;accent-color:var(--lila)}
 
+.acts:has(#lfpdff)>*,.acts:has(#spdff)>*,.acts:has(#tpdff)>*{white-space:normal!important;font-size:14px!important;line-height:1.2;min-height:46px;padding:8px 10px!important;gap:6px}
+.acts:has(#lfpdff),.acts:has(#spdff),.acts:has(#tpdff){grid-template-columns:1fr 1fr!important}
+.acts:has(#lfpdff) svg,.acts:has(#spdff) svg,.acts:has(#tpdff) svg{width:16px;height:16px;flex:none}
+.gs33 h3{margin:0 0 12px}.gs33l{display:grid;gap:10px;margin-bottom:14px}
+.gs33l button{display:grid;gap:3px;text-align:left;padding:14px 16px;border-radius:14px;background:var(--soft);color:var(--ink);border:2px solid transparent}
+.gs33l button b{font-size:17px;color:var(--c)}.gs33l button small{font-size:13.5px;color:var(--mute)}
+.gs33l button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--card))}
+.gs33 #gs33go{width:100%;justify-content:center}
+.gs33tag{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:999px;background:#0003;border:1px solid #fff6;color:#fff;font-weight:700;font-size:13px}
+.hz33{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.hz33 button{position:relative;padding:0;border-radius:12px;overflow:hidden;border:3px solid transparent;background:#000;display:block}
+.hz33 button svg{display:block;width:100%;height:auto}
+.hz33 button span{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700;background:#000a;color:#fff;padding:2px 7px;border-radius:999px}
+.hz33 button.on{border-color:#ffd23f}.hz33 button.on::after{content:'!';position:absolute;right:6px;top:4px;width:22px;height:22px;border-radius:50%;background:#ffd23f;color:#111;font-weight:900;display:grid;place-items:center}
+.hz33 button.y{border-color:#16a34a}.hz33 button.n{border-color:#e11d48}.hz33 button.f{border-color:#d97706}.hz33 button.k{opacity:.55}
+.href33{margin:0 auto;display:inline-flex;font-size:13px;padding:6px 12px}
+.gw33{background:var(--card);border:1px solid var(--line,#ffffff14);border-radius:16px;padding:14px;margin:12px 0}.gw33 h3{margin:0}.gw33 .hint{margin:4px 0 10px}
+.gw33l{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.gw33l button{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700;border:2px solid transparent}
+.gw33l button svg{color:var(--c)}.gw33l button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--card))}
+
+.acts:has(#lfpdff)>*,.acts:has(#spdff)>*,.acts:has(#tpdff)>*{display:flex!important;align-items:center;justify-content:center}
+.acts:has(#lfpdff) svg,.acts:has(#spdff) svg,.acts:has(#tpdff) svg{fill:none!important;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+
 </style>
 </head>
 <body>
@@ -3393,7 +3417,7 @@ const UNITS=[['Spannung','V'],['Stromstärke','A'],['Widerstand','Ω'],['Leistun
 function qPool(){const p=[];for(const t of T)t.L.forEach((L,i)=>{if(S.les[key(t.id,i)]||S.best[key(t.id,i)]!=null)L.Q.forEach(q=>p.push(q))});if(p.length<20)for(const t of T.filter(t=>!t.x))t.L.slice(0,4).forEach(L=>L.Q.forEach(q=>p.push(q)));return p}
 function tGame(id,secs,next,pts=10){let sc=0,n=0,left=secs,cur;
  const draw=()=>{if(!$('ga'))return;cur=next();$('ga').innerHTML=`<div class="hud"><span>Punkte: ${sc}</span><span>Antworten: ${n}</span><span id="tl">Zeit: ${left} s</span></div><div class="lcard">${cur.pre||''}<p class="q">${cur.q}</p><div class="opts" ${cur.o.length===2?'style="grid-template-columns:repeat(2,minmax(0,1fr))"':''}>${cur.o.map((o,i)=>`<button class="opt" data-i="${i}" ${cur.o.length===2?'style="justify-content:center;font-weight:800"':''}>${cur.o.length>2?`<kbd>${'ABCD'[i]}</kbd>`:''}${o.x}</button>`).join('')}</div><div id="sol"></div></div>`;
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(left<=0)return;const o=cur.o[+b.dataset.i];n++;if(o.ok)sc+=pts;app.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(cur.o[j].ok)x.classList.add('ok');else if(x===b)x.classList.add('no')});$('sol').innerHTML=o.ok?'':`<div class="expl"><b class="n">Falsch.</b> ${cur.e||''}</div>`;setTimeout(()=>left>0&&draw(),o.ok?600:1700)})};
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(left<=0)return;const o=cur.o[+b.dataset.i];n++;if(o.ok)sc+=pts;else if((S.gd||'m')==='s')sc=Math.max(0,sc-Math.round(pts/2));app.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(cur.o[j].ok)x.classList.add('ok');else if(x===b)x.classList.add('no')});$('sol').innerHTML=o.ok?'':`<div class="expl"><b class="n">Falsch.</b> ${cur.e||''}</div>`;setTimeout(()=>left>0&&draw(),o.ok?600:1700)})};
  gt=setInterval(()=>{left--;const e=$('tl');if(e)e.textContent='Zeit: '+left+' s';if(left<=0){clearInterval(gt);endGame(id,sc,sc/5,`${n} Antworten, ${sc/pts} richtig.`)}},1000);draw()}
 const G2={
 blitz:()=>{const P=qPool();tGame('blitz',60,()=>{const q=pk(P);return{q:q.q,e:'Richtig: '+q.a[0],o:shuffle(q.a.map((x,j)=>({x,ok:j===0})))}})},
@@ -6412,7 +6436,7 @@ const _info17=info;info=function(){_info17();const d=$('adur');if(d)d.onchange=(
  if(infoTab==='ueb'){const tl=app.querySelector('.abtl')||(d&&d.closest('.lcard'));if(tl)tl.insertAdjacentHTML('afterend',notenTeaser())}};
 /* ---- Noten ---- */
 const NART=[['ka','Klassenarbeit',2],['test','Test',1],['muend','Mündlich',1],['ref','Referat / Projekt',1],['zeug','Zeugnisnote',3]];
-const nFach=()=>[...LF.map(f=>['LF'+f.n,'LF '+f.n+' · '+f.t]),['wiso','Wirtschafts- und Sozialkunde'],['deu','Deutsch / Kommunikation'],['eng','Englisch'],['pol','Politik / Gesellschaft'],['rel','Religion / Ethik'],['spo','Sport'],['zp','Zwischenprüfung'],['betr','Betrieb / Beurteilung'],['sonst','Sonstiges']].filter(x=>typeof zOn32!=='function'||zOn32(x[0]));
+const nFach=()=>[...ZF33.map(x=>[x[0],x[1]]),['zp','Zwischenprüfung'],['betr','Betrieb / Beurteilung'],['sonst','Sonstiges']];
 const nName=id=>(nFach().find(x=>x[0]===id)||[0,id])[1];
 const NWORT=['','sehr gut','gut','befriedigend','ausreichend','mangelhaft','ungenügend'];
 const nCol=n=>n<=2.5?'var(--ok)':n<=3.5?'var(--lila)':n<=4.4?'#d97706':'var(--bad)';
@@ -7219,7 +7243,7 @@ let profTab='ich',bhHash='';
 /* ---- Meine Ausbildung: Zeugnisnoten und Verkürzung ---- */
 const ZART=[['hj','Halbjahreszeugnis'],['jz','Jahreszeugnis'],['az','Abschlusszeugnis']];
 const ZSCHUL=[['','Bitte wählen',0],['ha','Erster Schulabschluss (Hauptschule)',0],['msa','Mittlerer Schulabschluss',6],['fhr','Fachhochschulreife',12],['abi','Abitur',12],['ausb','Abgeschlossene Berufsausbildung',12]];
-const zFach=lj=>[...LF.filter(f=>!lj||f.lj===lj).map(f=>['LF'+f.n,'LF '+f.n+' · '+f.t]),['wiso','Wirtschafts- und Sozialkunde'],['eng','Englisch'],['deu','Deutsch / Kommunikation'],['pol','Politik / Gesellschaft'],['spo','Sport']].filter(x=>typeof zOn32!=='function'||zOn32(x[0]));
+const zFach=lj=>ZF33.filter(x=>x[2]!=='lf'||!lj||LJZ33(+x[0].slice(2))===lj).map(x=>[x[0],x[1]]);
 const zRel=k=>/^LF/.test(k)||k==='wiso';
 const zAvg=(z,rel)=>{const v=Object.entries(z.f||{}).filter(([k,n])=>n!=null&&(!rel||zRel(k))).map(x=>x[1]);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
 const z2=n=>n==null?'–':(Math.round(n*100)/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -9953,13 +9977,7 @@ I.print='<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1
 ['acht','blocks','clear','full','add','key','light','group','groups','control','column','multiply','global','update','upload','snap','cut','release','selective','universal','program','preview','screen','profile','tower','wings','kameras','sport','fade','trig','merger','display','duration','dienst','beziehung','spannung','strom','frequenz','problem','priority','gate','detail','hybrid','interleave','information','iii','iv','vi','tt','sb','lc','ii'].forEach(w=>GLSTOP31.add(w));
 {const _ok=glOk31;glOk31=function(a,b){if(!_ok(a,b))return false;const w=a.replace(/\s*\([^)]*\)/g,'').trim().split(/\s+/);return w.length===1}}
 {const _ga=glAll31;glAll31=function(){if(GLC31&&GLC31._v32)return GLC31;GLC31=null;const r=_ga();r._v32=1;return r}}
-/* Fächer: allgemeine Fächer nur, wenn ausgewählt */
-const ZOPT32=[['eng','Englisch'],['deu','Deutsch / Kommunikation'],['pol','Politik / Gesellschaft'],['rel','Religion / Ethik'],['spo','Sport']];
-const zOn32=k=>{const o=ZOPT32.some(x=>x[0]===k);if(!o)return true;return (S.zfx||['eng']).includes(k)};
-function fachBox32(){const on=S.zfx||['eng'];return`<details class="fx32"><summary>${ico('book',18)} Meine Fächer anpassen</summary><p class="hint">Lernfelder und WiSo sind immer dabei. Wähle die allgemeinen Fächer, die du in der Berufsschule wirklich hast.</p><div class="fx32l">${ZOPT32.map(([k,n])=>`<label><input type="checkbox" data-zfx="${k}" ${on.includes(k)?'checked':''}> ${n}</label>`).join('')}</div></details>`}
-function fachBind32(re){app.querySelectorAll('[data-zfx]').forEach(c=>c.onchange=()=>{const s=new Set(S.zfx||['eng']);c.checked?s.add(c.dataset.zfx):s.delete(c.dataset.zfx);S.zfx=[...s];save();re();const d=app.querySelector('.fx32');if(d)d.open=true})}
-{const _i32=info;info=function(){_i32();if(infoTab!=='noten')return;const a=app.querySelector('.zsum');if(a&&!app.querySelector('.fx32')){a.insertAdjacentHTML('beforebegin',fachBox32());fachBind32(()=>info())}}}
-{const _n32=noten;noten=function(){_n32();const w=app.querySelector('section .wrap');if(w&&!app.querySelector('.fx32')){w.insertAdjacentHTML('afterbegin',fachBox32());fachBind32(()=>noten())}}}
+const zOn32=k=>true;
 
 /* ===== v32: passende Bilder je Lektion statt immer dasselbe Themenbild ===== */
 const KW32=[
@@ -10121,6 +10139,90 @@ const qKey32=c=>strip31((c.pre||'')+'|'+c.q).slice(0,160);
 {const _g32=game;game=function(){tg32=false;_g32();if(!tg32)return;const w=app.querySelector('.arena');if(!w)return;const d=S.gd||'m';
  w.insertAdjacentHTML('beforebegin',`<div class="gd32" role="group" aria-label="Schwierigkeit">${Object.entries(GD32).map(([k,[n,s]])=>`<button class="${k===d?'on':''}" data-gd="${k}"><b>${n}</b><small>${s}</small></button>`).join('')}</div>`);
  app.querySelectorAll('[data-gd]').forEach(b=>b.onclick=()=>{if(b.dataset.gd===(S.gd||'m'))return;S.gd=b.dataset.gd;save();clearInterval(gt);go('game',{g:ctx.g})})}}
+
+/* ===== v33: Fächer wie auf dem Berliner Zeugnis ===== */
+const LFZ33=['Veranstaltungs- und produktionstechnische Geräte und Bauelemente bereitstellen','Veranstaltungs- und produktionstechnische Geräte und Bauelemente sowie Arbeitsmittel prüfen und warten','Veranstaltungs- und Produktionsstätten beurteilen','Veranstaltungs- und produktionstechnische Anlagen und Aufbauten auf- und abbauen','Beleuchtungstechnische Anlagen planen, in Betrieb nehmen und dokumentieren','Medientechnische Anlagen planen, in Betrieb nehmen und dokumentieren','Bühnentechnische Anlagen planen, in Betrieb nehmen und dokumentieren','Beschallungstechnische Anlagen planen, in Betrieb nehmen und dokumentieren','Veranstaltungen organisatorisch konzipieren und realisieren','Veranstaltungen technisch konzipieren und realisieren','Veranstaltungen sicherheitstechnisch konzipieren und realisieren'];
+const LJZ33=n=>n<=4?1:n<=8?2:3;
+const ZF33=[['wiso','Wirtschafts- und Sozialkunde','ueb'],['eng','Englisch / Fachbezogenes Englisch','ueb'],['spo','Sport / Gesundheitsförderung','ueb'],...LFZ33.map((t,i)=>['LF'+(i+1),'LF '+(i+1)+': '+t,'lf']),['wp_gp','Geschäftsprozesse planen und organisieren','wp'],['wp_ver','Eine schulische Veranstaltung durchführen','wp'],['wp_net','Lokale Netzwerke aufbauen','wp']];
+
+/* ===== v33: Gefahren-Suchbild neu: große, deutliche Szenen ===== */
+const HB33=`<rect width="160" height="120" fill="#1e1b4b"/><rect y="92" width="160" height="28" fill="#3f3f46"/>`;
+const PER33=(x,y,o={})=>`<circle cx="${x}" cy="${y}" r="7" fill="#f2c9a0"/>${o.helm?`<path d="M${x-8} ${y-2}a8 8 0 0 1 16 0z" fill="#facc15"/><rect x="${x-9}" y="${y-3}" width="18" height="3" rx="1" fill="#eab308"/>`:`<path d="M${x-7} ${y-3}a7 6 0 0 1 14 0" fill="#3b2412"/>`}<path d="M${x-8} ${y+8}h16l2 22h-20z" fill="${o.c||'#111827'}"/><rect x="${x-7}" y="${y+12}" width="14" height="4" fill="#f97316" opacity=".9"/><path d="M${x-5} ${y+30}v16M${x+5} ${y+30}v16" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/>`;
+const HZ33=[
+ {id:'kabel',bad:'Kabel liegt lose quer im Fluchtweg: Stolpergefahr',ok:'Kabel liegt sicher in einer Kabelbrücke',
+  s:b=>HB33+`<rect x="56" y="22" width="48" height="70" fill="#14532d" stroke="#052e16" stroke-width="2"/><rect x="62" y="10" width="36" height="10" rx="2" fill="#16a34a"/><path d="M70 15h12m-4-3 4 3-4 3" stroke="#fff" stroke-width="2" fill="none"/>`+(b?`<path d="M0 104C30 96 50 112 80 102S130 96 160 108" stroke="#0a0a0a" stroke-width="6" fill="none"/><path d="M0 104C30 96 50 112 80 102S130 96 160 108" stroke="#27272a" stroke-width="2" fill="none"/>`:`<path d="M0 106H50M110 106H160" stroke="#0a0a0a" stroke-width="6"/><path d="M44 114l10-16h52l10 16z" fill="#facc15" stroke="#111" stroke-width="2"/><path d="M60 106h40" stroke="#111" stroke-width="2" stroke-dasharray="6 4"/>`)},
+ {id:'exit',bad:'Notausgang ist mit Cases zugestellt',ok:'Notausgang ist frei',
+  s:b=>HB33+`<rect x="50" y="20" width="60" height="72" fill="#14532d" stroke="#052e16" stroke-width="3"/><rect x="54" y="6" width="52" height="12" rx="2" fill="#16a34a"/><text x="80" y="15.5" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">NOTAUSGANG</text><circle cx="100" cy="58" r="3" fill="#a3a3a3"/>`+(b?`<rect x="34" y="52" width="50" height="42" rx="3" fill="#18181b" stroke="#71717a" stroke-width="2"/><rect x="40" y="56" width="38" height="5" fill="#52525b"/><rect x="72" y="62" width="52" height="32" rx="3" fill="#27272a" stroke="#71717a" stroke-width="2"/><circle cx="80" cy="94" r="3" fill="#71717a"/><circle cx="116" cy="94" r="3" fill="#71717a"/>`:'')},
+ {id:'safety',bad:'Scheinwerfer hängt ohne Sicherungsseil (Safety)',ok:'Scheinwerfer ist mit Safety gesichert',
+  s:b=>HB33+`<rect x="10" y="16" width="140" height="10" fill="#9ca3af"/><path d="M10 26h140" stroke="#6b7280" stroke-width="2"/><rect x="72" y="14" width="16" height="14" rx="2" fill="#4b5563"/><path d="M80 28v10" stroke="#6b7280" stroke-width="4"/><path d="M60 40h40v6H60z" fill="#374151"/><path d="M62 46v14M98 46v14" stroke="#374151" stroke-width="4"/><rect x="62" y="52" width="36" height="30" rx="5" fill="#111827" stroke="#4b5563" stroke-width="2"/><circle cx="80" cy="84" r="9" fill="#fde68a"/>`+(b?'':`<path d="M66 14C58 2 102 2 94 14M94 14C104 30 104 52 96 58M66 14C56 30 56 52 64 58" stroke="#f97316" stroke-width="3" fill="none"/><circle cx="96" cy="58" r="3" fill="#f97316"/>`)},
+ {id:'last',bad:'Person steht unter schwebender Last',ok:'Bereich unter der Last ist abgesperrt',
+  s:b=>HB33+`<rect x="70" y="4" width="20" height="16" rx="3" fill="#111827"/><path d="M80 20v18" stroke="#9ca3af" stroke-width="3"/><rect x="30" y="38" width="100" height="10" fill="#9ca3af"/><path d="M30 48l10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10" stroke="#6b7280" fill="none"/>`+(b?PER33(80,58,{c:'#1d4ed8'}):`<path d="M30 96l6-34M130 96l-6-34" stroke="#9ca3af" stroke-width="3"/><path d="M32 74h96" stroke="#dc2626" stroke-width="5"/><path d="M32 74h96" stroke="#fff" stroke-width="5" stroke-dasharray="8 8"/><path d="M68 70l12 -8 12 8z" fill="#facc15" stroke="#111"/>`)},
+ {id:'steck',bad:'Mehrfachsteckdosen hintereinander gesteckt: Überlast',ok:'Nur eine Mehrfachsteckdose am Abgang',
+  s:b=>HB33+`<rect x="10" y="74" width="60" height="14" rx="4" fill="#e5e7eb" stroke="#9ca3af"/>${[0,1,2].map(k=>`<circle cx="${22+k*18}" cy="81" r="4" fill="#9ca3af"/>`).join('')}<path d="M10 81H0" stroke="#111" stroke-width="4"/>`+(b?`<path d="M58 80C70 70 80 70 86 64" stroke="#111" stroke-width="4" fill="none"/><rect x="80" y="52" width="60" height="14" rx="4" fill="#e5e7eb" stroke="#9ca3af"/>${[0,1,2].map(k=>`<circle cx="${92+k*18}" cy="59" r="4" fill="#9ca3af"/>`).join('')}<path d="M128 58C140 74 120 86 100 98" stroke="#111" stroke-width="4" fill="none"/><rect x="60" y="96" width="60" height="14" rx="4" fill="#e5e7eb" stroke="#9ca3af"/><path d="M118 44l8-14 8 14z" fill="#facc15" stroke="#111"/><text x="126" y="42" text-anchor="middle" font-size="9" font-weight="900">!</text>`:`<path d="M22 81C22 60 40 52 60 44" stroke="#111" stroke-width="3" fill="none"/><rect x="58" y="36" width="24" height="16" rx="3" fill="#7c3aed"/>`)},
+ {id:'kante',bad:'Bühnenkante ist nicht markiert: Absturzgefahr',ok:'Bühnenkante ist deutlich markiert',
+  s:b=>`<rect width="160" height="120" fill="#0f0a1e"/><path d="M0 40H160V70H0z" fill="#3f3f46"/><path d="M0 70H160V120H0z" fill="#111"/><path d="M0 70H160" stroke="#27272a" stroke-width="2"/>`+PER33(60,20)+(b?'':`<path d="M0 67H160" stroke="#f5f5f4" stroke-width="5"/><path d="M0 67H160" stroke="#111" stroke-width="5" stroke-dasharray="10 10"/>`)},
+ {id:'loesch',bad:'Feuerlöscher fehlt in der Halterung',ok:'Feuerlöscher hängt an seinem Platz',
+  s:b=>HB33+`<rect x="58" y="6" width="44" height="22" rx="3" fill="#dc2626"/><path d="M70 22v-10h8v10M78 12l6 -4" stroke="#fff" stroke-width="2.5" fill="none"/><text x="90" y="22" font-size="8" fill="#fff" font-weight="900">F</text><rect x="68" y="34" width="24" height="6" fill="#a1a1aa"/>`+(b?`<rect x="70" y="40" width="20" height="4" fill="#71717a"/>`:`<rect x="68" y="40" width="24" height="48" rx="8" fill="#dc2626"/><rect x="72" y="50" width="16" height="16" fill="#fff" opacity=".85"/><path d="M80 40v-8h10l4 6" stroke="#111" stroke-width="3" fill="none"/>`)},
+ {id:'becher',bad:'Offenes Getränk steht auf dem Mischpult',ok:'Mischpult ist frei',
+  s:b=>HB33+`<path d="M14 64h132l8 24H6z" fill="#27272a" stroke="#52525b" stroke-width="2"/>${Array.from({length:12},(_,k)=>`<rect x="${20+k*10}" y="70" width="4" height="14" fill="#71717a"/><rect x="${18+k*10}" y="${72+(k*7)%9}" width="8" height="4" fill="#d4d4d8"/>`).join('')}`+(b?`<path d="M100 38h18l-3 28h-12z" fill="#fde047" stroke="#111" stroke-width="2"/><path d="M100 44h18" stroke="#fff" opacity=".7"/>`:'')},
+ {id:'leiter',bad:'Person steht auf der obersten Leiterstufe',ok:'Leiter richtig benutzt, gesichert von zweiter Person',
+  s:b=>HB33+`<path d="M62 100L80 52M98 100L80 52" stroke="#d1d5db" stroke-width="4"/>${[0,1,2,3].map(k=>`<path d="M${66+k*4} ${90-k*11}h${28-k*8}" stroke="#d1d5db" stroke-width="3"/>`).join('')}`+(b?PER33(80,10,{c:'#1d4ed8'})+`<path d="M112 20l8-14 8 14z" fill="#facc15" stroke="#111"/>`:`${PER33(74,32)}${PER33(118,50,{c:'#1d4ed8'})}<path d="M110 68l-14 8" stroke="#1d4ed8" stroke-width="4"/>`)},
+ {id:'helm',bad:'Arbeiten unter dem Rigg ohne Schutzhelm',ok:'Schutzhelm wird getragen',
+  s:b=>HB33+`<rect x="10" y="10" width="140" height="10" fill="#9ca3af"/><path d="M10 20l10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10" stroke="#6b7280" fill="none"/><path d="M110 20v24" stroke="#9ca3af" stroke-width="2"/><rect x="102" y="44" width="16" height="12" rx="2" fill="#111827"/>`+PER33(70,44,{helm:!b})},
+ {id:'isol',bad:'Kabel mit beschädigter Isolierung: Stromschlag',ok:'Kabel ist unbeschädigt',
+  s:b=>HB33+`<path d="M0 60H160" stroke="#111" stroke-width="18"/>`+(b?`<path d="M46 60h68" stroke="#1e1b4b" stroke-width="20"/><path d="M40 50C60 44 100 44 120 50M40 70C60 76 100 76 120 70" stroke="#111" stroke-width="4" fill="none"/><path d="M42 54C62 50 98 50 118 54" stroke="#a16207" stroke-width="5"/><path d="M42 60H118" stroke="#2563eb" stroke-width="5"/><path d="M42 66C62 70 98 70 118 66" stroke="#65a30d" stroke-width="5"/><path d="M70 44l4 10 6-12 4 10" stroke="#facc15" stroke-width="3" fill="none"/><path d="M118 28l8-14 8 14z" fill="#facc15" stroke="#111"/>`:`<rect x="66" y="48" width="28" height="24" rx="4" fill="#1f2937"/><text x="80" y="64" font-size="9" fill="#9ca3af" text-anchor="middle">H07</text>`)},
+ {id:'verteil',bad:'Stromverteiler offen, Innenteile frei zugänglich',ok:'Stromverteiler ist geschlossen',
+  s:b=>HB33+`<rect x="50" y="20" width="60" height="70" rx="4" fill="#f5f5f4" stroke="#a3a3a3" stroke-width="2"/><path d="M80 26l-6 12h8l-6 12" stroke="#facc15" stroke-width="3" fill="none"/>`+(b?`<rect x="56" y="30" width="48" height="54" fill="#27272a"/>${[0,1,2,3].map(k=>`<rect x="${60+k*11}" y="36" width="8" height="18" fill="#e5e7eb"/>`).join('')}<path d="M60 64h40M62 70h36" stroke="#dc2626" stroke-width="3"/><path d="M110 20l36 10v66l-36-6z" fill="#e5e7eb" stroke="#a3a3a3" stroke-width="2"/>`:`<path d="M58 52h44" stroke="#d4d4d8"/><rect x="96" y="48" width="8" height="10" rx="2" fill="#71717a"/>`)}];
+const HZTIP33=[['kabel','Flur'],['exit','Notausgang'],['safety','Rigg'],['last','Bühne'],['steck','Strom'],['kante','Bühnenkante'],['loesch','Brandschutz'],['becher','FOH'],['leiter','Leiter'],['helm','Rigg'],['isol','Kabel'],['verteil','Verteiler']];
+G2.hazard=()=>{const d=S.gd||'m',R=3,N=d==='s'?8:6;let round=0,sc=0,hits=0,miss=0,fals=0,left=0,tm=0;
+ const next=()=>{clearInterval(tm);round++;if(round>R)return endGame('hazard',Math.max(0,sc),Math.max(0,sc)/4,`${hits} Mängel gefunden, ${miss} übersehen, ${fals} Fehlalarme.`);
+  const tiles=shuffle(HZ33).slice(0,N),nb=d==='l'?2:d==='s'?3+Math.floor(Math.random()*3):2+Math.floor(Math.random()*2);const bad=new Set(shuffle(tiles.map(h=>h.id)).slice(0,nb));const tapped=new Set();let done=false;
+  const check=()=>{if(done)return;done=true;clearInterval(tm);let h=0,f=0,m=0;for(const x of tiles){const b=bad.has(x.id),t=tapped.has(x.id);if(b&&t)h++;else if(!b&&t)f++;else if(b&&!t)m++}hits+=h;fals+=f;miss+=m;sc+=h*15-f*(d==='s'?10:5)-(d==='s'?m*5:0);
+   app.querySelectorAll('.hz33 button').forEach(el=>{const id=el.dataset.hz;el.disabled=true;el.classList.add(bad.has(id)?(tapped.has(id)?'y':'n'):(tapped.has(id)?'f':'k'))});
+   $('sol').innerHTML=`<div class="expl"><b class="${m||f?'n':'y'}">${h} von ${bad.size} gefunden${f?', '+f+' Fehlalarm'+(f>1?'e':''):''}.</b><ul class="hzl">${tiles.filter(x=>bad.has(x.id)||tapped.has(x.id)).map(x=>`<li class="${bad.has(x.id)?(tapped.has(x.id)?'y':'n'):'f'}">${bad.has(x.id)?x.bad:'Kein Mangel: '+x.ok}</li>`).join('')}</ul></div><div class="acts" style="justify-content:center"><button class="btn" id="hznx">${round<R?'Nächstes Bild →':'Auswertung →'}</button></div>`;
+   const ok=$('hzok');if(ok)ok.remove();$('hznx').onclick=next;try{sfx28(m||f?'no':'ok')}catch(e){}};
+  if(!$('ga')||ctx.g!=='hazard')return;
+  $('ga').innerHTML=`<div class="hud"><span>Bild ${round} von ${R}</span><span>Punkte: ${sc}</span>${d==='s'?'<span id="tl">Zeit: 25 s</span>':`<span>${d==='l'?'2 Mängel':'2–3 Mängel'}</span>`}</div><div class="lcard"><p class="q" style="margin-top:0">Tippe alle Stellen mit einem Sicherheitsmangel an.</p><div class="hz33">${tiles.map(h=>`<button data-hz="${h.id}" aria-pressed="false"><svg viewBox="0 0 160 120" role="img" aria-label="Szene ${(HZTIP33.find(x=>x[0]===h.id)||[0,''])[1]}">${h.s(bad.has(h.id))}</svg><span>${(HZTIP33.find(x=>x[0]===h.id)||[0,''])[1]}</span></button>`).join('')}</div><div class="acts" style="justify-content:center"><button class="btn" id="hzok">Fertig</button></div><div id="sol"></div></div>`;
+  app.querySelectorAll('.hz33 button').forEach(el=>el.onclick=()=>{if(done)return;const id=el.dataset.hz;tapped.has(id)?tapped.delete(id):tapped.add(id);el.classList.toggle('on',tapped.has(id));el.setAttribute('aria-pressed',tapped.has(id))});
+  $('hzok').onclick=check;
+  if(d==='s'){left=25;tm=setInterval(()=>{left--;const e=$('tl');if(!e||ctx.g!=='hazard'){clearInterval(tm);return}e.textContent='Zeit: '+left+' s';if(left<=0)check()},1001)}};
+ next()};
+
+/* ===== v33: Hör-Check neu: Sinustöne, handytauglich, Terzbänder ===== */
+G2.hoer=()=>{const d=S.gd||'m',F=[315,400,500,630,800,1000,1250,1600,2000,2500,3150,4000,5000,6300,8000],OCT=[500,1000,2000,4000,8000];
+ let sc=0,n=0,left=d==='l'?90:d==='s'?50:75,cur,last=[];const fl=f=>f>=1000?String(f/1000).replace('.',',')+' kHz':f+' Hz';
+ const pick=()=>{let f,t=0;do{f=d==='l'?pk(OCT):pk(F);t++}while(last.includes(f)&&t<20);last.push(f);if(last.length>(d==='l'?2:5))last.shift();return f};
+ const opts=f=>{if(d==='l'){const o=[f];while(o.length<3){const x=pk(OCT);if(!o.includes(x))o.push(x)}return o}
+  const i=F.indexOf(f),sp=d==='s'?[-2,-1,1,2]:[-6,-4,-3,3,4,6],o=[f];let g=0;while(o.length<4&&g<50){g++;const j=i+pk(sp);if(j>=0&&j<F.length&&!o.includes(F[j]))o.push(F[j])}
+  while(o.length<4){const x=pk(F);if(!o.includes(x))o.push(x)}return o};
+ const draw=()=>{if(!$('ga')||ctx.g!=='hoer')return;const f=pick();cur={f,o:shuffle(opts(f)).map(x=>({x:fl(x),ok:x===f}))};
+  $('ga').innerHTML=`<div class="hud"><span>Punkte: ${sc}</span><span>Töne: ${n}</span><span id="tl">Zeit: ${left} s</span></div><div class="lcard" style="text-align:center"><button class="hplay" id="hp" aria-label="Ton abspielen">${ico('play',34)}</button><p class="q">Welche Frequenz hörst du?</p>${d!=='s'?`<button class="btn2 href33" id="href">Vergleichston 1 kHz</button>`:''}<p class="hint" style="margin-top:6px">Reiner Sinuston von 315 Hz bis 8 kHz, klappt auch mit Handy-Lautsprecher. Mit Kopfhörern geht es leichter.</p><div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">${cur.o.map((o,j)=>`<button class="opt" data-i="${j}" style="justify-content:center;font-weight:800">${o.x}</button>`).join('')}</div><div id="sol"></div></div>`;
+  const play=()=>{tone28(cur.f,1.2,'sine',.25);const b=$('hp');if(b){b.classList.add('on');setTimeout(()=>b&&b.classList.remove('on'),1200)}};$('hp').onclick=play;play();
+  const r=$('href');if(r)r.onclick=()=>tone28(1000,1,'sine',.22);
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(left<=0)return;const o=cur.o[+b.dataset.i];n++;if(o.ok)sc+=d==='s'?20:10;else if(d==='s')sc=Math.max(0,sc-5);app.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(cur.o[j].ok)x.classList.add('ok');else if(x===b)x.classList.add('no')});$('sol').innerHTML=o.ok?'':`<div class="expl"><b class="n">Daneben.</b> Das war ${fl(cur.f)}.</div>`;setTimeout(()=>left>0&&draw(),o.ok?700:1600)})};
+ gt=setInterval(()=>{left--;const e=$('tl');if(e)e.textContent='Zeit: '+left+' s';if(left<=0){clearInterval(gt);endGame('hoer',sc,sc/5,`${n} Töne, ${Math.round(sc/(d==='s'?20:10))} richtig erkannt.`)}},1001);draw()};
+
+/* ===== v33: Schwierigkeit vor jedem Spiel wählen ===== */
+const GD33={l:['Leicht','Mehr Zeit, weniger Antworten zur Auswahl, halbe XP.','#16a34a'],m:['Normal','Standardzeit und vier Antworten.','#7c3aed'],s:['Schwer','Halbe Zeit, Fehler kosten Punkte, doppelte XP.','#e11d48']};
+let tgNow33=false;
+{const _si=window.setInterval.bind(window);window.setInterval=function(fn,ms,...a){if(ms===1000&&view==='game'&&!tgNow33){const d=S.gd||'m';ms=d==='s'?600:d==='l'?1400:1000}return _si(fn,ms,...a)}}
+{const _tg=tGame;tGame=function(id,secs,next,pts){const d=S.gd||'m';const s2=d==='s'?Math.round(secs*.5/.7):secs;tgNow33=true;try{return _tg(id,s2,next,pts)}finally{tgNow33=false}}}
+{const _eg=endGame;endGame=function(id,score,xp,msg){const d=S.gd||'m',f=d==='s'?2:d==='l'?.5:1;return _eg(id,score,xp*f,msg+(d!=='m'?` Stufe: ${GD33[d][0]}.`:''))}}
+{const _g33=game;game=function(){const g=G.find(x=>x.id===ctx.g);if(!g)return _g33();
+ if(!ctx.start){clearInterval(gt);const d=S.gd||'m';
+  app.innerHTML=phead(null,g.name,g.d)+`<section><div class="wrap arena"><div class="lcard gs33"><h3>Wähle deine Stufe</h3><div class="gs33l">${Object.entries(GD33).map(([k,[n,t,c]])=>`<button class="${k===d?'on':''}" data-gs="${k}" style="--c:${c}"><b>${n}</b><small>${t}</small></button>`).join('')}</div><button class="btn" id="gs33go">${ico('play',18)} Spiel starten</button>${S.games&&S.games[g.id]!=null?`<p class="hint" style="text-align:center;margin-top:10px">Dein Rekord: ${S.games[g.id]}</p>`:''}</div></div></section>`;
+  app.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>{S.gd=b.dataset.gs;save();app.querySelectorAll('[data-gs]').forEach(x=>x.classList.toggle('on',x===b))});
+  $('gs33go').onclick=()=>go('game',{g:g.id,start:1});return}
+ _g33();const old=app.querySelector('.gd32');if(old)old.remove();
+ const h=app.querySelector('.ph .wrap');const d=S.gd||'m';if(h&&!h.querySelector('.gs33tag'))h.querySelector('h1').insertAdjacentHTML('afterend',`<button class="gs33tag" style="--c:${GD33[d][2]}">Stufe: ${GD33[d][0]} · ändern</button>`);
+ const tg=app.querySelector('.gs33tag');if(tg)tg.onclick=()=>{clearInterval(gt);go('game',{g:g.id})}}}
+
+/* ===== v33: Karriere im Profil: nur Gewerk + Tour ===== */
+{const _p33=profile;profile=function(){if(kt26==='wege')kt26='uebersicht';_p33();if(profTab!=='kar')return;
+ const w=app.querySelector('[data-kt="wege"]');if(w)w.remove();
+ const cp=app.querySelector('.crewpass');if(!cp||app.querySelector('.gw33'))return;
+ const ids=Object.keys(TRK);cp.insertAdjacentHTML('afterend',`<div class="gw33"><h3>Dein Gewerk</h3><p class="hint">Darauf sammelst du Karrierepunkte. Du kannst jederzeit wechseln.</p><div class="gw33l">${ids.map(id=>`<button class="${S.career===id?'on':''}" data-gw="${id}" style="--c:${TRK[id].c}">${ico(TRK[id].ic,20)}<span>${TRK[id].n}</span></button>`).join('')}</div></div>`);
+ app.querySelectorAll('[data-gw]').forEach(b=>b.onclick=()=>{S.career=b.dataset.gw;save();toast('Gewerk: '+TRK[S.career].n);profile()})}}
 
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}
