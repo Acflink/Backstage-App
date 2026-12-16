@@ -1019,6 +1019,10 @@ body[data-view="game"] .hzsvg{margin-left:-8px;margin-right:-8px;width:calc(100%
 .dev31fab{opacity:.85}
 body.dev31on #app{padding-bottom:72px}
 
+.dev31in{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 12px;border-radius:999px;background:#0003;color:#fff;font-weight:700;font-size:13px;border:1px solid #fff5}
+.dev31qb{display:block;margin:-4px 0 10px;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:600;font-size:12.5px}
+.dev31fab{bottom:calc(84px + env(safe-area-inset-bottom))}
+
 </style>
 </head>
 <body>
@@ -9830,11 +9834,19 @@ beruf:[['Meister:in für Veranstaltungstechnik','Aufstiegsfortbildung (IHK) mit 
 };
 const strip31=h=>String(h).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 let GLC31=null;
+const GLSTOP31=new Set('abschluss abstand acht add adressen alpha anfrage ansicht appell aufgewickelt außerordentlich beiwerk beladen besichtigen beziehung blau blocks bühne damen dauer detail dienst direkt dokumentieren druck durchführung durchgang dynamisch eingegliedert entladen erproben erreichbarkeit fortgeschritten freizeit gelb grün weiß schwarz geschnürt gesetz gewicht global groß grundlagen herkunft herren hindernisse hören information initiierung kälte kameras kennzeichnen konzert kontrollfragen laie licht light leitungen lösung mechanik messen mobilität nah normen nutzen oder und ökologisch ökonomisch orange ordentlich parlamentarisch pausen pc physik planung polizei problem prüfung pulver quetschen rot sachinhalt schäden schaum sehen sitzplatz size sortieren sozial sprache standard stationär statisch studium theater ton transport trinken unscharf upload verantwortung version video wann wasser wer width zählung zeitdruck zertifikate zubehör zusatzmaterial strom speed feuerwehr maßnahmen vorteile nachteile beispiel beispiele ziel ziele aufgabe aufgaben regel regeln hinweis tipp achtung vorsicht wichtig merke kosten zeit ort material personal technik budget'.split(' '));
+const GLLOW31=new Set('und oder der die das des dem den für von vom zum zur am im in an auf mit ohne bei über unter nach vor als bis'.split(' '));
+function glOk31(a,b){if(!a||!b)return false;if(!/^[A-Za-zÄÖÜ]/.test(a))return false;if((a.match(/[A-Za-zÄÖÜäöüß]/g)||[]).length<3)return false;if((a.match(/\d/g)||[]).length>2)return false;
+ if(/\d\s*(Hz|kHz|MHz|GHz|mm²?|A|V|W|kW|Zoll|dB|mA|m|%|Stunden|h|min|s)\b/.test(a)||/\b(At|Thru|Please)\b/.test(a)||/^(ab|bis|über|unter|Bft|CEE \d|ca\.|max|min|mind|Teil \d|Klasse \d|Spreizwinkel|Güteklasse|Fixture \d|Group \d)\b/i.test(a))return false;
+ if(/^[=$#]/.test(a)||/[=;]/.test(a))return false;if(GLSTOP31.has(a.toLowerCase()))return false;
+ const w=a.split(/\s+/);if(w.length>4)return false;for(const x of w)if(/^[a-zäöüß][a-zäöüß-]{2,}$/.test(x)&&!GLLOW31.has(x))return false;
+ if((b.match(/[A-Za-zÄÖÜäöüß]/g)||[]).length<8)return false;if(/\b(z|ca|bzw|u|vgl|d\. h)$/.test(b))return false;return true}
 function glAll31(){if(GLC31)return GLC31;const out=[],seen=new Map();
  const add=(a,b,tid,src)=>{a=strip31(a);b=strip31(b);if(!a||!b)return;const k=a.toLowerCase();if(seen.has(k))return;seen.set(k,1);out.push({a,b,t:tid,s:src})};
  for(const id in GL31)for(const [a,b] of GL31[id])if(T.some(t=>t.id===id))add(a,b,id,'g');
- try{for(const [a,b,tid] of terms())add(a,b,tid,'l')}catch(e){}
- try{if(typeof PAIRS!=='undefined')for(const p of PAIRS)if(Array.isArray(p)&&p.length>=2)add(p[0],p[1],'','p')}catch(e){}
+ const okA=(a,b)=>glOk31(strip31(a),strip31(b));
+ try{for(const t of T)for(const [i,L] of t.L.entries())for(const p of [...L.p,...((typeof EXT!=='undefined'&&EXT[t.id+'-'+i])||[])]){const re=/<li><b>([^<]{2,40})<\/b>\s*(?:\([^)]*\))?\s*[:–-]\s*(.*?)<\/li>/g;let m;while((m=re.exec(p.b||''))){let d=strip31(m[2]);if(d.length>170){const k=d.slice(0,170).lastIndexOf('. ');d=k>40?d.slice(0,k+1):d.slice(0,167)+' …'}if(okA(m[1],d))add(m[1],d.charAt(0).toUpperCase()+d.slice(1),t.id,'l')}}}catch(e){}
+ try{if(typeof PAIRS!=='undefined')for(const p of PAIRS)if(Array.isArray(p)&&p.length>=2&&okA(p[0],p[1]))add(p[0],p[1],'','p')}catch(e){}
  out.sort((x,y)=>x.a.localeCompare(y.a,'de',{sensitivity:'base'}));return GLC31=out}
 function glossar(){const all=glAll31(),f=ctx.f||'all',q=(ctx.q||'').toLowerCase();
  const xs=T.filter(t=>t.x),ins=t=>!t||!getT(t)?false:true;
@@ -9883,7 +9895,9 @@ function devReport31(){const o=devWhere31();let sel=new Set();
  setTimeout(()=>$('dev31t').focus(),50)}
 function devFab31(){document.body.classList.toggle('dev31on',!!S.dev);let f=$('dev31fab');if(!S.dev){if(f)f.remove();return}
  if(!f){f=document.createElement('button');f.id='dev31fab';f.className='dev31fab';f.setAttribute('aria-label','Problem melden');f.onclick=devReport31;document.body.append(f)}
- const n=(S.rep||[]).filter(r=>r.st!=='erledigt').length;f.innerHTML=`<span>🐞</span>${n?`<i>${n}</i>`:''}`;f.style.display=view==='devrep'?'none':''}
+ const n=(S.rep||[]).filter(r=>r.st!=='erledigt').length;f.innerHTML=`<span>🐞</span>${n?`<i>${n}</i>`:''}`;f.style.display=view==='devrep'?'none':'';
+ const ph=app.querySelector('.ph .wrap');if(ph&&!ph.querySelector('.dev31in')&&view!=='devrep'){const b=document.createElement('button');b.className='dev31in';b.innerHTML='🐞 Problem melden';b.onclick=e=>{e.stopPropagation();devReport31()};const h=ph.querySelector('h1');(h&&h.parentNode||ph).append(b)}
+ if(view==='quiz'){const q=app.querySelector('p.q');if(q&&!app.querySelector('.dev31qb')){const b=document.createElement('button');b.className='dev31qb';b.textContent='🐞 Diese Frage melden';b.onclick=devReport31;q.after(b)}}}
 function repText31(rs){return rs.map((r,k)=>`#${k+1} [${r.st}] ${r.ts}\nOrt: ${devLabel31(r)}${r.ref?' (ref '+r.ref+')':''}\n${r.q?'Frage: '+r.q+'\nAntworten: '+r.opts+'\n':''}${r.tags&&r.tags.length?'Art: '+r.tags.join(', ')+'\n':''}${r.txt?'Text: '+r.txt+'\n':''}`).join('\n')}
 function devrep(){const rs=S.rep||[],f=ctx.f||'offen',ls=rs.filter(r=>f==='alle'||r.st===f);
  app.innerHTML=phead(null,'Entwicklermodus','')+`<section><div class="wrap dev31">
