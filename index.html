@@ -1059,6 +1059,35 @@ section:has(>.wrap>.dg29:first-child),section:has(>.wrap>.wrap>.dg29:first-child
 .acts:has(#lfpdff)>*,.acts:has(#spdff)>*,.acts:has(#tpdff)>*{display:flex!important;align-items:center;justify-content:center}
 .acts:has(#lfpdff) svg,.acts:has(#spdff) svg,.acts:has(#tpdff) svg{fill:none!important;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 
+.cp34 .cp-band{margin-top:0}
+.cp34b{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 18px 12px}
+.cp34t{min-width:0}.cp34t small{display:block;color:#cbbcf5;font-size:13px;font-weight:700}
+.cp34t b{display:block;font:800 19px/1.2 Archivo,Inter,sans-serif;overflow-wrap:anywhere;hyphens:auto}
+.cp34 .cp-av{width:54px;height:54px}
+.cp34l{width:44px;height:44px;border-radius:50%;background:var(--acc);color:#1d0f36;display:grid;place-items:center;font:900 18px Archivo,Inter,sans-serif;flex:none}
+.cp34 .cp-prog small{line-height:1.35}.cp34 .cp-prog small b{color:#fff}
+.cp34go{display:block;width:calc(100% - 36px);margin:0 18px 16px;padding:11px 12px;border-radius:12px;background:#ffffff14;color:#fff;font-weight:700;font-size:14px;text-align:center;border:0}
+.gw34l{display:grid;gap:10px}.gw34h{color:var(--mute);margin:0 0 4px;font-size:14px}
+.gw34r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;padding:14px;border-radius:16px;background:var(--card);border:2px solid var(--line);color:var(--ink)}
+.gw34r.on{border-color:var(--tc)}.gw34r .t{min-width:0}.gw34r b{display:block;font-size:16px}.gw34r b em{font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--tc);color:#fff;margin-left:4px;vertical-align:2px}
+.gw34r small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.gw34r small.nx{opacity:.8}
+.gw34i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--tc);background:color-mix(in srgb,var(--tc) 18%,transparent)}
+.gw34a{font-size:24px;color:var(--mute)}
+.gw34ph h1{margin:4px 0 0}
+.gw34now{background:var(--card);border:2px solid var(--tc);border-radius:18px;padding:16px;display:grid;gap:8px;margin-bottom:14px}
+.gw34now>small{color:var(--mute)}.gw34now>b{font:800 22px/1.2 Archivo,Inter,sans-serif;overflow-wrap:anywhere}.gw34now>span{color:var(--mute);font-size:14px}
+.gw34now .btn,.gw34on{justify-self:start;margin-top:4px}
+.gw34c{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 10px;overflow:hidden}
+.gw34c summary{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none}.gw34c summary::-webkit-details-marker{display:none}
+.gw34c summary span{color:var(--mute);font-size:13px;margin-right:auto}.gw34c summary em{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--acc);color:#1d0f36}.gw34c summary svg{color:var(--ok)}
+.gw34s{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}
+.gw34s .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--soft,#ffffff14)}
+.gw34s.past .n{background:var(--lila);color:#fff}.gw34s.cur{background:color-mix(in srgb,var(--acc) 14%,transparent)}.gw34s.cur .n{background:var(--acc);color:#1d0f36}
+.gw34s b{display:block;font-size:15px;overflow-wrap:anywhere}.gw34s small{color:var(--mute);font-size:12px}.gw34s.no b{opacity:.75}.gw34s>svg{color:var(--mute)}.gw34s.past>svg{color:var(--ok)}
+.ptabs .ltabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ptabs .ltabs button{min-width:0;padding:8px 6px;justify-content:center;gap:6px;font-size:14px}
+.gw34ph h1{font-size:clamp(20px,6.6vw,32px);overflow-wrap:normal;word-break:normal;hyphens:manual}
+.gw34l>.gw34h{margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -10230,6 +10259,34 @@ let tgNow33=false;
  const cp=app.querySelector('.crewpass');if(!cp||app.querySelector('.gw33'))return;
  const ids=Object.keys(TRK);cp.insertAdjacentHTML('afterend',`<div class="gw33"><h3>Dein Gewerk</h3><p class="hint">Darauf sammelst du Karrierepunkte. Du kannst jederzeit wechseln.</p><div class="gw33l">${ids.map(id=>`<button class="${S.career===id?'on':''}" data-gw="${id}" style="--c:${TRK[id].c}">${ico(TRK[id].ic,20)}<span>${TRK[id].n}</span></button>`).join('')}</div></div>`);
  app.querySelectorAll('[data-gw]').forEach(b=>b.onclick=()=>{S.career=b.dataset.gw;save();toast('Gewerk: '+TRK[S.career].n);profile()})}}
+
+/* ===== v34: Karriere = 50 Level, Name je Gewerk ===== */
+const gwN34=(id,l)=>{l=Math.min(Math.max(l,1),50);return (typeof LNG33!=='undefined'&&LNG33[id])?LNG33[id][l-1]:TRK[id].t[0]};
+const lvI34=()=>{const x=S.xp,l=level(x),a=LV[l-1],b=LV[l];return{l,x,a,b,pct:b!=null?Math.min(1,(x-a)/(b-a)):1}};
+const CH34=[['Einstieg',1],['Crew',11],['Profi',21],['Leitung',31],['Legende',41]];
+crewPass=function(){const m=S.career&&TRK[S.career]?S.career:'',c=m?TRK[m].c:'#7c3aed',I=lvI34();
+ return`<div class="crewpass cp34" style="--tc:${c}"><div class="cp-band">ALL ACCESS${m?' · '+TRK[m].n.toUpperCase():''}</div>
+ <div class="cp34b"><span class="cp-av">${m?ico(TRK[m].ic,30):ico('star',30)}</span><div class="cp34t"><small>Level ${I.l} von 50</small><b>${m?gwN34(m,I.l):lname(I.l)}</b></div><span class="cp34l">${I.l}</span></div>
+ <div class="cp-prog"><div class="bar"><b style="width:${I.pct*100}%;background:${c}"></b></div><small>${I.b!=null?`Noch <b>${(I.b-I.x).toLocaleString('de-DE')} XP</b> bis Level ${I.l+1}${m?': '+gwN34(m,I.l+1):''}`:'Level 50 erreicht. Ganz oben!'}</small></div>
+ <button class="cp34go" data-cp34="1">${m?'Gewerk wechseln oder Stufen ansehen':'Gewerk wählen'} →</button></div>`};
+function gwRows34(){const I=lvI34();return Object.keys(TRK).map(id=>{const R=TRK[id],on=S.career===id;
+ return`<button class="gw34r ${on?'on':''}" data-trk="${id}" style="--tc:${R.c}"><span class="gw34i">${ico(R.ic,22)}</span><div class="t"><b>${R.n}${on?' <em>Dein Gewerk</em>':''}</b><small>Level ${I.l}: ${gwN34(id,I.l)}</small><small class="nx">${I.l<50?'Als Nächstes: '+gwN34(id,I.l+1):'Höchste Stufe erreicht'}</small></div><span class="gw34a">›</span></button>`}).join('')}
+{const _p34=profile;profile=function(){_p34();if(profTab!=='kar')return;
+ app.querySelectorAll('.gw33').forEach(e=>e.remove());
+ const l=[...app.querySelectorAll('[data-trk]')].map(b=>b.closest('.list')).find(Boolean);
+ if(l){l.className='gw34l';l.innerHTML=`<p class="gw34h">Tippe ein Gewerk an und sieh alle 50 Stufen.</p>`+gwRows34();l.querySelectorAll('[data-trk]').forEach(b=>b.onclick=()=>go('track',{id:b.dataset.trk}))}
+ app.querySelectorAll('[data-cp34]').forEach(b=>b.onclick=()=>{const t=app.querySelector('[data-kt="wege"]');if(t){t.click();t.scrollIntoView({block:'start',behavior:'smooth'})}})}}
+track=function(){const id=ctx.id,R=TRK[id];if(!R){go('profile');return}const I=lvI34(),on=S.career===id;
+ const row=n=>{const st=n<I.l?'past':n===I.l?'cur':'no';return`<div class="gw34s ${st}"><span class="n">${n}</span><div><b>${gwN34(id,n)}</b><small>${n<=I.l?(n===I.l?'Hier bist du gerade':'Geschafft'):'ab '+LV[n-1].toLocaleString('de-DE')+' XP · noch '+(LV[n-1]-I.x).toLocaleString('de-DE')+' XP'}</small></div>${n===I.l?'<span class="pill gold">Du</span>':n<I.l?ico('check',16):ico('lock',14)}</div>`};
+ app.innerHTML=`<div class="ph gw34ph" style="background:${R.c}"><div class="wrap"><div style="flex:1;min-width:0"><button class="back" data-back="1">← Zurück</button><h1>${R.n}</h1></div><div class="ic" style="background:#ffffff26;width:60px;height:60px">${ico(R.ic,34)}</div></div></div>
+ <section><div class="wrap reader"><div class="gw34now" style="--tc:${R.c}"><small>Mit diesem Gewerk bist du</small><b>${gwN34(id,I.l)}</b><span>Level ${I.l} von 50 · ${I.x.toLocaleString('de-DE')} XP</span><div class="bar"><b style="width:${I.pct*100}%;background:${R.c}"></b></div><small>${I.b!=null?'Nächste Stufe: <b>'+gwN34(id,I.l+1)+'</b> in '+(I.b-I.x).toLocaleString('de-DE')+' XP':'Höchste Stufe erreicht'}</small>
+ ${on?'<span class="pill gold gw34on">Das ist dein Gewerk</span>':'<button class="btn" id="main">Als mein Gewerk wählen</button>'}</div>
+ <p class="gw34h">Dein Level kommt aus all deinen XP. In diesem Gewerk heißen die 50 Stufen so:</p>
+ ${CH34.map(([n,a])=>{const has=I.l>=a&&I.l<a+10;return`<details class="gw34c" ${has?'open':''}><summary><b>${n}</b><span>Level ${a}–${a+9}</span>${I.l>=a+10?ico('check',16):has?'<em>Du bist hier</em>':''}</summary>${Array.from({length:10},(_,k)=>row(a+k)).join('')}</details>`}).join('')}
+ </div></section>`;
+ const m=$('main');if(m)m.onclick=()=>{S.career=id;checkBadges();save();toast('Dein Gewerk: '+R.n);render()}};
+/* Abzeichen an Level statt alte Wege-Stufen koppeln */
+try{for(const b of BADGES){if(b[0]==='car3'){b[1]='Durchstarter:in';b[2]='Level 15 erreicht';b[4]=s=>s.level>=15}if(b[0]==='car5'){b[1]='Spezialist:in';b[2]='Level 25 erreicht';b[4]=s=>s.level>=25}if(b[0]==='car10'){b[1]='Meister:in des Fachs';b[2]='Level 40 erreicht';b[4]=s=>s.level>=40}}}catch(e){}
 
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}
