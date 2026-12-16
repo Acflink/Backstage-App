@@ -989,6 +989,36 @@ body[data-view="game"] .hzsvg{margin-left:-8px;margin-right:-8px;width:calc(100%
 
 .vis.x3{padding:10px 8px}
 
+.gl31 .glq{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line,#ffffff22);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.glchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.glchips .chip{padding:7px 12px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:600;font-size:14px}.glchips .chip.on{background:var(--lila);color:#fff}
+.glchips select{flex:1 1 140px;min-width:0;padding:7px 10px;border-radius:999px;background:var(--soft);color:var(--ink);border:0;font:inherit;font-size:14px}
+.glcount{color:var(--mute);font-size:13px;margin:4px 0 8px}
+.glaz{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}.glaz a{min-width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:var(--soft);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
+.glL{margin:18px 0 8px;font-size:15px;color:var(--lila2);scroll-margin-top:70px}
+.gle{background:var(--card);border:1px solid var(--line,#ffffff14);border-radius:14px;padding:12px 14px;margin-bottom:8px}.gle b{font-size:15.5px}.gle p{margin:4px 0 6px;font-size:14px;line-height:1.45;color:var(--mute)}
+.gltag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--ink)}
+.gltopic{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;margin:0 0 12px;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:700;font-size:14.5px;text-align:left}
+.dev31fab{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;border-radius:50%;background:#1f1633;border:2px solid var(--lila);box-shadow:0 6px 18px #0006;font-size:22px;display:grid;place-items:center}
+.dev31fab i{position:absolute;top:-4px;right:-4px;background:#e11d48;color:#fff;font-style:normal;font-size:11px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.dev31ov{position:fixed;inset:0;z-index:200;background:#0009;display:flex;align-items:flex-end;justify-content:center}
+.dev31sh{background:var(--card,#1b1430);color:var(--ink);width:min(560px,100%);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.dev31sh h3{margin:0 0 6px}.dev31w{font-size:13px;color:var(--mute);margin:0 0 6px}.dev31q{font-size:13.5px;background:var(--soft);padding:8px 10px;border-radius:10px;margin:6px 0}
+.dev31tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.dev31tags button{padding:6px 10px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:600}.dev31tags button.on{background:var(--lila);color:#fff}
+.dev31sh textarea{width:100%;border-radius:12px;padding:10px;background:var(--bg,#120c22);color:var(--ink);border:1px solid var(--line,#ffffff22);font:inherit;font-size:16px}
+.dev31a{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.dev31info{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45}
+.dev31acts{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.dev31r{background:var(--card);border:1px solid var(--line,#ffffff14);border-left:4px solid #e11d48;border-radius:14px;padding:12px 14px;margin-bottom:10px}.dev31r.erledigt{border-left-color:#16a34a;opacity:.8}
+.dev31rh{display:flex;justify-content:space-between;color:var(--mute);font-size:12px}.dev31st{font-weight:700;text-transform:uppercase;font-size:11px}
+.dev31r>b{display:block;margin:4px 0;font-size:14.5px}.dev31r p{margin:4px 0;font-size:14px}.dev31fix{color:#16a34a;font-weight:600}
+.dev31tg{display:flex;flex-wrap:wrap;gap:4px}.dev31tg i{font-style:normal;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft)}
+.dev31ra{display:flex;gap:8px;margin-top:8px}.dev31ra button{padding:6px 10px;border-radius:10px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:600}
+.dev31sw{display:grid;gap:10px;font-size:14.5px}.dev31sw input{width:18px;height:18px;vertical-align:-3px;margin-right:8px;accent-color:var(--lila)}
+.dev31ref{font:600 12px ui-monospace,monospace;color:var(--mute);margin:2px 0 6px}
+.dev31 .dev31acts:last-child{grid-template-columns:1fr}
+.dev31fab{opacity:.85}
+body.dev31on #app{padding-bottom:72px}
+
 </style>
 </head>
 <body>
@@ -2768,7 +2798,7 @@ let view='home',ctx={};
 for(const b of document.querySelectorAll('#nav button'))b.innerHTML=ico(b.dataset.ic,20)+'<span>'+b.textContent+'</span>';
 function go(v,c={}){clearInterval(qtm);view=v;ctx=c;render();window.scrollTo(0,0)}
 function render(){hud();for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',String(b.dataset.go===(['games','game'].includes(view)?'games':['learn','lf','topic','lesson','quiz','result','sheet','cards'].includes(view)||(view==='drill'&&ctx.mode==='mix')?'learn':['track','profile'].includes(view)?'career':['bhw','bhp'].includes(view)?'bh':['exam','xrun','xcheck','xres','drill'].includes(view)?'info':view)));
- ({home,learn,lf:lfv,sheet,cards,bh,bhw,bhp,topic,lesson,quiz,result,games,game,profile,career,track,exam:examHome,info,xrun,xcheck,xres,drill,dash,avatar,noten,vok,vokd,vokq,vokg,extras,online,formeln})[view]()}
+ ({home,learn,lf:lfv,sheet,cards,bh,bhw,bhp,topic,lesson,quiz,result,games,game,profile,career,track,exam:examHome,info,xrun,xcheck,xres,drill,dash,avatar,noten,vok,vokd,vokq,vokg,extras,online,formeln,glossar,devrep})[view]()}
 
 const stageSVG=`<svg class="stage" viewBox="0 0 600 380" role="img" aria-label="Bühne mit Traverse und Scheinwerfern">
 <defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f" stop-opacity=".75"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></linearGradient>
@@ -9775,6 +9805,121 @@ if(typeof X30ADD!=='undefined')for(const k in X30ADD){const t=T.find(x=>x.id===k
 if(typeof TVIS!=='undefined'&&typeof VIS!=='undefined'){Object.assign(VIS,X30VIS);Object.assign(TVIS,{lnet:'x3lnet',tcode:'x3tc',strom:'x3strom',wetter:'x3wind',bmasch:'x3bm',health:'x3db',tour:'x3truck',beruf:'x3car'})}
 
 }
+
+/* ===== v31: Glossar ===== */
+const GL31={
+ma3:[['Executor','Regler oder Taste am grandMA3, auf dem eine Sequenz liegt und abgespielt wird.'],['Sequenz','Liste von Cues, die nacheinander mit GO abgefahren wird.'],['Cue','Gespeicherter Lichtzustand mit Zeiten (Fade, Delay) innerhalb einer Sequenz.'],['Preset','Gespeicherte Werte (z. B. Position, Farbe), die in Cues referenziert werden. Ändert man das Preset, ändern sich alle Cues mit.'],['Gruppe','Gespeicherte Auswahl von Fixtures, z. B. „alle Spots links“.'],['Programmer','Zwischenspeicher, in dem man Werte setzt, bevor man sie speichert.'],['Phaser','Effekt-Engine des grandMA3, die Werte zwischen Schritten bewegt.'],['Blind','Modus, in dem man programmiert, ohne dass die Bühne es zeigt.'],['Highlight','Hebt die ausgewählten Geräte hell und offen hervor, um sie zu finden.'],['Oops','Macht die letzte Aktion rückgängig.'],['Merge / Overwrite / Update','Speicheroptionen: dazufügen, komplett ersetzen oder nur bestehende Werte anpassen.'],['MA-Net3','Netzwerkprotokoll, mit dem Pulte, onPC und NPUs in einer Session zusammenarbeiten.'],['Session','Verbund mehrerer MA-Stationen, die dieselbe Showfile teilen.']],
+resolume:[['Clip','Ein Video, Bild oder Generator in einem Slot von Resolume.'],['Layer','Ebene in Resolume; obere Layer liegen über den unteren und werden gemischt.'],['Deck','Sammlung von Clips, zwischen denen man umschalten kann.'],['Composition','Gesamtes Projekt in Resolume mit Auflösung, Layern und Decks.'],['Advanced Output','Fenster für Ausgabe, Slices und Mapping auf Bildschirme oder Projektoren.'],['Slice','Ausschnitt der Composition, der auf einen Ausgang gelegt wird.'],['Mapping','Anpassen des Bildes an Flächen oder Objekte (z. B. mit Masken und Warping).'],['DXV','Codec von Resolume, der Videos schnell auf der Grafikkarte abspielt.'],['NDI','Protokoll, das Video in Echtzeit über das Netzwerk überträgt.'],['BPM-Sync','Clips und Effekte laufen im Takt der Musik.'],['Codec','Verfahren zum Komprimieren und Abspielen von Video oder Audio.']],
+qlab:[['Cue List','Liste aller Cues einer Show in QLab.'],['GO','Startet den nächsten Cue (Standardtaste Leertaste).'],['Pre-Wait / Post-Wait','Wartezeit vor bzw. nach einem Cue.'],['Auto-Continue / Auto-Follow','Der nächste Cue startet automatisch, gleichzeitig bzw. nach Ende.'],['Fade-Cue','Ändert Pegel oder Werte eines laufenden Cues über eine Zeit.'],['Group-Cue','Fasst mehrere Cues zusammen, die gemeinsam starten.'],['Show Mode','Modus, in dem nichts bearbeitet werden kann, nur abgefahren.'],['Panic','Blendet alle laufenden Cues schnell aus.'],['OSC','Open Sound Control: Netzwerkbefehle zum Steuern von QLab und anderen Geräten.'],['Workspace','Die QLab-Datei mit allen Cue-Listen und Medien.']],
+dante:[['Dante','Audio-over-IP-Protokoll von Audinate für viele Kanäle über normales Ethernet.'],['Dante Controller','Software zum Routen von Dante-Kanälen und Einstellen der Geräte.'],['Subscription','Verbindung eines Empfangs-Kanals mit einem Sende-Kanal in Dante.'],['Leader Clock','Gerät, das den Takt (Clock) für das ganze Dante-Netz vorgibt.'],['Latenz','Verzögerung eines Signals durch Übertragung oder Verarbeitung.'],['Primary / Secondary','Zwei getrennte Netze für redundante Dante-Übertragung.'],['AES67','Offener Standard für Audio über IP, mit dem Dante-Geräte und andere Systeme zusammenarbeiten können.'],['QoS','Quality of Service: Netzwerk priorisiert Clock- und Audiopakete.'],['Multicast','Ein Sender schickt an viele Empfänger gleichzeitig.'],['Flow','Datenstrom zwischen Dante-Geräten, der mehrere Kanäle bündelt.']],
+netz:[['IP-Adresse','Adresse eines Geräts im Netzwerk, z. B. 192.168.1.10.'],['Subnetzmaske','Legt fest, welcher Teil der IP-Adresse das Netz und welcher das Gerät beschreibt.'],['DHCP','Dienst, der Geräten automatisch IP-Adressen vergibt.'],['Switch','Verbindet Geräte im Netzwerk und leitet Daten gezielt weiter.'],['VLAN','Virtuelles Netz: trennt Datenverkehr auf demselben Switch.'],['Ping','Test, ob ein Gerät im Netz antwortet.'],['Glasfaser','Lichtleiter für lange Strecken ohne elektrische Störungen.'],['Singlemode / Multimode','Glasfaser-Arten: Singlemode für sehr lange, Multimode für kürzere Strecken.'],['Gateway','Übergang von einem Netz in ein anderes, z. B. ins Internet.'],['SSID','Name eines WLAN-Netzes.']],
+pyro:[['Bühnenpyrotechnik','Pyrotechnische Effekte für Bühne und Theater (Kategorien T1 und T2).'],['T1 / T2','Kategorien für Bühnenpyrotechnik; T2 nur mit Befähigungsschein.'],['Befähigungsschein','Nachweis nach Sprengstoffrecht, um bestimmte Pyrotechnik abzubrennen.'],['Sicherheitsabstand','Vorgeschriebener Abstand zwischen Effekt und Personen.'],['Haze','Feiner, gleichmäßiger Dunst, der Lichtstrahlen sichtbar macht.'],['Nebel','Dichter Effekt aus Fluid; kann Brandmelder auslösen.'],['Laserschutzbeauftragte:r','Person, die den sicheren Laserbetrieb überwacht (ab Klasse 3R).'],['MZB','Maximal zulässige Bestrahlung durch einen Laser.'],['CO2-Jet','Effekt, der eine weiße Kältesäule aus CO2 ausstößt.'],['Brandmelder-Abschaltung','Abschalten von Meldern für Nebel/Pyro nach Absprache, mit Brandwache.']],
+event:[['Sicherheitskonzept','Plan, wie Gefahren bei einer Veranstaltung erkannt und verhindert werden.'],['Räumungskonzept','Plan, wie Besucher im Notfall die Fläche sicher verlassen.'],['Crowd Management','Planen und Lenken von Besucherströmen.'],['Personendichte','Personen pro m², z. B. max. 2 P/m² bei Stehplätzen nach VStättVO.'],['Rettungsweg','Freizuhaltender Weg ins Freie, mind. 1,20 m breit.'],['Verantwortliche:r für Veranstaltungstechnik','Person, die nach VStättVO für den sicheren Betrieb der Technik zuständig ist.'],['Akkreditierung','Zugangsberechtigung (Pass, Bändchen) für Crew, Presse und Künstler.'],['Ordnungsdienst','Personal, das Einlass, Wege und Ordnung sichert.'],['Lagezentrum','Zentrale Stelle, an der im Ernstfall Entscheidungen getroffen werden.']],
+medien:[['Urheberrecht','Schützt Werke (Musik, Bilder, Texte) und ihre Schöpfer.'],['Nutzungsrecht','Erlaubnis, ein Werk auf bestimmte Weise zu nutzen.'],['GEMA','Verwertungsgesellschaft für Musik; Musiknutzung bei Events muss gemeldet werden.'],['Recht am eigenen Bild','Personen dürfen meist selbst bestimmen, ob Bilder von ihnen veröffentlicht werden.'],['DSGVO','Datenschutz-Grundverordnung: Regeln für personenbezogene Daten.'],['Creative Commons','Lizenzen, mit denen Urheber ihre Werke unter Bedingungen freigeben.'],['Stock-Material','Gekaufte oder lizenzierte Bilder, Videos oder Musik.'],['Künstlersozialabgabe','Abgabe von Firmen, die regelmäßig selbstständige Künstler beauftragen.']],
+stream:[['Blende','Öffnung im Objektiv; steuert Licht und Schärfentiefe.'],['ISO / Gain','Verstärkung des Kamerasignals; zu hoch erzeugt Rauschen.'],['Weißabgleich','Anpassung der Kamera an die Farbtemperatur des Lichts.'],['Bildmischer','Gerät zum Umschalten und Mischen mehrerer Kamerasignale.'],['Encoder','Wandelt das Bild in einen Stream (z. B. RTMP/SRT) um.'],['Bitrate','Datenmenge pro Sekunde; bestimmt Qualität und Bandbreite.'],['SRT','Protokoll für stabile Video-Übertragung über das Internet.'],['Multicam','Produktion mit mehreren Kameras und Regie.'],['Hybrides Event','Veranstaltung mit Publikum vor Ort und online.'],['Tally','Rotes Licht an der Kamera, das zeigt: diese Kamera ist live.']],
+funk:[['Intermodulation','Störfrequenzen, die entstehen, wenn mehrere Funkfrequenzen sich mischen.'],['Frequenzplan','Plan, welche Strecke auf welcher Frequenz läuft, ohne Störungen.'],['Diversity','Empfang mit zwei Antennen, um Aussetzer zu vermeiden.'],['In-Ear-Monitoring','Monitorsignal per Funk in Ohrhörer statt über Wedges.'],['Intercom','Sprechverbindung der Crew, kabelgebunden oder per Funk.'],['Allgemeinzuteilung','Frequenzbereiche, die ohne Einzelanmeldung genutzt werden dürfen.'],['Frequenzzuteilung','Genehmigung der Bundesnetzagentur für bestimmte Frequenzen.'],['Scan','Messung, welche Frequenzen vor Ort schon belegt sind.'],['Antennensplitter','Verteilt ein Antennensignal auf mehrere Empfänger.']],
+green:[['Green Event','Veranstaltung, die Energie, Abfall und Emissionen bewusst gering hält.'],['CO2-Bilanz','Berechnung der Treibhausgase einer Veranstaltung.'],['LED-Umrüstung','Ersatz von Halogen- durch LED-Scheinwerfer; spart viel Energie.'],['Reststofflogistik','Planung, wie Abfälle getrennt und entsorgt werden.'],['Kreislaufwirtschaft','Material wird wiederverwendet statt weggeworfen.'],['Energiemonitoring','Messen des Stromverbrauchs, um Einsparungen zu finden.'],['Ökostrom','Strom aus erneuerbaren Quellen.']],
+lnet:[['Art-Net','Protokoll, das DMX-Daten über Ethernet überträgt.'],['sACN','Streaming ACN (E1.31): Standard für DMX über Netzwerk mit Prioritäten.'],['Universe','512 DMX-Kanäle; im Netzwerk lassen sich viele Universen übertragen.'],['RDM','Remote Device Management: Geräte über die DMX-Leitung einstellen und abfragen.'],['Node','Gerät, das Netzwerk-Daten in DMX umwandelt (und umgekehrt).'],['Unicast / Broadcast','Gezielt an ein Gerät bzw. an alle im Netz senden.'],['Merge (HTP/LTP)','Zusammenführen zweier Quellen: höchster Wert gewinnt bzw. letzter Wert gewinnt.']],
+tcode:[['SMPTE-Timecode','Zeitcode im Format Stunden:Minuten:Sekunden:Frames zur Synchronisation.'],['LTC','Linear Timecode: Timecode als Audiosignal.'],['MTC','MIDI Timecode: Timecode über MIDI.'],['Framerate','Bilder pro Sekunde, z. B. 25 fps in Europa.'],['MIDI','Digitales Protokoll für Musikinstrumente und Steuerbefehle.'],['OSC','Open Sound Control: flexible Steuerbefehle über das Netzwerk.'],['Chase / Freewheel','Gerät folgt dem Timecode bzw. läuft bei Aussetzern kurz selbst weiter.']],
+strom:[['Stromaggregat','Generator, der mobil Strom erzeugt.'],['Lastverteilung','Verbraucher gleichmäßig auf die drei Außenleiter L1, L2, L3 aufteilen.'],['Schieflast','Ungleiche Belastung der drei Phasen.'],['USV','Unterbrechungsfreie Stromversorgung: überbrückt Ausfälle mit Akku.'],['CEE','Rote (400 V) bzw. blaue (230 V) Industriesteckverbindung.'],['Unterverteiler','Verteilt den Strom vor Ort auf Stromkreise mit Sicherungen und RCD.'],['RCD','Fehlerstrom-Schutzschalter (FI), löst bei Fehlerstrom aus, meist 30 mA.'],['Erdung','Leitende Verbindung zur Erde zum Schutz vor gefährlichen Spannungen.']],
+wetter:[['Windmessung','Messung der Windgeschwindigkeit (Anemometer) an Bühne und Dach.'],['Windlastgrenze','Höchste Windstärke, bis zu der eine Konstruktion betrieben werden darf.'],['Unwetterplan','Festgelegte Schritte bei Wind, Gewitter oder Starkregen.'],['Gewitterabstand','Zeit zwischen Blitz und Donner: unter 30 s heißt Gefahr.'],['Beaufort','Skala für Windstärke von 0 bis 12.'],['Ballast','Gewichte, die Bühnen und Aufbauten gegen Wind sichern.']],
+bmasch:[['Bühnenhaus','Teil des Theaters mit Bühne, Schnürboden und Unterbühne.'],['Schnürboden','Bereich über der Bühne, in dem die Züge hängen.'],['Zug','Stange oder Prospekt, die hochgezogen oder abgesenkt wird.'],['Gegengewichtszug','Handzug, bei dem Gewichte die Last ausgleichen.'],['Eiserner Vorhang','Brandschutzvorhang zwischen Bühne und Zuschauerraum.'],['Versenkung','Bühnenteil, das abgesenkt oder gehoben werden kann.'],['Drehbühne','Bühnenteil, das sich drehen lässt.']],
+health:[['Gehörschutz','Pflicht ab 85 dB(A) Tagesdosis; z. B. Otoplastik.'],['Otoplastik','Individuell angepasster Gehörschutz.'],['Tinnitus','Dauerhaftes Ohrgeräusch, oft Folge von Lärm.'],['Lastenhandhabung','Richtiges Heben: in die Knie, Rücken gerade, Last nah am Körper.'],['Ruhezeit','Mind. 11 Stunden Pause zwischen zwei Arbeitstagen (ArbZG).'],['Auslösewerte','80 und 85 dB(A): ab hier gelten Pflichten zum Lärmschutz.']],
+tour:[['Ladungssicherung','Sichern der Ladung im Truck gegen Verrutschen (Gurte, Sperrbalken).'],['Carnet ATA','Zolldokument für vorübergehende Ein- und Ausfuhr von Equipment.'],['Truckpack','Packplan für den Truck: schwer unten, Reihenfolge nach Abbau.'],['Load-in / Load-out','Ein- bzw. Ausladen des Equipments am Veranstaltungsort.'],['Rider','Technische und organisatorische Anforderungen einer Produktion.'],['Advance','Vorab-Klärung mit der Location vor dem Showtag.'],['Day Sheet','Tagesplan mit Zeiten, Adressen und Ansprechpartnern.']],
+beruf:[['Meister:in für Veranstaltungstechnik','Aufstiegsfortbildung (IHK) mit Fachrichtungen Bühne/Studio, Beleuchtung, Halle.'],['Freelancer','Selbstständige Fachkraft, die auf Rechnung für verschiedene Firmen arbeitet.'],['Scheinselbstständigkeit','Formal selbstständig, aber faktisch wie angestellt; rechtlich riskant.'],['Gewerbeanmeldung','Anmeldung einer selbstständigen Tätigkeit beim Gewerbeamt.'],['Tagessatz','Vereinbarter Preis pro Arbeitstag als Freelancer.'],['Weiterbildung','Zusatzqualifikationen, z. B. Rigging (SQQ), Pulte, Netzwerk.'],['Bachelor Veranstaltungstechnik','Studium, z. B. Theater- und Veranstaltungstechnik.']]
+};
+const strip31=h=>String(h).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+let GLC31=null;
+function glAll31(){if(GLC31)return GLC31;const out=[],seen=new Map();
+ const add=(a,b,tid,src)=>{a=strip31(a);b=strip31(b);if(!a||!b)return;const k=a.toLowerCase();if(seen.has(k))return;seen.set(k,1);out.push({a,b,t:tid,s:src})};
+ for(const id in GL31)for(const [a,b] of GL31[id])if(T.some(t=>t.id===id))add(a,b,id,'g');
+ try{for(const [a,b,tid] of terms())add(a,b,tid,'l')}catch(e){}
+ try{if(typeof PAIRS!=='undefined')for(const p of PAIRS)if(Array.isArray(p)&&p.length>=2)add(p[0],p[1],'','p')}catch(e){}
+ out.sort((x,y)=>x.a.localeCompare(y.a,'de',{sensitivity:'base'}));return GLC31=out}
+function glossar(){const all=glAll31(),f=ctx.f||'all',q=(ctx.q||'').toLowerCase();
+ const xs=T.filter(t=>t.x),ins=t=>!t||!getT(t)?false:true;
+ const ok=e=>{const t=e.t?getT(e.t):null;if(f==='lf'&&(!t||t.x))return false;if(f==='x'&&(!t||!t.x))return false;if(f!=='all'&&f!=='lf'&&f!=='x'&&e.t!==f)return false;return !q||e.a.toLowerCase().includes(q)||e.b.toLowerCase().includes(q)};
+ const list=all.filter(ok);const groups={};for(const e of list){let L=e.a[0].toUpperCase();L=L.normalize('NFD')[0];if(!/[A-Z]/.test(L))L='#';(groups[L]=groups[L]||[]).push(e)}
+ const ks=Object.keys(groups).sort();
+ const chip=(k,l)=>`<button class="chip ${f===k?'on':''}" data-glf="${k}">${l}</button>`;
+ app.innerHTML=phead(null,'Glossar','')+`<section><div class="wrap gl31">
+ <input id="glq" class="glq" type="search" placeholder="Begriff suchen …" value="${(ctx.q||'').replace(/"/g,'&quot;')}">
+ <div class="glchips">${chip('all','Alle')}${chip('lf','Lernfelder')}${chip('x','Extras')}<select id="glt"><option value="">Thema …</option>${T.map(t=>`<option value="${t.id}" ${f===t.id?'selected':''}>${t.x?'Extra: ':''}${t.name}</option>`).join('')}</select></div>
+ <p class="glcount">${list.length} Begriffe</p>
+ <div class="glaz">${ks.map(k=>`<a data-gla="${k}">${k}</a>`).join('')}</div>
+ ${ks.map(k=>`<h3 class="glL" id="gl_${k}">${k}</h3>${groups[k].map(e=>{const t=e.t?getT(e.t):null;return`<div class="gle"><b>${e.a}</b><p>${e.b}</p>${t?`<button class="gltag" data-glt="${t.id}" style="--c:${t.col||'var(--lila)'}">${t.name}</button>`:''}</div>`}).join('')}`).join('')}
+ ${list.length?'':'<p class="glcount">Nichts gefunden.</p>'}
+ </div></section>`;
+ const i=$('glq');i.oninput=()=>{ctx.q=i.value;const p=i.selectionStart;glossar();const j=$('glq');j.focus();try{j.setSelectionRange(p,p)}catch(e){}};
+ app.querySelectorAll('[data-glf]').forEach(b=>b.onclick=()=>{ctx.f=b.dataset.glf;glossar()});
+ $('glt').onchange=e=>{ctx.f=e.target.value||'all';glossar()};
+ app.querySelectorAll('[data-gla]').forEach(a=>a.onclick=()=>{const h=$('gl_'+a.dataset.gla);h&&h.scrollIntoView({behavior:'smooth',block:'start'})});
+ app.querySelectorAll('[data-glt]').forEach(b=>b.onclick=()=>go('topic',{t:b.dataset.glt}));
+}
+{const _x31=extras;extras=function(){_x31();const b=app.querySelector('.xbig');if(b&&!b.querySelector('[data-go="glossar"]'))b.insertAdjacentHTML('beforeend',`<button class="xcard" data-go="glossar" style="--ac:#0e7490"><span class="xi">${ico('book',30)}</span><span><b>Glossar</b><small>${glAll31().length} Fachbegriffe von A bis Z, auch aus den Extras</small></span></button>`);const g=app.querySelector('[data-go="glossar"]');if(g)g.onclick=()=>go('glossar',{f:'all'})}}
+{const _t31=topic;topic=function(){_t31();try{const t=getT(ctx.t);const n=glAll31().filter(e=>e.t===t.id).length;if(!n)return;const a=app.querySelector('.reader, .wrap');const box=document.createElement('button');box.className='gltopic';box.innerHTML=`${ico('book',18)} Glossar: ${n} Begriffe zu ${t.name}`;box.onclick=()=>go('glossar',{f:t.id});const w=app.querySelector('section .wrap');if(!w)return;const c=w.querySelector('.lzbtn, [id^="tpdf"], .acts')||w.children[1];if(c&&c.parentNode)c.parentNode.insertBefore(box,c.nextSibling);else w.prepend(box)}catch(e){}}}
+{const _c31=cur21;cur21=function(){return view==='glossar'?'extras':_c31()}}
+
+/* ===== v31: Entwicklermodus + Problem melden ===== */
+const DEVTAGS31=['Antwort falsch','Info fehlt in Lektion','Frage doppelt','Frage unklar','Tippfehler','Layout verschoben','Bild fehlt/falsch','Spiel-Bug','Idee'];
+function devWhere31(){const o={v:view};try{if(ctx.t){const t=getT(ctx.t);o.t=ctx.t;o.tn=t&&t.name}
+ if(typeof ctx.i==='number'){o.i=ctx.i;const t=getT(ctx.t);o.ln=t&&t.L[ctx.i]&&t.L[ctx.i].t}
+ if(view==='lesson'){o.p=ctx.p;try{const c=cardsOf(getT(ctx.t),ctx.i)[Math.min(ctx.p,99)];o.card=c&&strip31(c.h||'').slice(0,80)}catch(e){}}
+ if(view==='quiz'&&ctx.qs){const q=ctx.qs[ctx.n];if(q){o.ref=q.ref;o.q=strip31(q.q).slice(0,300);o.opts=q.o.map(x=>(x.ok?'✓ ':'')+strip31(x.x)).join(' | ').slice(0,400)}}
+ if(view==='game'||view==='result'&&ctx.g)o.g=ctx.g;
+ if(ctx.f&&view==='glossar')o.f=ctx.f}catch(e){}return o}
+function devLabel31(o){return [o.tn,o.ln&&('L'+(o.i+1)+' '+o.ln),o.card&&('Karte '+(o.p+1)+': '+o.card),o.g&&('Spiel '+o.g),!o.tn&&!o.g?('Ansicht '+o.v):''].filter(Boolean).join(' · ')}
+function devReport31(){const o=devWhere31();let sel=new Set();
+ const ov=document.createElement('div');ov.className='dev31ov';ov.innerHTML=`<div class="dev31sh" role="dialog" aria-label="Problem melden"><h3>Problem melden</h3>
+ <p class="dev31w">${devLabel31(o)}</p>${o.q?`<p class="dev31q"><b>Frage:</b> ${o.q}</p>`:''}
+ <div class="dev31tags">${DEVTAGS31.map(t=>`<button data-tg="${t}">${t}</button>`).join('')}</div>
+ <textarea id="dev31t" rows="4" placeholder="Was ist falsch, und wie soll es sein?"></textarea>
+ <div class="dev31a"><button class="btn ghost" id="dev31x">Abbrechen</button><button class="btn" id="dev31s">Speichern</button></div></div>`;
+ document.body.append(ov);
+ ov.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const t=b.dataset.tg;sel.has(t)?sel.delete(t):sel.add(t);b.classList.toggle('on')});
+ const close=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)close()};$('dev31x').onclick=close;
+ $('dev31s').onclick=()=>{const txt=$('dev31t').value.trim();if(!txt&&!sel.size)return toast('Bitte kurz beschreiben oder einen Punkt antippen');
+  S.rep=S.rep||[];S.rep.unshift(Object.assign({id:Date.now().toString(36),ts:new Date().toISOString().slice(0,16).replace('T',' '),txt,tags:[...sel],st:'offen'},o));save();close();toast('Gemeldet. Sag mir im Chat „Meldungen fixen“.');devFab31()};
+ setTimeout(()=>$('dev31t').focus(),50)}
+function devFab31(){document.body.classList.toggle('dev31on',!!S.dev);let f=$('dev31fab');if(!S.dev){if(f)f.remove();return}
+ if(!f){f=document.createElement('button');f.id='dev31fab';f.className='dev31fab';f.setAttribute('aria-label','Problem melden');f.onclick=devReport31;document.body.append(f)}
+ const n=(S.rep||[]).filter(r=>r.st!=='erledigt').length;f.innerHTML=`<span>🐞</span>${n?`<i>${n}</i>`:''}`;f.style.display=view==='devrep'?'none':''}
+function repText31(rs){return rs.map((r,k)=>`#${k+1} [${r.st}] ${r.ts}\nOrt: ${devLabel31(r)}${r.ref?' (ref '+r.ref+')':''}\n${r.q?'Frage: '+r.q+'\nAntworten: '+r.opts+'\n':''}${r.tags&&r.tags.length?'Art: '+r.tags.join(', ')+'\n':''}${r.txt?'Text: '+r.txt+'\n':''}`).join('\n')}
+function devrep(){const rs=S.rep||[],f=ctx.f||'offen',ls=rs.filter(r=>f==='alle'||r.st===f);
+ app.innerHTML=phead(null,'Entwicklermodus','')+`<section><div class="wrap dev31">
+ <div class="dev31info"><b>So geht's:</b> Mit dem 🐞-Knopf unten links meldest du ein Problem, und zwar genau dort, wo es passiert (Frage, Karte, Spiel). Sag mir danach im Chat „Meldungen fixen“. Ich lese sie direkt aus der App, korrigiere sie und markiere sie hier als erledigt. In der Web-Version tippst du auf „Alle kopieren“ und fügst den Text im Chat ein.</div>
+ <div class="glchips"><button class="chip ${f==='offen'?'on':''}" data-df="offen">Offen (${rs.filter(r=>r.st==='offen').length})</button><button class="chip ${f==='erledigt'?'on':''}" data-df="erledigt">Erledigt (${rs.filter(r=>r.st==='erledigt').length})</button><button class="chip ${f==='alle'?'on':''}" data-df="alle">Alle</button></div>
+ <div class="acts dev31acts"><button class="btn" id="dcopy">Alle kopieren</button><button class="btn ghost" id="dnew">Neue Meldung</button></div>
+ ${ls.length?ls.map(r=>`<div class="dev31r ${r.st}"><div class="dev31rh"><small>${r.ts}</small><span class="dev31st">${r.st}</span></div><b>${devLabel31(r)}</b>${r.q?`<p class="dev31q">${r.q}</p>`:''}${r.tags&&r.tags.length?`<div class="dev31tg">${r.tags.map(t=>`<i>${t}</i>`).join('')}</div>`:''}${r.txt?`<p>${r.txt}</p>`:''}${r.fix?`<p class="dev31fix">✔ ${r.fix}</p>`:''}
+  <div class="dev31ra">${r.t?`<button data-dopen="${r.id}">Öffnen</button>`:''}<button data-dst="${r.id}">${r.st==='offen'?'Erledigt':'Wieder offen'}</button><button data-ddel="${r.id}">Löschen</button></div></div>`).join(''):'<p class="glcount">Keine Meldungen.</p>'}
+ <h3 class="glL">Zugriff</h3>
+ <div class="dev31sw"><label><input type="checkbox" id="dall" ${S.devAll?'checked':''}> Alle Spiele ohne Level-Sperre öffnen</label><label><input type="checkbox" id="dref" ${S.devRef?'checked':''}> Fragen-IDs im Quiz anzeigen</label></div>
+ <div class="acts dev31acts"><button class="btn ghost" id="doff">Entwicklermodus aus</button></div>
+ </div></section>`;
+ app.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{ctx.f=b.dataset.df;devrep()});
+ const find=id=>rs.find(r=>r.id===id);
+ app.querySelectorAll('[data-dst]').forEach(b=>b.onclick=()=>{const r=find(b.dataset.dst);r.st=r.st==='offen'?'erledigt':'offen';save();devrep()});
+ app.querySelectorAll('[data-ddel]').forEach(b=>b.onclick=()=>{S.rep=rs.filter(r=>r.id!==b.dataset.ddel);save();devrep()});
+ app.querySelectorAll('[data-dopen]').forEach(b=>b.onclick=()=>{const r=find(b.dataset.dopen);if(r.v==='quiz'||r.v==='lesson'||r.v==='result')go('lesson',{t:r.t,i:r.i||0,p:r.p||0});else go('topic',{t:r.t})});
+ $('dcopy').onclick=async()=>{const t=repText31(ls.length?ls:rs);try{await navigator.clipboard.writeText(t);toast('Kopiert. Jetzt im Chat einfügen.')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy');toast('Kopiert.')}catch(_){}a.remove()}};
+ $('dnew').onclick=devReport31;
+ $('dall').onchange=e=>{S.devAll=e.target.checked;save()};$('dref').onchange=e=>{S.devRef=e.target.checked;save()};
+ $('doff').onclick=()=>{S.dev=false;save();devFab31();go('home')};
+}
+/* Spiele ohne Sperre */
+{const _g31=games;games=function(){_g31();if(!(S.dev&&S.devAll))return;for(const b of app.querySelectorAll('.game.locked')){const g=G[[...app.querySelectorAll('.game')].indexOf(b)];if(!g)continue;b.classList.remove('locked');b.removeAttribute('aria-disabled');b.dataset.game=g.id;b.onclick=()=>go('game',{g:g.id})}}}
+/* Quiz: ID + Melden-Link */
+{const _q31=quiz;quiz=function(){_q31();if(!S.dev)return;const q=ctx.qs&&ctx.qs[ctx.n];const h=app.querySelector('.qhead');if(h&&q&&S.devRef)h.insertAdjacentHTML('afterend',`<p class="dev31ref">${q.ref}</p>`)}}
+/* Menü: Schalter + Meldungen */
+{const _dm=drawMenu;drawMenu=function(){_dm();const p=document.querySelector('.dpanel');if(!p)return;
+ if(S.dev){const l=$('dlist');if(l&&!l.querySelector('[data-dgo="devrep"]')){const n=(S.rep||[]).filter(r=>r.st!=='erledigt').length;l.insertAdjacentHTML('beforeend',`<h4>Entwickler</h4><button data-dgo="devrep" ${view==='devrep'?'aria-current="true"':''}>${ico('star',20)}<span>Meldungen${n?' ('+n+')':''}</span></button>`)}}
+ if(p.querySelector('#mdev'))return;const b=document.createElement('button');b.id='mdev';b.className='msnd';
+ const lab=()=>b.innerHTML=`<span>🐞</span>Entwicklermodus ${S.dev?'an':'aus'}`;lab();
+ b.onclick=()=>{S.dev=!S.dev;save();lab();devFab31();drawMenu();toast(S.dev?'Entwicklermodus an: 🐞 unten links meldet Probleme':'Entwicklermodus aus')};
+ const ms=p.querySelector('#msnd');if(ms)ms.after(b);else{const mo=p.querySelector('#mout');if(mo)mo.before(b);else p.append(b)}}}
+{const _c31d=cur21;cur21=function(){return view==='devrep'?'devrep':_c31d()}}
+try{new MutationObserver(()=>devFab31()).observe(app,{childList:true})}catch(e){}
+setTimeout(devFab31,300);
 
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}
