@@ -10368,6 +10368,11 @@ G2.mem=()=>{const d=S.gd||'m',R=5,base=d==='l'?3:d==='s'?5:4,seeT=d==='l'?12:d==
   show()};
  next()};
 
+/* ===== v36: Entwicklermodus entfernt (Lokxi-Wunsch) ===== */
+S.dev=false;S.devAll=false;S.devRef=false;
+{const _dm36=drawMenu;drawMenu=function(){S.dev=false;_dm36();document.querySelectorAll('#mdev,[data-dgo="devrep"]').forEach(e=>e.remove());const l=$('dlist');if(l)l.querySelectorAll('h4').forEach(h=>{if(/Entwickler/.test(h.textContent))h.remove()})}}
+{const _r36=render;render=function(){S.dev=false;if(view==='devrep')view='home';_r36();document.querySelectorAll('#dev31fab,.dev31in,.dev31qb').forEach(e=>e.remove());document.body.classList.remove('dev31on')}}
+
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}
  const tp=e.target.closest('[data-topic]');if(tp)return go('topic',{t:tp.dataset.topic});
