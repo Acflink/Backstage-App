@@ -10580,6 +10580,300 @@ function qzRes41(){const c=ctx,ok=c.sc>=.8,pc=Math.round(c.sc*100),t=c.qz!=='all
 {const _b41=bump;bump=function(f){_b41(f);if(f==='pass'){const w=wkS();w.pass2=w.pass}};
  const w=wkS();if((w.pass||0)>(w.pass2||0)){w.pass2=w.pass;checkBadges();save()}}
 
+/* ===== an41: animierte Grafiken in Lektionen (Thread „Lektionen inhaltlich pflegen“) ===== */
+{
+const T41=(x,y,s,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" style="font:${o.w||600} ${o.s||12}px Inter,sans-serif;fill:${o.c||'var(--ink)'}">${s}</text>`;
+const A41=(b,h,cap)=>`<figure class="vis a41"><svg viewBox="0 0 340 ${h}" role="img" aria-label="${cap.replace(/<[^>]+>/g,'').replace(/"/g,'')}">${b}</svg><figcaption>${cap}</figcaption></figure>`;
+const an41=(a,v,d,x='')=>`<animate attributeName="${a}" values="${v}" dur="${d}s" repeatCount="indefinite"${x}/>`;
+const mv41=(p,d,b=0)=>`<animateMotion dur="${d}s" begin="${b}s" repeatCount="indefinite" path="${p}"/>`;
+const tr41=(t,v,d,x='')=>`<animateTransform attributeName="transform" type="${t}" values="${v}" dur="${d}s" repeatCount="indefinite"${x}/>`;
+const dots41=(p,n,d,c='#facc15',r=4)=>Array.from({length:n},(_,i)=>`<circle r="${r}" fill="${c}">${mv41(p,d,-(d/n)*i)}</circle>`).join('');
+const L='#7c3aed',Y='#facc15',G='#22c55e',R='#ef4444',B='#38bdf8',O='#f97316',K='var(--ink)',M='var(--mute)',SO='var(--soft)';
+const sine41=(x0,y0,w,a,per,ph=0)=>{let d='';for(let i=0;i<=60;i++){const x=x0+w*i/60,y=y0-a*Math.sin(2*Math.PI*per*i/60+ph);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d};
+
+const AN41={
+/* ---------- Elektro ---------- */
+ohm:A41(`<rect x="40" y="30" width="260" height="110" rx="18" fill="none" stroke="${K}" stroke-width="4"/>
+<rect x="22" y="62" width="36" height="46" rx="6" fill="${L}"/>${T41(40,80,'+',{c:'#fff',w:800,s:16})}${T41(40,102,'–',{c:'#fff',w:800,s:16})}
+<rect x="150" y="18" width="60" height="24" rx="5" fill="${SO}" stroke="${O}" stroke-width="3"/>${T41(180,35,'R',{w:800,c:O})}
+<circle cx="300" cy="85" r="20" fill="${Y}">${an41('opacity','.35;1;.35',1.6)}</circle><path d="M290 85h20M300 75v20" stroke="#92400e" stroke-width="2"/>
+${dots41('M58 62V30H300V140H40V108',14,5,Y,4)}
+${T41(110,70,'U = R · I',{w:800,s:16,c:L})}${T41(200,115,'I fließt im Kreis',{s:11,c:M})}`,160,'Stromkreis: Die Spannung treibt den Strom durch den Widerstand, die Lampe leuchtet'),
+ac:A41(`<line x1="20" y1="80" x2="330" y2="80" stroke="${M}" stroke-width="1.5"/><line x1="100" y1="20" x2="100" y2="140" stroke="${M}" stroke-width="1"/>
+<circle cx="55" cy="80" r="40" fill="none" stroke="${M}" stroke-dasharray="3 3"/>
+<g>${tr41('rotate','0 55 80;-360 55 80',2)}<line x1="55" y1="80" x2="95" y2="80" stroke="${L}" stroke-width="4"/><circle cx="95" cy="80" r="5" fill="${L}"/></g>
+<path d="${sine41(100,80,220,40,1)}" fill="none" stroke="${L}" stroke-width="3" stroke-dasharray="400" stroke-dashoffset="400">${an41('stroke-dashoffset','400;0',2)}</path>
+${T41(210,32,'Û = 325 V (Spitze)',{s:11,c:M})}${T41(210,150,'1 Periode = 20 ms → 50 Hz',{s:11,c:M})}`,160,'Wechselspannung: Ein Zeiger dreht sich, daraus entsteht die Sinuskurve'),
+drei:A41(`<line x1="20" y1="80" x2="330" y2="80" stroke="${M}"/>
+<path d="${sine41(20,80,300,45,2)}" fill="none" stroke="#8b5a2b" stroke-width="3"/><path d="${sine41(20,80,300,45,2,-2.094)}" fill="none" stroke="#111" stroke-width="3"/><path d="${sine41(20,80,300,45,2,-4.189)}" fill="none" stroke="#9ca3af" stroke-width="3"/>
+<line x1="20" y1="25" x2="20" y2="135" stroke="${L}" stroke-width="2">${an41('x1','20;320',4)}${an41('x2','20;320',4)}</line>
+${T41(60,150,'L1',{w:800,c:'#8b5a2b'})}${T41(170,150,'L2',{w:800})}${T41(280,150,'L3',{w:800,c:'#9ca3af'})}${T41(170,20,'je 120° versetzt · 230 V gegen N · 400 V zwischen L',{s:10.5,c:M})}`,160,'Drehstrom: drei Außenleiter, zeitlich um 120° versetzt'),
+reihe:A41(`${T41(85,18,'Reihe',{w:800})}${T41(255,18,'Parallel',{w:800})}
+<rect x="20" y="30" width="130" height="110" rx="10" fill="none" stroke="${K}" stroke-width="3"/><rect x="45" y="22" width="30" height="16" fill="${O}"/><rect x="95" y="22" width="30" height="16" fill="${O}"/>
+${dots41('M20 30H150V140H20Z',10,4,Y,3.5)}${T41(85,92,'ein Weg',{s:11,c:M})}${T41(85,108,'R = R₁ + R₂',{s:11,w:700})}
+<rect x="190" y="30" width="130" height="110" rx="10" fill="none" stroke="${K}" stroke-width="3"/><line x1="190" y1="85" x2="320" y2="85" stroke="${K}" stroke-width="3"/><rect x="240" y="22" width="30" height="16" fill="${O}"/><rect x="240" y="77" width="30" height="16" fill="${O}"/>
+${dots41('M190 140V30H320V140Z',8,4,Y,3.5)}${dots41('M190 140V85H320V140Z',6,3,B,3.5)}${T41(255,112,'mehrere Wege',{s:11,c:M})}${T41(255,128,'U überall gleich',{s:11,w:700})}`,150,'Reihe: ein Stromweg. Parallel: Strom teilt sich auf'),
+rcd:A41(`<rect x="20" y="40" width="70" height="80" rx="10" fill="${SO}" stroke="${G}" stroke-width="3"/>${T41(55,72,'RCD',{w:800})}${T41(55,90,'30 mA',{s:11,c:G,w:700})}
+<rect x="44" y="96" width="22" height="16" rx="3" fill="${G}">${an41('fill',`${G};${G};${R};${R}`,4,' keyTimes="0;.55;.6;1"')}</rect>
+<line x1="90" y1="60" x2="250" y2="60" stroke="#8b5a2b" stroke-width="4"/><line x1="90" y1="100" x2="250" y2="100" stroke="${B}" stroke-width="4"/>
+<rect x="250" y="45" width="60" height="70" rx="8" fill="${SO}" stroke="${K}" stroke-width="2"/>${T41(280,85,'Gerät',{s:11})}
+<path d="M300 115l-30 30" stroke="${R}" stroke-width="3" stroke-dasharray="5 4" opacity="0">${an41('opacity','0;0;1;1;0',4,' keyTimes="0;.3;.35;.6;1"')}</path>
+<circle cx="262" cy="150" r="8" fill="${K}"/><path d="M262 158v16M250 166h24" stroke="${K}" stroke-width="3"/>
+${dots41('M100 60H250',4,1.2,Y,3.5)}
+${T41(170,30,'hin = zurück? Sonst Abschaltung!',{s:11,c:M})}${T41(170,140,'Fehlerstrom über den Körper',{s:11,c:R,w:700})}`,175,'RCD vergleicht Hin- und Rückstrom. Fehlt Strom, schaltet er in Millisekunden ab'),
+fuse:A41(`<rect x="60" y="50" width="220" height="50" rx="25" fill="${SO}" stroke="${K}" stroke-width="3"/>
+<path d="M80 75H260" stroke="${O}" stroke-width="4">${an41('stroke',`${O};${O};${R};${R};transparent;transparent`,4,' keyTimes="0;.3;.45;.55;.6;1"')}${an41('stroke-width','4;4;6;6;0;0',4,' keyTimes="0;.3;.45;.55;.6;1"')}</path>
+<circle cx="170" cy="75" r="0" fill="${Y}">${an41('r','0;0;18;0;0',4,' keyTimes="0;.5;.56;.62;1"')}</circle>
+<g>${an41('opacity','1;1;0;0',4,' keyTimes="0;.55;.6;1"')}${dots41('M20 75H320',5,1,Y,3.5)}</g>
+<line x1="20" y1="75" x2="60" y2="75" stroke="${K}" stroke-width="3"/><line x1="280" y1="75" x2="320" y2="75" stroke="${K}" stroke-width="3"/>
+${T41(170,35,'zu viel Strom → Schmelzleiter wird heiß',{s:11,c:M})}${T41(170,130,'Stromkreis getrennt',{s:12,w:800,c:R})}`,145,'Sicherung: Bei Überlast oder Kurzschluss schmilzt der Leiter und trennt den Kreis'),
+fuenf:A41(['Freischalten','Gegen Wiedereinschalten sichern','Spannungsfreiheit feststellen','Erden und kurzschließen','Benachbarte Teile abdecken'].map((s,i)=>`<g><rect x="20" y="${12+i*30}" width="300" height="24" rx="8" fill="${L}"><animate attributeName="opacity" values=".35;1;1;.35" keyTimes="0;${(i/5).toFixed(2)};${((i+1)/5).toFixed(2)};1" dur="7.5s" repeatCount="indefinite" calcMode="discrete"/></rect>${T41(36,29+i*30,String(i+1),{w:800,c:'#fff',a:'start'})}${T41(56,29+i*30,s,{a:'start',c:'#fff',w:700})}</g>`).join(''),165,'Die 5 Sicherheitsregeln, immer in dieser Reihenfolge'),
+leistung:A41(`<rect x="30" y="40" width="80" height="70" rx="10" fill="${SO}" stroke="${L}" stroke-width="2"/>${T41(70,70,'U',{w:800,s:20,c:L})}${T41(70,92,'230 V',{s:11,c:M})}
+${T41(130,82,'×',{w:800,s:22})}<rect x="150" y="40" width="80" height="70" rx="10" fill="${SO}" stroke="${O}" stroke-width="2"/>${T41(190,70,'I',{w:800,s:20,c:O})}<text x="190" y="92" text-anchor="middle" style="font:600 11px Inter;fill:var(--mute)">10 A<animate attributeName="opacity" values="1;0;1" dur="3s" repeatCount="indefinite"/></text>
+${T41(250,82,'=',{w:800,s:22})}<circle cx="300" cy="75" r="30" fill="${Y}">${an41('r','24;32;24',3)}</circle>${T41(300,72,'P',{w:800,s:18,c:'#111'})}${T41(300,88,'2300 W',{s:10,c:'#111',w:700})}
+${T41(170,140,'Mehr Strom bei gleicher Spannung = mehr Leistung',{s:11,c:M})}`,155,'Leistung P = U · I'),
+/* ---------- Ton ---------- */
+schall:A41(`<rect x="14" y="45" width="34" height="70" rx="6" fill="${K}"/><ellipse cx="50" cy="80" rx="8" ry="26" fill="${L}">${an41('cx','48;56;48',.6)}</ellipse>
+${Array.from({length:12},(_,r)=>Array.from({length:6},(_,c)=>`<circle cx="${80+r*20}" cy="${45+c*14}" r="3" fill="${B}">${an41('cx',`${80+r*20};${88+r*20};${80+r*20}`,.6,` begin="${(-r*0.05).toFixed(2)}s"`)}</circle>`).join('')).join('')}
+${T41(190,145,'Luftteilchen schwingen hin und her: Verdichtung und Verdünnung',{s:10.5,c:M})}${T41(190,28,'c ≈ 343 m/s',{w:800,c:L})}`,155,'Schall ist eine Längswelle: Die Luft wird verdichtet und verdünnt'),
+abstand:A41(`<rect x="14" y="60" width="26" height="40" rx="4" fill="${K}"/>
+${[0,1,2].map(i=>`<circle cx="40" cy="80" r="10" fill="none" stroke="${L}" stroke-width="3">${an41('r','10;300',3,` begin="${-i}s"`)}${an41('opacity','1;0',3,` begin="${-i}s"`)}</circle>`).join('')}
+${[[80,'1 m','100 dB'],[140,'2 m','94 dB'],[260,'4 m','88 dB']].map(([x,a,b])=>`<line x1="${x}" y1="120" x2="${x}" y2="130" stroke="${K}" stroke-width="2"/>${T41(x,145,a,{s:11})}${T41(x,160,b,{s:12,w:800,c:L})}`).join('')}
+<line x1="40" y1="125" x2="320" y2="125" stroke="${M}"/>${T41(190,24,'Doppelter Abstand = −6 dB',{w:800,s:14})}`,170,'Abstandsgesetz: Mit jeder Verdopplung des Abstands sinkt der Pegel um 6 dB'),
+feedback:A41(`<g transform="translate(60 80)"><rect x="-8" y="-30" width="16" height="40" rx="8" fill="${K}"/><rect x="-3" y="10" width="6" height="30" fill="${K}"/></g>
+<rect x="250" y="40" width="50" height="80" rx="6" fill="${K}"/><circle cx="275" cy="62" r="10" fill="${M}"/><circle cx="275" cy="98" r="16" fill="${M}"/>
+<rect x="140" y="120" width="60" height="30" rx="6" fill="${SO}" stroke="${L}" stroke-width="2"/>${T41(170,140,'Pult',{s:11,w:700})}
+<path d="M60 120 C60 140 120 140 140 135M200 135 C240 140 275 140 275 120" fill="none" stroke="${M}" stroke-width="2"/>
+<path d="M245 70 C190 30 120 30 75 55" fill="none" stroke="${R}" stroke-width="3" stroke-dasharray="8 6">${an41('stroke-dashoffset','28;0',.5)}${an41('stroke-width','2;6;2',2)}</path>
+${T41(160,28,'Schall vom Lautsprecher landet wieder im Mikrofon',{s:10.5,c:M})}<text x="160" y="80" text-anchor="middle" style="font:800 16px Inter;fill:${R}">PFIEEEP<animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></text>`,160,'Rückkopplung: Der Kreis Mikrofon → Verstärker → Lautsprecher schaukelt sich auf'),
+eq:A41(`${[63,125,250,500,'1k','2k','4k','8k','16k'].map((f,i)=>`<rect x="${28+i*33}" width="20" rx="3" fill="${L}" y="70" height="60">${an41('height',`60;${20+((i*37)%70)};${40+((i*53)%50)};60`,3,` begin="${-i*.3}s"`)}${an41('y',`70;${130-(20+((i*37)%70))};${130-(40+((i*53)%50))};70`,3,` begin="${-i*.3}s"`)}</rect>${T41(38+i*33,148,f,{s:10,c:M})}`).join('')}
+<line x1="20" y1="100" x2="320" y2="100" stroke="${Y}" stroke-dasharray="4 4"/>${T41(170,22,'Frequenzbänder anheben oder absenken',{s:11,c:M})}`,155,'Equalizer: Jedes Band regelt einen Frequenzbereich'),
+comp:A41(`<line x1="20" y1="45" x2="320" y2="45" stroke="${R}" stroke-dasharray="6 4"/>${T41(322,40,'Threshold',{s:10,c:R,a:'end'})}
+<path d="M20 100 L50 90 L70 30 L90 95 L120 85 L140 20 L160 100 L200 92 L220 35 L240 98 L280 90 L300 25 L320 100" fill="none" stroke="${M}" stroke-width="2" opacity=".6"/>
+<path fill="none" stroke="${L}" stroke-width="3">${an41('d','M20 100 L50 90 L70 30 L90 95 L120 85 L140 20 L160 100 L200 92 L220 35 L240 98 L280 90 L300 25 L320 100;M20 100 L50 90 L70 42 L90 95 L120 85 L140 40 L160 100 L200 92 L220 43 L240 98 L280 90 L300 41 L320 100;M20 100 L50 90 L70 42 L90 95 L120 85 L140 40 L160 100 L200 92 L220 43 L240 98 L280 90 L300 41 L320 100;M20 100 L50 90 L70 30 L90 95 L120 85 L140 20 L160 100 L200 92 L220 35 L240 98 L280 90 L300 25 L320 100',4)}</path>
+${T41(170,130,'Ratio drückt alles über dem Threshold zusammen',{s:11,c:M})}`,140,'Kompressor: Laute Spitzen werden leiser, die Dynamik wird kleiner'),
+niere:A41(`<path d="M170 30 C230 30 250 80 240 105 C228 135 190 140 170 125 C150 140 112 135 100 105 C90 80 110 30 170 30Z" fill="${L}" opacity=".25" stroke="${L}" stroke-width="2"/>
+<rect x="164" y="70" width="12" height="30" rx="6" fill="${K}"/>${T41(170,20,'vorne: laut',{s:11,w:700,c:G})}${T41(170,158,'hinten: leise',{s:11,w:700,c:R})}
+<g><circle r="9" fill="${Y}">${mv41('M170 40 A50 50 0 1 1 169.9 40',6)}</circle></g>
+<circle cx="305" cy="80" r="22" fill="none" stroke="${K}" stroke-width="2"/><rect x="290" y="70" width="30" height="20" fill="${Y}" rx="3">${an41('width','30;2;30',6)}${an41('x','290;304;290',6)}</rect>${T41(305,118,'Pegel',{s:10,c:M})}`,165,'Niere: Schall von vorne wird stark aufgenommen, von hinten kaum'),
+phase:A41(`${T41(60,20,'Welle 1',{s:11,c:L,w:700})}<path d="${sine41(20,45,300,18,2)}" fill="none" stroke="${L}" stroke-width="3"/>
+${T41(60,82,'Welle 2',{s:11,c:O,w:700})}<path d="${sine41(20,105,300,18,2)}" fill="none" stroke="${O}" stroke-width="3">${tr41('translate','0 0;75 0;0 0',6)}</path>
+<line x1="20" y1="150" x2="320" y2="150" stroke="${M}"/><path fill="none" stroke="${G}" stroke-width="4">${an41('d',`${sine41(20,150,300,30,2)};${sine41(20,150,300,1,2)};${sine41(20,150,300,30,2)}`,6)}</path>
+${T41(170,196,'gleichphasig = lauter · gegenphasig = Auslöschung',{s:11,c:M})}`,205,'Phase: Zwei Wellen addieren sich oder löschen sich aus'),
+abtast:A41(`<path d="${sine41(20,80,300,50,1.5)}" fill="none" stroke="${M}" stroke-width="2"/>
+${Array.from({length:21},(_,i)=>{const x=20+i*15,y=80-50*Math.sin(2*Math.PI*1.5*i/20);return`<line x1="${x}" y1="80" x2="${x}" y2="${y.toFixed(1)}" stroke="${L}" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1" keyTimes="0;${(i/21).toFixed(2)};1" dur="5s" repeatCount="indefinite" calcMode="discrete"/></line><circle cx="${x}" cy="${y.toFixed(1)}" r="3" fill="${L}" opacity="0"><animate attributeName="opacity" values="0;1;1" keyTimes="0;${(i/21).toFixed(2)};1" dur="5s" repeatCount="indefinite" calcMode="discrete"/></circle>`}).join('')}
+${T41(170,150,'Abtastrate 48 kHz = 48 000 Messpunkte pro Sekunde',{s:11,c:M})}`,160,'Digitalisierung: Das analoge Signal wird in festen Abständen abgetastet'),
+latenz:A41(`<rect x="20" y="55" width="70" height="50" rx="8" fill="${SO}" stroke="${L}" stroke-width="2"/>${T41(55,85,'Eingang',{s:11,w:700})}
+<rect x="250" y="55" width="70" height="50" rx="8" fill="${SO}" stroke="${L}" stroke-width="2"/>${T41(285,85,'Ausgang',{s:11,w:700})}
+<rect x="135" y="60" width="70" height="40" rx="6" fill="${L}"/>${T41(170,85,'DSP / Netz',{s:10,c:'#fff',w:700})}
+<rect width="16" height="12" rx="2" fill="${Y}" y="74">${an41('x','90;135;135;205;250',2.5,' keyTimes="0;.3;.6;.9;1"')}</rect>
+${T41(170,40,'jede Station braucht etwas Zeit',{s:11,c:M})}${T41(170,135,'Latenz = Gesamtverzögerung in ms',{s:12,w:800,c:L})}`,150,'Latenz: Die Verzögerung zwischen Eingang und Ausgang'),
+array:A41(`${Array.from({length:6},(_,i)=>`<rect x="30" y="${20+i*18}" width="40" height="16" rx="3" fill="${K}" transform="rotate(${i*3} 30 ${20+i*18})"/>`).join('')}
+${[0,1,2].map(i=>`<path d="M75 20 Q80 70 75 130" fill="none" stroke="${L}" stroke-width="3">${tr41('translate','0 0;250 0',3,` begin="${-i}s"`)}${an41('opacity','1;0',3,` begin="${-i}s"`)}</path>`).join('')}
+${T41(210,150,'zylindrische Welle: nur −3 dB pro Abstandsverdopplung',{s:10.5,c:M})}`,160,'Line Array: Viele Elemente koppeln zu einer gemeinsamen Wellenfront'),
+laerm:A41(`<path d="M80 40 C40 40 40 110 75 115 C90 117 85 135 100 135 C115 135 120 120 115 100 C110 85 120 75 115 60 C110 45 100 40 80 40Z" fill="${SO}" stroke="${K}" stroke-width="3"/>
+<rect x="160" y="30" width="30" height="110" rx="6" fill="${SO}" stroke="${K}" stroke-width="2"/><rect x="164" width="22" rx="3" y="110" height="26">${an41('height','26;100;60;26',4)}${an41('y','110;36;76;110',4)}${an41('fill',`${G};${R};${Y};${G}`,4)}</rect>
+${T41(215,60,'ab 85 dB(A): Gehörschutz',{s:11,a:'start',c:R,w:700})}${T41(215,80,'tragen ist Pflicht',{s:11,a:'start',c:M})}${T41(215,115,'Pausen und Abstand',{s:11,a:'start',c:M})}${T41(215,130,'schonen das Gehör',{s:11,a:'start',c:M})}`,150,'Lärm: Je höher der Pegel, desto kürzer darf man ihn hören'),
+funk:A41(`<rect x="30" y="60" width="26" height="60" rx="8" fill="${K}"/><line x1="43" y1="60" x2="43" y2="35" stroke="${K}" stroke-width="3"/>
+${[0,1,2].map(i=>`<path d="M60 50 a40 40 0 0 1 0 60" fill="none" stroke="${L}" stroke-width="3">${tr41('translate','0 0;200 0',2.4,` begin="${-i*.8}s"`)}${an41('opacity','1;0',2.4,` begin="${-i*.8}s"`)}</path>`).join('')}
+<rect x="270" y="70" width="50" height="40" rx="6" fill="${SO}" stroke="${K}" stroke-width="2"/><line x1="280" y1="70" x2="275" y2="40" stroke="${K}" stroke-width="2"/><line x1="310" y1="70" x2="315" y2="40" stroke="${K}" stroke-width="2"/>
+<circle cx="295" cy="95" r="4" fill="${G}">${an41('opacity','.3;1;.3',1)}</circle>${T41(170,150,'UHF 470–694 MHz · jedes Mikro braucht eine eigene Frequenz',{s:10.5,c:M})}`,160,'Funkstrecke: Sender und Empfänger auf derselben Frequenz'),
+/* ---------- Licht ---------- */
+dmx:A41(`<rect x="10" y="60" width="60" height="40" rx="6" fill="${K}"/>${T41(40,85,'Pult',{s:11,c:'var(--bg)',w:700})}
+${[100,175,250].map((x,i)=>`<rect x="${x}" y="62" width="50" height="36" rx="6" fill="${SO}" stroke="${L}" stroke-width="2"/>${T41(x+25,79,'Adr.',{s:9,c:M})}${T41(x+25,93,[1,17,33][i],{s:12,w:800,c:L})}<path d="M${x+15} 98l-8 40h46l-8-40" fill="${Y}" opacity=".0">${an41('opacity','0;0;.7;0',3,` begin="${i*.3}s" keyTimes="0;.3;.5;1"`)}</path>`).join('')}
+<line x1="70" y1="80" x2="100" y2="80" stroke="${K}" stroke-width="3"/><line x1="150" y1="80" x2="175" y2="80" stroke="${K}" stroke-width="3"/><line x1="225" y1="80" x2="250" y2="80" stroke="${K}" stroke-width="3"/><line x1="300" y1="80" x2="318" y2="80" stroke="${K}" stroke-width="3"/><rect x="318" y="72" width="12" height="16" rx="2" fill="${R}"/>
+<rect width="14" height="10" rx="2" fill="${Y}" y="45">${an41('x','70;320',3)}</rect>${T41(170,30,'Ein Datenpaket mit 512 Kanälen läuft durch die Kette',{s:10.5,c:M})}${T41(324,112,'Abschluss',{s:9,c:R,a:'end'})}`,150,'DMX: Linie vom Pult durch alle Geräte, am Ende der Abschlusswiderstand'),
+moving:A41(`<rect x="140" y="10" width="60" height="16" rx="4" fill="${K}"/><g>${tr41('rotate','-35 170 40;35 170 40;-35 170 40',5)}<rect x="152" y="26" width="36" height="34" rx="8" fill="${L}"/><path d="M160 60 L110 160 L230 160 L180 60Z" fill="${Y}" opacity=".35"/></g>
+<rect x="20" y="160" width="300" height="6" fill="${M}"/>${T41(60,40,'Pan ↔',{w:700,c:L})}${T41(280,40,'Tilt ↕',{w:700,c:L})}`,175,'Moving Light: Pan und Tilt bewegen den Lichtkegel über die Bühne'),
+farbe:A41(`<rect x="55" y="10" width="230" height="175" rx="14" fill="#111"/><g style="mix-blend-mode:screen"><circle cx="140" cy="70" r="45" fill="#ff0000" opacity=".85">${an41('cx','120;140;120',4)}</circle><circle cx="200" cy="70" r="45" fill="#00ff00" opacity=".85">${an41('cx','220;200;220',4)}</circle><circle cx="170" cy="115" r="45" fill="#0000ff" opacity=".85">${an41('cy','135;115;135',4)}</circle></g>
+${T41(170,200,'Rot + Grün + Blau = Weiß (additive Mischung)',{s:11,c:M})}`,210,'Additive Farbmischung mit RGB-LEDs'),
+kegel:A41(`<rect x="150" y="10" width="40" height="22" rx="5" fill="${K}"/><path fill="${Y}" opacity=".45">${an41('d','M162 32 L150 150 L190 150 L178 32Z;M162 32 L70 150 L270 150 L178 32Z;M162 32 L150 150 L190 150 L178 32Z',5)}</path>
+<ellipse cx="170" cy="150" ry="7" fill="${Y}">${an41('rx','20;100;20',5)}</ellipse><line x1="20" y1="158" x2="320" y2="158" stroke="${M}"/>
+${T41(60,60,'Spot: eng',{w:700,c:L})}${T41(280,60,'Flood: weit',{w:700,c:L})}`,170,'Abstrahlwinkel: Spot bündelt, Flood verteilt das Licht'),
+lux:A41(`<circle cx="30" cy="80" r="14" fill="${Y}"/>${[1,2,3].map(n=>`<rect x="${30+n*80}" y="${80-15*n}" width="10" height="${30*n}" fill="${SO}" stroke="${L}" stroke-width="2"/>${T41(35+n*80,90+15*n+16,['1 m','2 m','3 m'][n-1],{s:11})}${T41(35+n*80,90+15*n+30,['400 lx','100 lx','44 lx'][n-1],{s:12,w:800,c:L})}`).join('')}
+<path d="M30 80L270 35M30 80L270 125" stroke="${Y}" stroke-width="2" stroke-dasharray="4 4"/>${dots41('M30 80H280',6,2,Y,3)}${dots41('M30 80L270 40',5,2,Y,3)}${dots41('M30 80L270 120',5,2,Y,3)}`,175,'Gleiches Licht, doppelte Fläche bei doppeltem Abstand: E = I / r²'),
+strobe:A41(`<rect x="120" y="40" width="100" height="50" rx="8" fill="${K}"/><rect x="130" y="50" width="80" height="30" rx="4" fill="#fff">${an41('opacity','1;0;0;0;1',.5,' calcMode="discrete"')}</rect>
+<path d="M120 90L40 160H300L220 90Z" fill="#fff" opacity=".0">${an41('opacity','.5;0;0;0;.5',.5,' calcMode="discrete"')}</path>${T41(170,30,'kurze, sehr helle Blitze',{s:11,c:M})}${T41(170,176,'Achtung: Hinweis für Menschen mit Epilepsie',{s:10.5,c:R,w:700})}`,185,'Stroboskop: Blitze in schneller Folge'),
+fade:A41(`<rect x="30" y="30" width="40" height="110" rx="6" fill="${SO}" stroke="${K}" stroke-width="2"/><rect x="38" width="24" height="12" rx="3" fill="${L}" y="120">${an41('y','120;38;38;120',6)}</rect>${T41(50,155,'Fader',{s:11})}
+<circle cx="200" cy="85" r="45" fill="${Y}" opacity=".1">${an41('opacity','.08;1;1;.08',6)}</circle>${T41(200,90,'Intensität',{s:12,w:800,c:'#111'})}
+<text x="290" y="90" text-anchor="middle" style="font:800 20px Inter;fill:${L}">0 % <animate attributeName="opacity" values="1;0;0;1" dur="6s" repeatCount="indefinite"/></text><text x="290" y="90" text-anchor="middle" style="font:800 20px Inter;fill:${L}" opacity="0">100 %<animate attributeName="opacity" values="0;1;1;0" dur="6s" repeatCount="indefinite"/></text>`,165,'Fade: Die Intensität wird über eine Zeit hoch- oder runtergeblendet'),
+/* ---------- Rigging / Bühne ---------- */
+hoist:A41(`<line x1="20" y1="14" x2="320" y2="14" stroke="${K}" stroke-width="6"/><rect x="155" y="14" width="30" height="10" fill="${K}"/>
+<g>${tr41('translate','0 0;0 -40;0 -40;0 0',6)}<rect x="150" y="70" width="40" height="40" rx="8" fill="${L}"/>${T41(170,95,'1 t',{c:'#fff',w:800})}
+<rect x="40" y="130" width="260" height="14" fill="none" stroke="${K}" stroke-width="3"/><path d="M40 144L62 130L84 144L106 130L128 144L150 130L172 144L194 130L216 144L238 130L260 144L282 130L300 144" fill="none" stroke="${K}" stroke-width="2"/><line x1="170" y1="110" x2="170" y2="130" stroke="${K}" stroke-width="3"/></g>
+<line x1="170" y1="24" x2="170" y2="70" stroke="${M}" stroke-width="4" stroke-dasharray="5 3">${an41('stroke-dashoffset','0;16',.5)}</line>
+${T41(270,60,'Kettenzug',{w:700,c:L})}${T41(270,76,'hebt die Traverse',{s:11,c:M})}`,155,'Kettenzug: Die Last wird gleichmäßig gehoben, nie ruckartig'),
+last:A41(`<polygon points="40,110 25,135 55,135" fill="${K}"/><polygon points="300,110 285,135 315,135" fill="${K}"/>
+<rect x="30" y="96" width="280" height="14" rx="3" fill="${SO}" stroke="${K}" stroke-width="2"/>
+<g>${tr41('translate','-110 0;110 0;-110 0',6)}<rect x="152" y="66" width="36" height="30" rx="4" fill="${L}"/>${T41(170,86,'F',{c:'#fff',w:800})}</g>
+<rect x="28" width="24" rx="3" fill="${O}" y="0" height="0">${an41('height','45;5;45',6)}${an41('y','150;190;150',6)}</rect>
+<rect x="288" width="24" rx="3" fill="${O}" y="0" height="0">${an41('height','5;45;5',6)}${an41('y','190;150;190',6)}</rect>
+<line x1="20" y1="195" x2="320" y2="195" stroke="${M}"/>${T41(170,180,'Auflagerkraft je Seite',{s:11,c:M})}${T41(170,22,'Je näher die Last am Auflager, desto mehr trägt es',{s:10.5,c:M})}`,205,'Lastverteilung: Die Auflagerkräfte ändern sich mit der Position der Last'),
+rolle:A41(`<line x1="40" y1="14" x2="300" y2="14" stroke="${K}" stroke-width="6"/><line x1="170" y1="14" x2="170" y2="30" stroke="${K}" stroke-width="3"/>
+<circle cx="170" cy="50" r="22" fill="${SO}" stroke="${K}" stroke-width="3"/><circle cx="170" cy="50" r="4" fill="${K}"/><g>${tr41('rotate','0 170 50;360 170 50',3)}<line x1="170" y1="30" x2="170" y2="70" stroke="${M}"/></g>
+<line x1="148" y1="50" x2="148" y2="150" stroke="${L}" stroke-width="3"/><line x1="192" y1="50" x2="192" y2="150" stroke="${L}" stroke-width="3"/>
+<rect x="133" y="120" width="30" height="26" rx="4" fill="${O}">${an41('y','140;100;140',3)}</rect><circle cx="192" cy="150" r="6" fill="${K}">${an41('cy','120;160;120',3)}</circle>
+${T41(70,100,'Last',{w:700,c:O})}${T41(270,100,'Zugkraft',{w:700,c:L})}${T41(170,180,'Umlenkpunkt trägt bis zu 2× die Last!',{s:12,w:800,c:R})}`,190,'Umlenkrolle: ändert die Richtung, der Aufhängepunkt trägt beide Seilkräfte'),
+wind:A41(`<rect x="60" y="60" width="200" height="8" fill="${K}"/><rect x="70" y="68" width="8" height="80" fill="${K}"/><rect x="242" y="68" width="8" height="80" fill="${K}"/>
+<path fill="${L}" opacity=".85">${an41('d','M80 68 H240 V130 H80Z;M80 68 H240 Q270 100 240 132 H80 Q110 100 80 68Z;M80 68 H240 V130 H80Z',2)}</path>${T41(160,105,'Banner',{c:'#fff',w:800})}
+${[0,1,2,3].map(i=>`<path d="M0 ${40+i*25} h30 l-6 -5 m6 5 l-6 5" fill="none" stroke="${B}" stroke-width="2.5">${tr41('translate','-30 0;330 0',2.2,` begin="${-i*.5}s"`)}</path>`).join('')}
+${T41(170,170,'Fläche fängt Wind: ab Windgrenze Banner abnehmen',{s:11,c:M})}`,180,'Wind wirkt auf jede Fläche. Banner und Planen erhöhen die Last stark'),
+absturz:A41(`<line x1="40" y1="12" x2="300" y2="12" stroke="${K}" stroke-width="6"/><rect x="40" y="110" width="80" height="8" fill="${K}"/>
+<line x1="170" y1="12" stroke="${L}" stroke-width="3" x2="170" y2="80">${an41('y2','60;130;122;126',3,' keyTimes="0;.6;.75;1"')}</line>
+<g>${tr41('translate','0 0;0 70;0 62;0 66',3,' keyTimes="0;.6;.75;1"')}<circle cx="170" cy="56" r="9" fill="${O}"/><rect x="162" y="66" width="16" height="24" rx="5" fill="${O}"/><path d="M164 90l-6 18M176 90l6 18" stroke="${O}" stroke-width="4"/></g>
+${T41(255,60,'Auffanggurt +',{s:11,w:700,c:L})}${T41(255,76,'Falldämpfer',{s:11,w:700,c:L})}${T41(255,140,'Rettung in max. 20 min',{s:11,w:800,c:R})}${T41(255,156,'(Hängetrauma!)',{s:11,c:M})}`,170,'Absturzsicherung: Der Gurt fängt den Sturz, danach muss schnell gerettet werden'),
+podest:A41(`<rect x="60" y="80" width="220" height="20" fill="${SO}" stroke="${K}" stroke-width="2"/>${[70,262].map(x=>`<rect x="${x}" y="100" width="8" height="50" fill="${K}"/>`).join('')}
+${Array.from({length:6},(_,i)=>`<path d="M${80+i*36} 40 v30 l-5 -6 m5 6 l5 -6" fill="none" stroke="${O}" stroke-width="2.5">${an41('opacity','.2;1;.2',2,` begin="${-i*.2}s"`)}</path>`).join('')}
+${T41(170,30,'Flächenlast in kN/m² (z. B. 5 kN/m² für Tanzflächen)',{s:10.5,c:M})}${T41(170,168,'Last verteilt sich auf die Beine',{s:11,c:M})}`,175,'Podeste: Die zulässige Flächenlast muss zur Nutzung passen'),
+/* ---------- Sicherheit / Recht ---------- */
+brand:A41(`<g>${tr41('rotate','0 170 92;360 170 92',18)}<polygon points="170,22 250,150 90,150" fill="none" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+${T41(110,80,'Sauerstoff',{s:11,w:700,c:B})}${T41(232,80,'Wärme',{s:11,w:700,c:R})}${T41(170,168,'Brennstoff',{s:11,w:700,c:O})}</g>
+<path d="M170 110 C150 90 165 75 170 60 C178 80 192 90 170 110Z" fill="${O}">${tr41('scale','1;1.1;1',.8,' additive="sum"')}${an41('opacity','.8;1;.8',.8)}</path>${T41(170,190,'Fehlt eine Seite, erlischt das Feuer',{s:11,c:M})}`,198,'Verbrennungsdreieck: Brennstoff, Sauerstoff und Wärme'),
+flucht:A41(`<rect x="15" y="20" width="310" height="120" rx="8" fill="none" stroke="${K}" stroke-width="3"/><rect x="321" y="60" width="10" height="40" fill="${G}"/>
+<rect x="250" y="26" width="60" height="22" rx="3" fill="${G}"/>${T41(280,42,'🏃 →',{s:13,c:'#fff',w:800})}
+${Array.from({length:14},(_,i)=>`<circle r="5" fill="${[L,O,B][i%3]}">${mv41(`M${30+(i*23)%200} ${35+(i*37)%95} L300 80 L340 80`,4,-(i*.28))}</circle>`).join('')}
+${T41(170,160,'Rettungswege freihalten · Breite nach Personenzahl',{s:11,c:M})}`,170,'Rettungsweg: Alle Personen müssen den Raum schnell und sicher verlassen können'),
+ladung:A41(`<rect x="20" y="60" width="230" height="80" rx="4" fill="${SO}" stroke="${K}" stroke-width="2"/><rect x="250" y="80" width="60" height="60" rx="6" fill="${L}"/><circle cx="70" cy="145" r="12" fill="${K}"/><circle cx="270" cy="145" r="12" fill="${K}"/>
+<g>${tr41('translate','0 0;0 0;40 0;40 0;0 0',5,' keyTimes="0;.4;.5;.6;1"')}${an41('opacity','1',5)}<rect x="60" y="90" width="50" height="45" rx="3" fill="${O}"/><rect x="120" y="100" width="40" height="35" rx="3" fill="${O}"/></g>
+<path d="M55 88 Q110 70 165 98" fill="none" stroke="${Y}" stroke-width="4" opacity="0">${an41('opacity','0;0;0;1;1',5,' keyTimes="0;.6;.7;.75;1"')}</path>
+${T41(140,40,'Beim Bremsen rutscht ungesicherte Ladung nach vorn',{s:10.5,c:M})}${T41(140,180,'→ Spanngurte, Antirutschmatten, formschlüssig laden',{s:11,w:700,c:L})}`,190,'Ladungssicherung: Ohne Gurte rutscht die Ladung beim Bremsen'),
+gefahr:A41(`${['Gefährdung ermitteln','Risiko bewerten','Maßnahmen festlegen','umsetzen','Wirksamkeit prüfen'].map((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/5,x=170+95*Math.cos(a),y=95+65*Math.sin(a);return`<rect x="${(x-55).toFixed(0)}" y="${(y-12).toFixed(0)}" width="110" height="24" rx="12" fill="${SO}" stroke="${L}" stroke-width="2"/>${T41(x.toFixed(0),(y+4).toFixed(0),s,{s:10,w:700})}`}).join('')}
+<circle r="7" fill="${Y}">${mv41('M170 30 A95 65 0 1 1 169.9 30',6)}</circle>${T41(170,100,'Kreislauf',{w:800,c:L})}`,180,'Gefährdungsbeurteilung: ein Kreislauf, der nie aufhört'),
+crowd:A41(`<rect x="20" y="20" width="300" height="110" rx="8" fill="none" stroke="${K}" stroke-width="2"/><rect x="20" y="20" width="300" height="20" fill="${L}"/>${T41(170,35,'BÜHNE',{c:'#fff',w:800,s:11})}
+${Array.from({length:40},(_,i)=>`<circle cx="${35+(i%10)*29}" cy="${55+Math.floor(i/10)*20}" r="5" fill="${O}">${an41('cy',`${55+Math.floor(i/10)*20};${52+Math.floor(i/10)*20};${55+Math.floor(i/10)*20}`,.8,` begin="${-(i%7)*.1}s"`)}</circle>`).join('')}
+${T41(170,150,'Stehplätze: 2 Personen pro m² · Sitzplätze: Reihen zählen',{s:10.5,c:M})}`,160,'Besucherzahl: hängt von Fläche und Art der Plätze ab'),
+/* ---------- Video ---------- */
+zeilen:A41(`<rect x="60" y="15" width="220" height="130" rx="6" fill="#111"/>
+${Array.from({length:12},(_,i)=>`<line x1="70" x2="270" y1="${25+i*10}" y2="${25+i*10}" stroke="${i%2?O:B}" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;${((i%2?0.5:0)+Math.floor(i/2)/12).toFixed(2)};.95;1" dur="4s" repeatCount="indefinite" calcMode="discrete"/></line>`).join('')}
+${T41(20,60,'1. Halbbild',{s:10,c:B,a:'start',w:700})}${T41(320,60,'2. Halbbild',{s:10,c:O,a:'end',w:700})}${T41(170,165,'interlaced: erst ungerade, dann gerade Zeilen',{s:11,c:M})}`,175,'Zeilensprung: Zwei Halbbilder ergeben ein Vollbild'),
+pixel:A41(`<rect x="20" y="20" width="130" height="110" fill="#111"/>${Array.from({length:64},(_,i)=>`<circle cx="${30+(i%8)*16}" cy="${30+Math.floor(i/8)*13}" r="4" fill="${['#ef4444','#22c55e','#38bdf8','#facc15'][(i+Math.floor(i/8))%4]}">${an41('opacity','.3;1;.3',2,` begin="${-(i%9)*.2}s"`)}</circle>`).join('')}
+<path d="M150 50 L200 30 M150 100 L200 130" stroke="${M}" stroke-dasharray="3 3"/><rect x="200" y="20" width="120" height="120" fill="#111"/><circle cx="230" cy="50" r="16" fill="${R}"/><circle cx="290" cy="50" r="16" fill="${G}"/><circle cx="230" cy="110" r="16" fill="${B}"/><circle cx="290" cy="110" r="16" fill="${Y}"/>
+<line x1="230" y1="80" x2="290" y2="80" stroke="#fff" stroke-width="2"/>${T41(260,76,'Pixel Pitch',{s:10,c:'#fff',w:700})}${T41(170,158,'Mindestabstand (m) ≈ Pixel Pitch (mm)',{s:11,c:M})}`,168,'LED-Wand: Pixel Pitch = Abstand der Pixelmitten'),
+regie:A41(`<rect x="20" y="20" width="140" height="80" rx="6" fill="#111" stroke="${G}" stroke-width="4"/>${T41(90,16,'PREVIEW',{s:10,c:G,w:800})}
+<rect x="180" y="20" width="140" height="80" rx="6" fill="#111" stroke="${R}" stroke-width="4"/>${T41(250,16,'PROGRAM',{s:10,c:R,w:800})}
+<circle cx="90" cy="60" r="18" fill="${B}">${an41('fill',`${B};${B};${Y};${Y};${B}`,4,' calcMode="discrete" keyTimes="0;.25;.5;.75;1"')}</circle>
+<circle cx="250" cy="60" r="18" fill="${Y}">${an41('fill',`${Y};${B};${B};${Y};${Y}`,4,' calcMode="discrete" keyTimes="0;.25;.5;.75;1"')}</circle>
+<rect x="135" y="120" width="70" height="30" rx="8" fill="${L}">${an41('opacity','1;.4;1',2)}</rect>${T41(170,140,'CUT / AUTO',{s:11,c:'#fff',w:800})}`,160,'Bildmischer: Preview wird vorbereitet, mit Cut geht es auf Program'),
+bildrate:A41(`${[0,1,2,3,4].map(i=>`<rect x="${20+i*62}" y="40" width="54" height="40" rx="4" fill="#111" stroke="${M}"/><circle cy="60" r="7" fill="${Y}" cx="${30+i*8+i*62}"/>`).join('')}
+<rect x="18" y="36" width="58" height="48" rx="6" fill="none" stroke="${L}" stroke-width="3">${an41('x','18;80;142;204;266',1,' calcMode="discrete"')}</rect>
+${T41(170,110,'25 Bilder pro Sekunde (25p) · 50 Halbbilder (50i)',{s:11,c:M})}${T41(170,24,'Einzelbilder schnell hintereinander = Bewegung',{s:11,w:700})}`,120,'Bildrate: Viele Einzelbilder pro Sekunde ergeben flüssige Bewegung'),
+/* ---------- Netz / Steuerung ---------- */
+netz:A41(`<rect x="130" y="65" width="80" height="34" rx="6" fill="${K}"/>${T41(170,87,'Switch',{c:'var(--bg)',w:800,s:12})}
+${[[40,30,'Pult',B],[40,130,'Node',B],[300,30,'Stagebox',O],[300,130,'Laptop',O]].map(([x,y,s,c])=>`<rect x="${x-32}" y="${y-14}" width="64" height="28" rx="6" fill="${SO}" stroke="${c}" stroke-width="2"/>${T41(x,y+4,s,{s:10,w:700})}<line x1="${x<170?x+32:x-32}" y1="${y}" x2="${x<170?130:210}" y2="${y<80?72:92}" stroke="${c}" stroke-width="2"/>`).join('')}
+<rect width="10" height="8" fill="${B}">${mv41('M72 30 L130 72 L72 130',2)}</rect><rect width="10" height="8" fill="${O}">${mv41('M268 130 L210 92 L268 30',2,-1)}</rect>
+${T41(170,162,'VLANs trennen Netze: Blau und Orange sehen sich nicht',{s:10.5,c:M})}`,170,'Netzwerk: Der Switch leitet Datenpakete gezielt an den richtigen Port'),
+tc:A41(`<rect x="40" y="35" width="260" height="60" rx="10" fill="#111"/>
+<text x="170" y="75" text-anchor="middle" style="font:800 28px ui-monospace,monospace;fill:#22c55e">01:02:0<tspan>3<animate attributeName="opacity" values="1;0" dur="1s" repeatCount="indefinite" calcMode="discrete"/></tspan>:<tspan>1<animate attributeName="opacity" values="1;.4;1" dur=".2s" repeatCount="indefinite"/></tspan>2</text>
+${T41(80,115,'Std',{s:10,c:M})}${T41(132,115,'Min',{s:10,c:M})}${T41(190,115,'Sek',{s:10,c:M})}${T41(250,115,'Frames',{s:10,c:M})}
+<rect x="40" y="130" width="260" height="6" rx="3" fill="${SO}"/><rect x="40" y="130" height="6" rx="3" fill="${L}">${an41('width','0;260',4)}</rect>${T41(170,25,'Alle Gewerke laufen zur selben Uhr',{s:11,c:M})}`,145,'Timecode: Stunden:Minuten:Sekunden:Frames, alle Systeme synchron'),
+stream:A41(`<rect x="10" y="55" width="50" height="40" rx="6" fill="${K}"/><circle cx="35" cy="75" r="10" fill="${R}">${an41('opacity','1;.3;1',1)}</circle>
+<rect x="90" y="55" width="70" height="40" rx="6" fill="${L}"/>${T41(125,79,'Encoder',{s:11,c:'#fff',w:700})}
+<path d="M200 60 a18 18 0 0 1 30 -10 a22 22 0 0 1 38 8 a15 15 0 0 1 0 30 h-60 a15 15 0 0 1 -8 -28Z" fill="${SO}" stroke="${K}" stroke-width="2"/>${T41(237,80,'Internet',{s:10,w:700})}
+${[0,1,2].map(i=>`<rect x="${300}" y="${30+i*32}" width="30" height="22" rx="3" fill="${SO}" stroke="${M}"/>`).join('')}
+${dots41('M60 75H90',2,.8,Y,3)}${dots41('M160 75H200',3,.8,Y,3)}${dots41('M280 75L300 41',2,1,Y,3)}${dots41('M280 75H300',2,1,Y,3)}${dots41('M280 75L300 105',2,1,Y,3)}
+${T41(170,135,'Bitrate z. B. 6 Mbit/s · Upload mit Reserve einplanen',{s:11,c:M})}`,145,'Livestream: Bild wird kodiert, hochgeladen und an alle verteilt'),
+cue:A41(`${['Cue 1 Einlass','Cue 2 Blackout','Cue 3 Intro','Cue 4 Song 1'].map((s,i)=>`<rect x="30" y="${15+i*30}" width="210" height="24" rx="6" fill="${SO}" stroke="${M}"/>${T41(42,31+i*30,s,{a:'start',s:11,w:700})}`).join('')}
+<rect x="28" y="13" width="214" height="28" rx="7" fill="none" stroke="${G}" stroke-width="3">${an41('y','13;43;73;103',4,' calcMode="discrete"')}</rect>
+<circle cx="290" cy="70" r="32" fill="${G}">${an41('r','30;34;30',1)}</circle>${T41(290,77,'GO',{s:20,c:'#fff',w:800})}`,140,'Cueliste: Mit jedem GO springt die Show zum nächsten Cue'),
+/* ---------- WiSo / Recht / GP ---------- */
+kreis:A41(`<rect x="20" y="55" width="100" height="50" rx="10" fill="${SO}" stroke="${L}" stroke-width="2"/>${T41(70,85,'Haushalte',{w:700})}
+<rect x="220" y="55" width="100" height="50" rx="10" fill="${SO}" stroke="${O}" stroke-width="2"/>${T41(270,85,'Unternehmen',{w:700})}
+<path d="M120 65 C160 20 180 20 220 65" fill="none" stroke="${M}" stroke-width="2"/><path d="M220 95 C180 140 160 140 120 95" fill="none" stroke="${M}" stroke-width="2"/>
+${dots41('M120 65 C160 20 180 20 220 65',4,3,B,4)}${dots41('M220 95 C180 140 160 140 120 95',4,3,G,4)}
+${T41(170,22,'Arbeit, Leistung →',{s:11,c:B,w:700})}${T41(170,150,'← Lohn, Gehalt',{s:11,c:G,w:700})}`,160,'Wirtschaftskreislauf: Güter und Geld fließen in entgegengesetzte Richtungen'),
+sv:A41(`${[['Rente',9.3,L],['Kranken',8.15,B],['Pflege',1.8,G],['Arbeitslos',1.3,O]].map(([s,v,c],i)=>`<text x="20" y="${34+i*32}" style="font:700 12px Inter;fill:var(--ink)">${s}</text><rect x="100" y="${22+i*32}" height="16" rx="4" fill="${c}" width="0">${an41('width',`0;${v*22};${v*22}`,4,' keyTimes="0;.4;1"')}</rect><rect x="${100}" y="${22+i*32}" height="16" rx="4" fill="${c}" opacity=".35" width="0">${an41('width',`0;0;${v*44}`,4,' keyTimes="0;.4;1"')}</rect>`).join('')}
+${T41(170,160,'Hälfte zahlt der Betrieb, Hälfte du (ca.-Werte in % vom Brutto)',{s:10.5,c:M})}`,170,'Sozialversicherung: Beiträge teilen sich Arbeitgeber und Azubi'),
+frist:A41(`<line x1="30" y1="80" x2="310" y2="80" stroke="${K}" stroke-width="3"/>${['Start','','','','Ende'].map((s,i)=>`<line x1="${30+i*70}" y1="72" x2="${30+i*70}" y2="88" stroke="${K}" stroke-width="2"/>${s?T41(30+i*70,105,s,{s:11,w:700}):''}`).join('')}
+<rect x="30" y="74" height="12" rx="3" fill="${L}" width="0">${an41('width','0;280;280',5,' keyTimes="0;.8;1"')}</rect><circle cy="80" r="8" fill="${Y}">${an41('cx','30;310;310',5,' keyTimes="0;.8;1"')}</circle>
+<text x="310" y="50" text-anchor="middle" style="font:800 13px Inter;fill:${R}" opacity="0">Frist abgelaufen!<animate attributeName="opacity" values="0;0;1" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite" calcMode="discrete"/></text>${T41(170,135,'Fristen beginnen meist mit dem Zugang bzw. Ende des Jahres',{s:10.5,c:M})}`,145,'Fristen: Wer zu spät handelt, verliert sein Recht'),
+calc:A41(`${['','A','B','C'].map((s,i)=>`<rect x="${20+i*75}" y="15" width="75" height="22" fill="${SO}" stroke="${M}"/>${T41(57+i*75,31,s,{s:11,w:700})}`).join('')}
+${[1,2,3,4].map(r=>`<rect x="20" y="${15+r*22}" width="75" height="22" fill="${SO}" stroke="${M}"/>${T41(57,31+r*22,r,{s:11,w:700})}${[0,1,2].map(c=>`<rect x="${95+c*75}" y="${15+r*22}" width="75" height="22" fill="none" stroke="${M}"/>`).join('')}`).join('')}
+${[[1,'Menge'],[2,'5'],[3,'8'],[4,'12']].map(([r,s])=>T41(132,31+r*22,s,{s:11})).join('')}${[[1,'Preis'],[2,'20'],[3,'20'],[4,'20']].map(([r,s])=>T41(207,31+r*22,s,{s:11})).join('')}${T41(282,53,'Summe',{s:11})}
+${[2,3,4].map((r,i)=>`<text x="282" y="${31+r*22}" text-anchor="middle" style="font:700 11px Inter;fill:${L}" opacity="0">${[100,160,240][i]}<animate attributeName="opacity" values="0;1;1" keyTimes="0;${(.25+i*.2).toFixed(2)};1" dur="5s" repeatCount="indefinite" calcMode="discrete"/></text>`).join('')}
+<rect x="245" width="75" height="22" fill="none" stroke="${G}" stroke-width="3" y="59">${an41('y','59;59;81;103;103',5,' calcMode="discrete" keyTimes="0;.25;.45;.65;1"')}</rect>${T41(170,140,'=A2*B2 nach unten ziehen: Bezüge passen sich an',{s:11,c:M})}`,150,'Tabellenkalkulation: Eine Formel, nach unten kopiert, rechnet jede Zeile'),
+kalk:A41(`${[['Material',40,O],['Personal',35,B],['Gemeinkosten',25,M],['Gewinn',15,G],['USt',20,L]].map(([s,h,c],i,a)=>{const y=150-a.slice(0,i+1).reduce((p,q)=>p+q[1],0);return`<rect x="120" y="${y}" width="80" height="${h}" fill="${c}" opacity="0"><animate attributeName="opacity" values="0;1;1" keyTimes="0;${(i*.15+.05).toFixed(2)};1" dur="5s" repeatCount="indefinite" calcMode="discrete"/></rect>${T41(210,y+h/2+4,s,{s:11,a:'start',w:700})}`}).join('')}
+<line x1="100" y1="150" x2="240" y2="150" stroke="${K}" stroke-width="2"/>${T41(60,80,'Preis',{w:800,c:L,s:14})}${T41(60,96,'Schicht',{s:11,c:M})}${T41(60,110,'für Schicht',{s:11,c:M})}`,160,'Kalkulation: Kosten, Gewinn und Steuer stapeln sich zum Angebotspreis'),
+eu:A41(`<circle cx="170" cy="80" r="64" fill="#1d4ed8"/><g>${tr41('rotate','0 170 80;360 170 80',20)}${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return`<text x="${(170+45*Math.cos(a)).toFixed(1)}" y="${(85+45*Math.sin(a)).toFixed(1)}" text-anchor="middle" style="font:16px sans-serif;fill:#facc15">★</text>`}).join('')}</g>
+${T41(170,165,'27 Staaten · Binnenmarkt mit 4 Freiheiten',{s:11,c:M})}`,175,'Europäische Union'),
+check:A41(`${['Sichtprüfung','Funktion','Dokumentiert'].map((s,i)=>`<rect x="70" y="${18+i*40}" width="26" height="26" rx="6" fill="${SO}" stroke="${L}" stroke-width="2"/><path d="M76 ${31+i*40}l6 6 10-12" fill="none" stroke="${G}" stroke-width="4" stroke-dasharray="30" stroke-dashoffset="30"><animate attributeName="stroke-dashoffset" values="30;30;0;0" keyTimes="0;${(.15+i*.25).toFixed(2)};${(.25+i*.25).toFixed(2)};1" dur="4s" repeatCount="indefinite"/></path>${T41(110,36+i*40,s,{a:'start',w:700})}`).join('')}`,140,'Prüfen: Schritt für Schritt abhaken und festhalten'),
+pyro:A41(`<rect x="150" y="140" width="40" height="20" rx="3" fill="${K}"/>${Array.from({length:18},(_,i)=>{const a=-Math.PI/2+(i-9)*0.08,d=100+(i%4)*12;return`<circle cx="170" cy="140" r="3" fill="${[Y,O,'#fff'][i%3]}"><animate attributeName="cx" values="170;${(170+d*Math.cos(a)).toFixed(0)}" dur="1.6s" begin="${-(i*.09).toFixed(2)}s" repeatCount="indefinite"/><animate attributeName="cy" values="140;${(140+d*Math.sin(a)).toFixed(0)}" dur="1.6s" begin="${-(i*.09).toFixed(2)}s" repeatCount="indefinite"/>${an41('opacity','1;0',1.6,` begin="${-(i*.09).toFixed(2)}s"`)}</circle>`}).join('')}
+${T41(60,60,'Sicherheits-',{s:11,c:R,w:700})}${T41(60,76,'abstand',{s:11,c:R,w:700})}${T41(60,92,'einhalten!',{s:11,c:R,w:700})}`,165,'Bühneneffekte: Sicherheitsabstände und Zuständigkeiten beachten'),
+schlaf:A41(`<rect x="110" y="40" width="110" height="60" rx="10" fill="none" stroke="${K}" stroke-width="4"/><rect x="220" y="58" width="10" height="24" rx="3" fill="${K}"/>
+<rect x="118" y="48" height="44" rx="5" width="94">${an41('width','94;10;10;94',6,' keyTimes="0;.5;.6;1"')}${an41('fill',`${G};${R};${R};${G}`,6,' keyTimes="0;.5;.6;1"')}</rect>
+<text x="170" y="130" text-anchor="middle" style="font:700 12px Inter;fill:${R}">langer Arbeitstag<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.6;1" dur="6s" repeatCount="indefinite" calcMode="discrete"/></text><text x="170" y="130" text-anchor="middle" style="font:700 12px Inter;fill:${G}" opacity="0">Schlaf und Pause laden auf<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.5;.6;1" dur="6s" repeatCount="indefinite" calcMode="discrete"/></text>`,145,'Ruhezeiten: Müde Crew macht mehr Fehler'),
+};
+/* Zuordnung: Kartenüberschrift (h) zuerst, Lektionstitel als Rückfall; nur in passenden Themen */
+const EL41='elektro strom',TON41='ton funk netz',LI41='licht lnet ma3',RIG41='rigging buehne bmasch wetter',SAF41='sicher event recht buehne pyro health rigging tour wetter bmasch',VID41='video stream resolume qlab',NET41='netz dante lnet ma3 qlab video tcode resolume licht stream',WI41='wiso gp recht beruf medien';
+const AM41=[
+[/sicherheitsregel|freischalten|spannungsfreiheit/i,'fuenf',EL41],
+[/fehlerstrom|\brcd\b|\bfi\b|fi-schutz|zusatzschutz|fehlerschutz/i,'rcd',EL41],
+[/schmelzsicherung|schraubsicherung|\bsicherungen\b|ls-schalter|leitungsschutz|überlast|kurzschluss|selektivit/i,'fuse',EL41],
+[/drehstrom|dreiphas|außenleiter|\bcee\b|drehfeld|neutralleiter/i,'drei',EL41],
+[/wechsel(spannung|strom)|sinus|gleichspannung|50 hz/i,'ac',EL41],
+[/\breihe\b|reihenschaltung|parallel|gemischte schaltung/i,'reihe',EL41],
+[/elektrische leistung|leistungsdreieck|verlustleistung|drei leistungen|und leistung|leistung, impedanz|wirkleistung|blindleistung|scheinleistung/i,'leistung',EL41+' ton licht'],
+[/ohmsch|stromkreis|wasser-modell|grundgrößen|spannung und strom|widerstand/i,'ohm',EL41],
+[/rückkopplung|feedback/i,'feedback','ton'],
+[/phase|auslösch|interferenz|kammfilter|polarität/i,'phase','ton'],
+[/equalizer|\beq\b|filter/i,'eq','ton'],
+[/kompressor|dynamik|limiter|threshold/i,'comp','ton'],
+[/niere|richtcharakteristik|kugel|keule|druckgradient|druckempfänger/i,'niere','ton'],
+[/abtast|sampl|bittiefe|quantis|digitale audio|digitalisier/i,'abtast','ton dante'],
+[/latenz|delay|verzögerung|laufzeit/i,'latenz','ton dante netz video stream'],
+[/line[- ]?array|systemdesign/i,'array','ton'],
+[/lärm|gehör|hörschutz/i,'laerm','ton sicher health recht'],
+[/abstandsgesetz|dezibel|pegel|\bdb\b/i,'abstand','ton sicher'],
+[/schall|frequenz und amplitude|was wir hören|wellenlänge/i,'schall','ton'],
+[/funk(?!tion)|uhf|wlan|\bsender|in-ear/i,'funk','ton funk netz buehne event'],
+[/frequenzbereich|frequenzscan/i,'funk','funk netz'],
+[/dmx|adressier|universe|terminator/i,'dmx',LI41+' resolume'],
+[/moving|\bpan\b|tilt|gobo/i,'moving',LI41],
+[/farbmisch|rgb|additiv|subtraktiv|lichtfarbe|und farbe|farbe &/i,'farbe',LI41+' video'],
+[/abstrahl|öffnungswinkel|scheinwerfertyp|stufenlinse|profilscheinwerfer|fluter|\bpar\b|verfolger|followspot|winkel/i,'kegel',LI41],
+[/beleuchtungsstärke|\blux\b|lichtstrom|lumen|abstandsgesetz/i,'lux','licht'],
+[/strob|blinder|effektlicht/i,'strobe','licht'],
+[/dimmer|\bfade|überblend|crossfade/i,'fade',LI41+' video'],
+[/\bcues?\b|\bgo\b|playhead|showablauf|cueliste/i,'cue','ma3 qlab licht tcode'],
+[/kettenzug|hebezeug|hängepunkt|last pro punkt|bridle|motorsteuerung|kettenzug-steuerung/i,'hoist',RIG41],
+[/umlenk|seilrolle|flaschenzug|konterzug/i,'rolle',RIG41],
+[/lastverteil|auflager|einzellast|punktlast|streckenlast|lastfälle|lastart|traversen?\b|statik|kräfte/i,'last','rigging buehne'],
+[/wind|banner|sturm|beaufort/i,'wind',RIG41+' sicher'],
+[/absturz|auffang|psaga|in der höhe|hängetrauma|rettung aus|rettung und/i,'absturz','rigging buehne sicher'],
+[/podest|flächenlast|tribüne|bühnenbau/i,'podest','buehne rigging'],
+[/brandschutz|verbrennung|löschmittel|löscher|feuer|brandgefahr|brandsicherheitswache|brandverhalten|brandmelde/i,'brand',SAF41+' elektro'],
+[/rettungsweg|evakuier|flucht|notausgang|räumung/i,'flucht',SAF41],
+[/ladungssicherung|transport|verladen|ladezone|ladeliste|load-?out|truck/i,'ladung',SAF41+' event'],
+[/gefährdungsbeurteil|gefährdungen|gefahrenbeurteil|risikobewertung/i,'gefahr',SAF41],
+[/besucher|publikum|crowd|personendichte|personen pro/i,'crowd',SAF41+' ton'],
+[/zeilen|halbbild|interlace|progressive|fernsehbild/i,'zeilen',VID41],
+[/bildrate|fps|bilder pro sekunde/i,'bildrate',VID41],
+[/pixel ?pitch|led-wand|led wand|pixel/i,'pixel',VID41+' licht'],
+[/preview|program\b|bildmischer|übergäng|bildregie|tally|multiview|switcher/i,'regie',VID41],
+[/switch|vlan|netzwerk|ip-adress|\bip\b(?!-code)|multicast|art-net|sacn|dante|\bosc\b|ethernet|igmp|qos|aes67|glasfaser|subnetz/i,'netz',NET41],
+[/timecode|smpte|\bltc\b|\bmtc\b/i,'tc','tcode resolume qlab ma3 video licht'],
+[/stream|encoder|bitrate/i,'stream','stream video'],
+[/europ|\beu\b|binnenmarkt/i,'eu','wiso recht'],
+[/wirtschaftskreislauf|kreislauf|markt|angebot und nachfrage|konjunktur/i,'kreis','wiso'],
+[/sozialversicherung|beiträge|rente|generationenvertrag|krankenversicherung/i,'sv','wiso'],
+[/verjährung|frist|kündigung|probezeit/i,'frist',WI41],
+[/tabellenkalkulation|zellbezug|bezüge|\bcalc\b|formeln|autoausfüllen/i,'calc','gp wiso'],
+[/kalkulation|zuschlag|deckungsbeitrag|kosten|gewinn|angebotspreis/i,'kalk','wiso gp beruf'],
+[/pyro|konfetti|co2|co₂|funken|flamme/i,'pyro','pyro buehne'],
+[/schlaf|stress|pause|arbeitszeit|ruhezeit/i,'schlaf','health sicher wiso'],
+[/checkliste|sichtprüfung|^prüfung$|^prüfen\b|prüfen$|regelmäßige prüfungen|erstprüfung|prüfprotokoll|abnahmeprotokoll/i,'check',SAF41+' '+EL41+' licht'],
+];
+const am41=(s,tid)=>{for(const [re,k,g] of AM41)if(g.split(' ').includes(tid)&&re.test(s||''))return k;return null};
+const LAN41={};
+function lessonAnims41(t,i,cards,pics){const key=t.id+'-'+i;if(LAN41[key])return LAN41[key];const out={},used=new Set();let n=0;
+ const free=j=>{const c=cards[j];if(j===0&&i===0&&typeof TVIS!=='undefined'&&TVIS[t.id])return false;return c&&c.b&&!c.pic&&!c.chk&&!c.facts&&!c.sum&&!visFor(c)&&!pics[j]&&!/<svg|<figure/.test(c.b)};
+ cards.forEach((c,j)=>{if(n>=4||!free(j))return;const k=am41(c.h,t.id);if(k&&!used.has(k)&&AN41[k]){used.add(k);out[j]=k;n++}});
+ if(n<1){const k=am41(t.L[i].t,t.id);if(k&&!used.has(k)){const j=cards.findIndex((c,j)=>j>0&&free(j)&&!out[j]);if(j>=0){out[j]=k;used.add(k);n++}}}
+ return LAN41[key]=out}
+{const _l41=lesson;lesson=function(){_l41();try{const t=getT(ctx.t),cards=cardsOf(t,ctx.i),p=Math.min(ctx.p,cards.length-1),pics=lessonPics32(t,ctx.i,cards),k=lessonAnims41(t,ctx.i,cards,pics)[p];if(!k)return;
+ const lc=app.querySelector('.lcard');if(!lc||lc.querySelector('.vis,.picg'))return;const anchor=lc.querySelector('.merke,.tip');if(anchor)anchor.insertAdjacentHTML('beforebegin',AN41[k]);else lc.insertAdjacentHTML('beforeend',AN41[k])}catch(e){}}}
+
+}
+
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}
  const tp=e.target.closest('[data-topic]');if(tp)return go('topic',{t:tp.dataset.topic});
