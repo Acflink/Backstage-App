@@ -62,6 +62,9 @@ table.t42{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
 table.t42 th,table.t42 td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
 table.t42 th{color:var(--mute);font-weight:700;font-size:13px}
 table.t42 td:last-child{font-weight:700}
+/* v41: lange Wörter in Lektionskarten nicht über den Rand */
+.lcard,.lcard p,.lcard li,.lcard td,.lcard .merke,.lcard .tip{overflow-wrap:break-word;min-width:0}
+@media(max-width:400px){.lcard .t42{font-size:14px}.lcard .t42 th,.lcard table.t42 td{padding:6px 5px}.lcard .t42 th{font-size:12px;hyphens:auto}}
 </style>');
 let recovering=/type=recovery/.test(location.hash+location.search);if(recovering)mode='newpw';
 sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;mode='newpw';const go=()=>draw();document.body?go():addEventListener('DOMContentLoaded',go)}});
@@ -3778,7 +3781,7 @@ Object.assign(EXT,{
 {h:'Genauer erklärt: Helligkeit auf der Leinwand',b:`<p>Die Beleuchtungsstärke auf der Leinwand: <b>E = Φ ÷ A</b>.</p><ol><li>Beamer: 12.000 lm</li><li>Leinwand: 6 m × 4 m = 24 m²</li><li>E = 12.000 lm ÷ 24 m² = 500 lx</li></ol><p>Das Bild muss deutlich heller sein als das Fremdlicht auf der Leinwand. Bühnenlicht, das auf die Leinwand fällt, macht Schwarz grau.</p>`,merke:'Lux = Lumen ÷ Fläche.'},
 {h:'Projektoren sicher hängen',b:`<ul><li>Gewicht prüfen, passende Hängepunkte und Rahmen verwenden</li><li><b>Sekundärsicherung</b> anbringen wie bei jedem Gerät über Personen</li><li><b>Lüftungsöffnungen frei</b> lassen, sonst überhitzt der Projektor</li><li>Nicht in den Strahl schauen, Laserprojektoren haben Sicherheitsabstände</li></ul><p>Hoher Leinwand-Gain: Das Bild ist in der Mitte heller, aber der Betrachtungswinkel wird kleiner.</p>`,tip:'Beim Edge Blending überlappen zwei Projektionen und werden weich ineinander geblendet.'}],
 'video-11':[
-{h:'Genauer erklärt: Timecode lesen',b:`<p>Timecode hat das Format <b>Stunden:Minuten:Sekunden:Frames</b>.</p><p>01:02:03:04 heißt: 1 Stunde, 2 Minuten, 3 Sekunden und 4 Frames. Bei 25 fps zählen die Frames von 00 bis 24.</p><p>Mit Timecode laufen Video, Licht, Ton und Effekte synchron. Ein Zuspieler sendet den Code, alle anderen Systeme folgen.</p>`,merke:'TC = hh:mm:ss:ff.'},
+{h:'Genauer erklärt: Timecode lesen',b:`<p>Timecode hat das Format <b>Stunden:<wbr>Minuten:<wbr>Sekunden:<wbr>Frames</b>.</p><p>01:02:03:04 heißt: 1 Stunde, 2 Minuten, 3 Sekunden und 4 Frames. Bei 25 fps zählen die Frames von 00 bis 24.</p><p>Mit Timecode laufen Video, Licht, Ton und Effekte synchron. Ein Zuspieler sendet den Code, alle anderen Systeme folgen.</p>`,merke:'TC = hh:mm:ss:ff.'},
 {h:'EDID und HDCP',b:`<ul><li><b>EDID</b>: Das Display meldet der Quelle, welche Auflösungen es kann. Hängen mehrere Displays an einem Splitter, kann die EDID durcheinanderkommen. Ein EDID-Manager legt sie fest.</li><li><b>HDCP</b>: Kopierschutz bei HDMI. Geschützte Inhalte werden nur angezeigt, wenn alle Geräte in der Kette HDCP unterstützen. Viele Mischer zeigen solche Quellen nicht.</li></ul>`,tip:'Für sehr lange Strecken ohne Brummschleifen: Glasfaser. SDI-Kabel haben 75 Ω.'}],
 });
 
