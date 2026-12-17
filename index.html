@@ -8369,7 +8369,7 @@ const AVR27=function(a,sz=96,cls=''){a=av27Of(a);const u='b'+(++AVN)+'_';
   P=[[85,95],[115,95]];
  }else{
   const ah=animalHead27(a.type,F,u,hat||['kopftuch','turban','beanie_s','beanie_p','ringel','bommel','xmas','wikinger','pirat','party'].includes(a.head));o+=ah;P=avEyes27(a.type);
-  o+=`<clipPath id="${u}ah">${ah.replace(/<g[^>]*>|<\/g>/g,'')}</clipPath><g clip-path="url(#${u}ah)"><rect width="200" height="200" fill="url(#${u}fr)"/><ellipse cx="142" cy="98" rx="26" ry="56" fill="url(#${u}ss)"/><ellipse cx="100" cy="146" rx="46" ry="18" fill="url(#${u}ss)"/><ellipse cx="88" cy="70" rx="24" ry="14" fill="url(#${u}hi)" opacity=".8"/><ellipse cx="100" cy="95" rx="60" ry="60" fill="none" stroke="url(#${u}rim)" stroke-width="5" opacity=".5"/></g>`;
+  o+=`<clipPath id="${u}ah">${ah.replace(/<g[^>]*>|<\/g>/g,'')}</clipPath><g clip-path="url(#${u}ah)"><ellipse cx="142" cy="98" rx="26" ry="56" fill="url(#${u}ss)"/><ellipse cx="100" cy="146" rx="46" ry="18" fill="url(#${u}ss)"/><ellipse cx="88" cy="70" rx="24" ry="14" fill="url(#${u}hi)" opacity=".8"/><ellipse cx="100" cy="95" rx="60" ry="60" fill="none" stroke="url(#${u}rim)" stroke-width="5" opacity=".5"/></g>`;
  }
  /* ---- Augen ---- */
  const et=a.eyes,eu=a.type==='eule'?1.35:a.type==='frosch'?1.3:a.type==='axolotl'?.62:a.type==='papagei'?.85:1;
