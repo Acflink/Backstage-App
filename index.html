@@ -8182,6 +8182,60 @@ function scene27(sc,u,bg){switch(sc){
  case'openair':return`<defs><linearGradient id="${u}oa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0420"/><stop offset=".7" stop-color="#3b0764"/><stop offset="1" stop-color="#7e22ce"/></linearGradient></defs><rect width="200" height="200" fill="url(#${u}oa)"/>${Array.from({length:26},(_,i)=>`<circle cx="${(i*47)%200}" cy="${(i*31)%70}" r="${i%4?.8:1.4}" fill="#fff" opacity=".8"/>`).join('')}<path d="M10 70 L100 44 L190 70 L190 78 L10 78Z" fill="#111"/>${[30,62,100,138,170].map((x,i)=>`<circle cx="${x}" cy="${78}" r="3" fill="${['#f472b6','#22d3ee','#fde047','#22d3ee','#f472b6'][i]}"/><path d="M${x} 78 L${x-20+i*10} 200 L${x+i*10} 200Z" fill="${['#f472b6','#22d3ee','#fde047','#22d3ee','#f472b6'][i]}" opacity=".1"/>`).join('')}<path d="M0 176 ${Array.from({length:21},(_,i)=>`Q${i*10+5} ${164+(i%3)*4} ${i*10+10} 176`).join(' ')} L200 200 L0 200Z" fill="#050208"/>${[24,60,150,178].map(x=>`<path d="M${x} 176 l-4 -14 M${x} 176 l4 -16" stroke="#050208" stroke-width="3" stroke-linecap="round"/>`).join('')}`}
  return''}
 
+/* ---- v37: Animationen für Ausrüstung (nur große, „live“ Avatare) ---- */
+const FX37=(()=>{
+ const A=(attr,vals,dur,kt,beg)=>`<animate attributeName="${attr}" values="${vals}" dur="${dur}s"${kt?` keyTimes="${kt}"`:''} begin="${beg||0}s" repeatCount="indefinite"/>`;
+ // Blitz + Funken: kurz sichtbar, dann lange Pause
+ const flash=(dur,beg)=>A('opacity','0;0;1;.2;1;0;0',dur,'0;.62;.64;.66;.69;.73;1',beg);
+ const bolt=(x,y,s,rot,beg)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" opacity="0">${flash(3.4,beg)}<path d="M2 -12 L-5 1 L0 1 L-3 12 L6 -3 L1 -3 L4 -12Z" fill="#fde047" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/></g>`;
+ const spark=(x,y,s,beg)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="0">${flash(3.4,beg)}${[[-7,-6],[0,-9],[7,-6],[-9,1],[9,1]].map(([dx,dy])=>`<path d="M${dx*.35} ${dy*.35} L${dx} ${dy}" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>`).join('')}<circle r="2.4" fill="#fff"/><circle r="4.5" fill="#fde047" opacity=".45"/><circle cx="5" cy="-11" r=".9" fill="#fde047"/><circle cx="-6" cy="-12" r=".7" fill="#fff"/></g>`;
+ const zap=(x,y,beg=0)=>spark(x,y,1,beg)+bolt(x+9,y-8,.8,18,beg+.05);
+ // Wellen (Funk, Ton)
+ const waves=(x,y,rot,col,n=3,dur=2.1)=>`<g transform="translate(${x} ${y}) rotate(${rot})">${Array.from({length:n},(_,i)=>{const r=4+i*4.2;return`<path d="M${r*.7} ${-r*.7} A${r} ${r} 0 0 1 ${r*.7} ${r*.7}" stroke="${col}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0">${A('opacity','0;1;0',dur,'0;.4;1',(i*dur/n).toFixed(2))}</path>`}).join('')}</g>`;
+ const blink=(el,dur=1.2,beg=0)=>el.replace(/\/>$/,`>${A('opacity','1;1;.15;.15;1',dur,'0;.45;.5;.95;1',beg)}</${el.match(/^<(\w+)/)[1]}>`);
+ const glow=(el,lo=.25,hi=.8,dur=1.6)=>el.replace(/\/>$/,`>${A('opacity',`${lo};${hi};${lo}`,dur)}</${el.match(/^<(\w+)/)[1]}>`);
+ // aufsteigende Wölkchen/Dampf
+ const rise=(x,y,col,n=3,dur=3,dy=16,w=1.6)=>Array.from({length:n},(_,i)=>`<g opacity="0">${A('opacity','0;.75;0',dur,'0;.3;1',(i*dur/n).toFixed(2))}<animateTransform attributeName="transform" type="translate" values="${x+(i-1)*4} ${y};${x+(i-1)*4+(i%2?2:-2)} ${y-dy}" dur="${dur}s" begin="${(i*dur/n).toFixed(2)}s" repeatCount="indefinite"/><path d="M0 0 q-2.5 -3 0 -6 q2.5 -3 0 -6" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/></g>`).join('');
+ const puffs=(x,y,n=3,dur=3.4)=>Array.from({length:n},(_,i)=>`<circle cx="0" cy="0" r="4" fill="#e9e5ff" opacity="0">${A('opacity','0;.7;0',dur,'0;.25;1',(i*dur/n).toFixed(2))}${A('r','3;9',dur,'',(i*dur/n).toFixed(2))}<animateTransform attributeName="transform" type="translate" values="${x} ${y};${x-6-i*4} ${y-18}" dur="${dur}s" begin="${(i*dur/n).toFixed(2)}s" repeatCount="indefinite"/></circle>`).join('');
+ const notes=(x,y)=>['♪','♫','♪'].map((c,i)=>`<text font-size="9" font-weight="700" fill="#e9d5ff" stroke="#4c1d95" stroke-width=".5" opacity="0">${c}${A('opacity','0;1;0',2.7,'0;.3;1',(i*.9).toFixed(1))}<animateTransform attributeName="transform" type="translate" values="${x} ${y};${x-4-i*3} ${y-18}" dur="2.7s" begin="${(i*.9).toFixed(1)}s" repeatCount="indefinite"/></text>`).join('');
+ const twinkle=(pts,col='#fff')=>pts.map(([x,y,s],i)=>`<path transform="translate(${x} ${y}) scale(${s||1})" d="M0 -4 L1 -1 L4 0 L1 1 L0 4 L-1 1 L-4 0 L-1 -1Z" fill="${col}" opacity="0">${A('opacity','0;1;0;0',1.8,'0;.2;.4;1',(i*.45).toFixed(2))}</path>`).join('');
+ const confetti=(x,y)=>['#f472b6','#4ade80','#facc15','#60a5fa','#f97316','#a78bfa'].map((c,i)=>{const dx=-16+i*3,dy=-18-(i%3)*5,b=(i*.25).toFixed(2);return`<rect x="-1.6" y="-1" width="3.2" height="2" fill="${c}" opacity="0">${A('opacity','0;1;1;0',2.4,'0;.1;.7;1',b)}<animateTransform attributeName="transform" type="translate" values="${x} ${y};${x+dx} ${y+dy};${x+dx*1.3} ${y+dy+10}" dur="2.4s" begin="${b}s" repeatCount="indefinite"/></rect>`}).join('');
+ const orbit=(cx,cy,r,col)=>`<g><animateTransform attributeName="transform" type="rotate" values="0 ${cx} ${cy};360 ${cx} ${cy}" dur="2.2s" repeatCount="indefinite"/><circle cx="${cx+r}" cy="${cy}" r="2.2" fill="${col}"/><circle cx="${cx+r}" cy="${cy}" r="4" fill="${col}" opacity=".35"/></g>`;
+ const F={
+  schuko:zap(26,-6)+spark(34,-6,.75,.12)+bolt(18,-12,.65,-20,.08),
+  cee:zap(30,0),cee32:zap(30,0)+spark(22,2,.7,.1),powercon:zap(30,2),
+  pruefer:blink('<circle cx="15" cy="21.5" r="2.3" fill="#ef4444"/>',.8)+bolt(4,-2,.55,-12,0)+spark(15,-3,.6,.05),
+  multi:glow('<rect x="22" y="9" width="18" height="9" rx="1.5" fill="#bef264"/>',.05,.55,1.1),
+  speakon:waves(44,12,0,'#c4b5fd')+waves(16,12,180,'#c4b5fd'),
+  funk:waves(25,-6,-60,'#86efac')+blink('<rect x="24.5" y="10" width="9.5" height="6" rx="1" fill="#bbf7d0"/>',1.6),
+  taschensender:waves(39,-5,-60,'#86efac')+blink('<circle cx="21.5" cy="27" r="1.8" fill="#f87171"/>',1),
+  mic:waves(42,10,0,'#e9d5ff')+waves(18,10,180,'#e9d5ff'),funkmic:waves(42,11,0,'#e9d5ff')+waves(18,11,180,'#e9d5ff'),
+  megafon:waves(44,12,0,'#fde68a',4,1.6),
+  lampe:glow('<path d="M47 6 L58 -12 L70 -4 Z" fill="#fef9c3"/>',.15,.75,1.3),
+  leuchtmittel:glow('<circle cx="30" cy="11" r="21" fill="#fef08a"/>',.1,.5,1.8)+glow('<circle cx="30" cy="11" r="9" fill="#fff"/>',.1,.6,1.8),
+  glowstick:glow('<rect x="22" y="-10" width="16" height="48" rx="8" fill="#4ade80"/>',.08,.45,1.4),
+  par:`<circle cx="30" cy="15" r="13" fill="#f0abfc" opacity=".35">${A('fill','#f0abfc;#67e8f9;#86efac;#fde047;#f0abfc',4)}${A('opacity','.15;.5;.15',1)}</circle>`,
+  discokugel:twinkle([[12,4],[48,8,.8],[16,22,.7],[44,24],[30,-4,.6],[6,14,.6]]),
+  kamera:spark(40,10,.9,0)+`<circle cx="25" cy="19" r="26" fill="#fff" opacity="0">${A('opacity','0;0;.55;0;0',3.4,'0;.62;.64;.72;1')}</circle>`,
+  fernbedienung:waves(30,-8,-90,'#fca5a5')+blink('<circle cx="30" cy="5" r="2.6" fill="#fecaca"/>',1),
+  rechner:blink('<rect x="21" y="5" width="19" height="7" rx="1" fill="#ecfccb"/>',2.2),
+  tablet:blink('<rect x="10" y="10" width="44" height="3" rx="1" fill="#fbcfe8"/>',.9),
+  laptop:`<circle r="1.8" fill="#a5f3fc">${A('opacity','0;1;1;0',2.4,'0;.1;.9;1')}<animateMotion dur="2.4s" repeatCount="indefinite" path="M15 32 Q22 18 28 28 T42 20"/></circle>`,
+  dmx:orbit(27,12,16,'#fde047'),kabel:orbit(26,11,15,'#a78bfa'),
+  cat:blink('<circle cx="29" cy="-2" r="1.6" fill="#4ade80"/>',.5)+blink('<circle cx="33" cy="-2" r="1.6" fill="#fbbf24"/>',.7,.2),
+  kaffee:rise(28,-5,'#f5f5f4'),pizza:rise(30,-1,'#fed7aa',3,3.4,12),
+  energy:glow('<path d="M19 14 L33 14 L22 33 L36 33" stroke="#d9f99d" stroke-width="3" fill="none" stroke-linejoin="round"/>',0,.7,1.4)+spark(30,0,.6,0),
+  wasser:[0,1,2].map(i=>`<circle r="${1+i*.3}" fill="#fff" opacity="0">${A('opacity','0;.9;0',2.2,'0;.4;1',(i*.7).toFixed(1))}<animateTransform attributeName="transform" type="translate" values="${26+i*4} 34;${26+i*4} 8" dur="2.2s" begin="${(i*.7).toFixed(1)}s" repeatCount="indefinite"/></circle>`).join(''),
+  fluid:puffs(30,-6),
+  konfettikanone:confetti(56,-4),
+  gitarre:notes(18,22),
+  sticks:spark(10,1,.55,0)+spark(50,1,.55,1.7),
+  akku:`<g opacity="0">${A('opacity','0;1;1;0;0',2.6,'0;.05;.4;.45;1')}${[11,13.5,16].map(y=>`<path d="M-8 ${y} L-2 ${y}" stroke="#e5e7eb" stroke-width="1.1" stroke-linecap="round"/>`).join('')}</g>`,
+  gobo:`<g opacity=".5"><animateTransform attributeName="transform" type="rotate" values="0 30 12;360 30 12" dur="4s" repeatCount="indefinite"/>${[0,120,240].map(r=>`<path transform="rotate(${r} 30 12)" d="M30 12 L42 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`).join('')}</g>`
+ };
+ const RM=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ return id=>RM?'':(F[id]||'')})();
+
 const mx27=(a,b,t)=>{const p=h=>{h=String(h).replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return[n>>16,n>>8&255,n&255]};const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const RIM27={plain:null,spot:'#fff3d6',buehne:'#f472b6',laser:'#22d3ee',konfetti:'#fde047',nebel:'#c4b5fd',sterne:'#a5b4fc',ledwand:'#e879f9',festival:'#60a5fa',studio:'#e0f2fe',sunset:'#fb923c',backst:'#fcd34d',stadion:'#e0e7ff',movings:'#e879f9',linearray:'#a78bfa',rig:'#4ade80',foh:'#fef08a',pyro:'#fb923c',lager:'#fde68a',theater:'#fbbf24',club:'#22d3ee',messe:'#ffffff',dach:'#93c5fd',regie:'#38bdf8',openair:'#c084fc'};
 const HEADP27={oval:'M100 47 C122 47 137 63 137 88 C137 108 131 121 122 129 C114 135.5 107 138 100 138 C93 138 86 135.5 78 129 C69 121 63 108 63 88 C63 63 78 47 100 47Z',
@@ -8594,7 +8648,7 @@ const AVR27=function(a,sz=96,cls=''){a=av27Of(a);const u='b'+(++AVN)+'_';
  if(!human&&HD){const B=HBOX28[a.type]||[56,82],sc=B[1]/74,eyR=6.2*(a.type==='eule'?1.35:a.type==='frosch'?1.3:a.type==='axolotl'?.62:a.type==='papagei'?.85:1)*1.15,tp=Math.min(B[0],Math.min(P[0][1],P[1][1])-eyR-7-32*sc);o+=`<g transform="translate(0 ${(tp-47).toFixed(1)}) translate(100 47) scale(${sc.toFixed(3)}) translate(-100 -47)">${HD}</g>`}else o+=HD;
  if(hS>=0)o=o.slice(0,hS)+`<g transform="translate(0 ${hd})">`+o.slice(hS)+'</g>';
  /* ---- Ausrüstung ---- */
- if(a.gear&&a.gear!=='keine')o+=a.gear==='gurt'?GURT:`<g transform="translate(116 104) scale(1.45)">${gearArt(a.gear,sk)||gear27(a.gear,sk)}</g>`;
+ if(a.gear&&a.gear!=='keine')o+=a.gear==='gurt'?GURT:`<g transform="translate(116 104) scale(1.45)">${gearArt(a.gear,sk)||gear27(a.gear,sk)}${sz>=80?FX37(a.gear):''}</g>`;
  /* ---- Begleiter ---- */
  if(a.pet&&a.pet!=='keins'&&AV2.fur[a.pet]){const pf=(AV2.fur[a.pet][a.petFur]||AV2.fur[a.pet][0]),pu=u+'p';
   o+=`<defs><radialGradient id="${pu}sk" cx=".4" cy=".34" r=".8"><stop offset="0" stop-color="${shd(pf,22)}"/><stop offset=".6" stop-color="${pf}"/><stop offset="1" stop-color="${shd(pf,-25)}"/></radialGradient></defs><g transform="translate(-8 116) scale(.44)"><ellipse cx="100" cy="190" rx="54" ry="40" fill="${shd(pf,-12)}"/>${animalHead27(a.pet,pf,pu)}${petEyes27(a.pet,pf)}${animalMouth27(a.pet,pf,'laecheln')}</g>`}
