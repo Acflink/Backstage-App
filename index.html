@@ -8305,6 +8305,7 @@ const AVR27=function(a,sz=96,cls=''){a=av27Of(a);const u='b'+(++AVN)+'_';
  let back=human&&a.head!=='kopftuch'?(BK[a.hair]||(XH?xh(XH.b):'')):'';if(back&&a.hairFx==='peekaboo')back=back.split(`url(#${u}hc)`).join(`url(#${u}hcb)`).split(`fill="${hc}"`).join(`fill="${shd(hc2,-5)}"`);
  if(back)o+=hcl(hairify(back));
  /* ---- Hals ---- */
+ const bS=o.length;
  if(human){o+=`<clipPath id="${u}nk"><path d="M85 110 C86 126 86.5 140 86 151 Q100 160 114 151 C113.5 140 114 126 115 110Z"/></clipPath><path d="M85 110 C86 126 86.5 140 86 151 Q100 160 114 151 C113.5 140 114 126 115 110Z" fill="url(#${u}skn)"/><g clip-path="url(#${u}nk)"><ellipse cx="100" cy="128" rx="24" ry="11" fill="url(#${u}ss)"/><ellipse cx="117" cy="140" rx="6" ry="20" fill="url(#${u}ss)"/><path d="M90 130 Q94 142 99 152 M110 130 Q106 142 101 152" stroke="${skD}" stroke-width="1.2" fill="none" opacity=".2"/></g>`}
  else o+=`<path d="M82 116 C84 132 86 142 86 151 Q100 160 114 151 C114 142 116 132 118 116Z" fill="url(#${u}skn)"/><ellipse cx="100" cy="124" rx="26" ry="10" fill="url(#${u}ss)"/>`;
  /* ---- Oberkörper ---- */
@@ -8343,6 +8344,7 @@ const AVR27=function(a,sz=96,cls=''){a=av27Of(a);const u='b'+(++AVN)+'_';
   karabiner:`<path d="M86 151 Q100 172 114 151" stroke="#a1a1aa" stroke-width="1.6" fill="none" stroke-dasharray="2.4 1.2"/><path d="M95 168 Q93 182 100 186 Q107 182 105 168 Q100 163 95 168Z" fill="none" stroke="#f97316" stroke-width="3.2"/><path d="M104.6 170 L103 178" stroke="#d4d4d8" stroke-width="1.8"/>`,
   laminat:`<path d="M84 150 L97 178 M116 150 L103 178" stroke="#111" stroke-width="3.4"/><path d="M84 150 L97 178 M116 150 L103 178" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="3 2"/><rect x="85" y="176" width="30" height="26" rx="3" fill="#fafafa" stroke="#a1a1aa" stroke-width=".8"/><rect x="85" y="176" width="30" height="8" rx="3" fill="#7c3aed"/><text x="100" y="182.6" text-anchor="middle" font-size="5" font-weight="900" fill="#fff" font-family="Archivo,Inter,sans-serif">WORLD TOUR</text><rect x="88" y="186" width="8" height="9" rx="1" fill="#cbd5e1"/><text x="106" y="194" text-anchor="middle" font-size="7.5" font-weight="900" fill="#111" font-family="Archivo,Inter,sans-serif">AAA</text><circle cx="111" cy="187.5" r="2.6" fill="#fde68a" opacity=".9"/>`}[a.neck]||(X27.neck[a.neck]?X27.neck[a.neck]():'');
  o+=NK;
+ if(!human){const ch={katze:133,tiger:134,hund:132,fuchs:134,baer:136,panda:136,hase:136,waschbaer:133,eule:138,pinguin:135,drache:132,wolf:142,otter:132,frosch:135,koala:134,fledermaus:132,loewe:146,papagei:134,axolotl:134,maus:134,hamster:138,igel:136,schaf:138,robbe:136,faultier:136}[a.type]||136,dd=143-ch;if(dd>0){const sy=((51+dd)/51).toFixed(3);o=o.slice(0,bS)+`<g transform="translate(0 200) scale(1 ${sy}) translate(0 -200)">`+o.slice(bS)+'</g>'}}
  /* ---- Kopf ---- */
  let P;
  if(human){
