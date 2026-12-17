@@ -1118,6 +1118,33 @@ section:has(>.wrap>.dg29:first-child),section:has(>.wrap>.wrap>.dg29:first-child
 .pk35r{text-align:center;justify-items:center}.pk35r h3{margin:0;font:800 20px Archivo,Inter,sans-serif}.pk35r p{margin:0;color:var(--mute)}.pk35r .pk35l{width:100%;text-align:left}
 .pk35big{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff}.pk35big.y{background:var(--ok)}.pk35big.n{background:var(--lila)}
 
+/* v40 Einstellungen */
+.stabs40 .t40{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.stabs40 .t40 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:8px 2px;border-radius:14px;background:var(--card);border:2px solid var(--line);color:var(--lila2);font:700 12px Inter,sans-serif;min-width:0}
+.stabs40 .t40 button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stabs40 .t40 button[aria-pressed=true]{background:var(--lila);border-color:var(--lila);color:#fff}
+.ein40 .pset:first-child{margin-top:4px}
+.sw40,.row40{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sw40>span,.row40>span{display:grid;gap:2px;flex:1 1 160px;min-width:0}
+.sw40 small,.row40 small,.pein40 small{color:var(--mute);font-size:13px;font-weight:500;line-height:1.35}
+.sw40{cursor:pointer;position:relative}
+.sw40 input{position:absolute;opacity:0;width:1px;height:1px}
+.sw40 i{flex:none;width:52px;height:30px;border-radius:99px;background:#d4d4d8;position:relative;transition:.2s}
+.sw40 i:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:.2s}
+.sw40 input:checked+i{background:var(--lila)}.sw40 input:checked+i:after{left:25px}
+.sw40 input:focus-visible+i{outline:3px solid var(--lila2);outline-offset:2px}
+.row40+.row40{border-top:1px solid var(--line);padding-top:12px}
+.seg40{display:inline-flex;background:var(--soft,#f3effc);border-radius:12px;padding:3px;gap:2px;flex:none}
+.seg40 button{min-width:44px;min-height:38px;padding:0 10px;border-radius:10px;font:700 13px Inter,sans-serif;color:var(--lila2);background:transparent}
+.seg40 button[aria-pressed=true]{background:var(--lila);color:#fff}
+.bhf40{border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);margin-top:4px}
+.bhf40 iframe{display:block;width:100%;height:calc(100dvh - 250px);min-height:480px;border:0}
+.out40{display:inline-flex;align-items:center;gap:8px;justify-self:start;padding:12px 18px;border-radius:14px;border:2px solid #fecaca;color:#b91c1c;background:#fff5f5;font:700 15px Inter,sans-serif;min-height:48px}
+.pein40{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0;padding:14px 16px;border-radius:20px;border:2px solid var(--line);background:var(--card);text-align:left;color:var(--ink)}
+.pein40>span:nth-child(2){display:grid;gap:2px;flex:1}.pein40 .ar40{font-size:24px;color:var(--mute)}
+.pein40 .mic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--mc) 15%,transparent);color:var(--mc);flex:none}
+.mset40{margin-top:auto}
+
 </style>
 </head>
 <body>
@@ -2897,7 +2924,7 @@ let view='home',ctx={};
 for(const b of document.querySelectorAll('#nav button'))b.innerHTML=ico(b.dataset.ic,20)+'<span>'+b.textContent+'</span>';
 function go(v,c={}){clearInterval(qtm);view=v;ctx=c;render();window.scrollTo(0,0)}
 function render(){hud();for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',String(b.dataset.go===(['games','game'].includes(view)?'games':['learn','lf','topic','lesson','quiz','result','sheet','cards'].includes(view)||(view==='drill'&&ctx.mode==='mix')?'learn':['track','profile'].includes(view)?'career':['bhw','bhp'].includes(view)?'bh':['exam','xrun','xcheck','xres','drill'].includes(view)?'info':view)));
- ({home,learn,lf:lfv,sheet,cards,bh,bhw,bhp,topic,lesson,quiz,result,games,game,profile,career,track,exam:examHome,info,xrun,xcheck,xres,drill,dash,avatar,noten,vok,vokd,vokq,vokg,extras,online,formeln,glossar,devrep})[view]()}
+ ({home,learn,lf:lfv,sheet,cards,bh,bhw,bhp,topic,lesson,quiz,result,games,game,profile,career,track,exam:examHome,info,xrun,xcheck,xres,drill,dash,avatar,noten,vok,vokd,vokq,vokg,extras,online,formeln,glossar,devrep,einst})[view]()}
 
 const stageSVG=`<svg class="stage" viewBox="0 0 600 380" role="img" aria-label="Bühne mit Traverse und Scheinwerfern">
 <defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f" stop-opacity=".75"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></linearGradient>
@@ -10489,6 +10516,46 @@ for(const g of G)g.lv=1; /* v36b: alle Spiele frei (Lokxi-Wunsch) */
  let n=0;for(const c of cand){if(r.length>=10)break;const q=`Zu welchem Thema der Lektion gehört diese Aussage? <i>„${esc17(c.s)}“</i>`;if(used.has(q))continue;
   const wd=x=>new Set(x.toLowerCase().split(/[^a-zäöüß]+/).filter(w=>w.length>4).map(w=>w.slice(0,6)));const cw=wd(c.h);const oth=shuffle(hs.filter(x=>x!==c.h&&![...wd(x)].some(w=>cw.has(w)))).slice(0,3);if(oth.length<3)continue;r.push({q,a:[c.h,...oth],e:`Das steht im Abschnitt „${c.h}“.`,ref:k+'-xs'+(n++)})}
  return r}}
+
+/* ===== v40: Einstellungen (eigene Seite mit Tabs), Menü und Profil aufgeräumt ===== */
+let einTab40='app';
+I.gear='<path d="M12 2.5l1.6 2.3 2.7-.6.6 2.7 2.3 1.6-1.2 2.5 1.2 2.5-2.3 1.6-.6 2.7-2.7-.6L12 21.5l-1.6-2.3-2.7.6-.6-2.7-2.3-1.6L6 13 4.8 10.5l2.3-1.6.6-2.7 2.7.6zM12 8.8a3.2 3.2 0 1 0 0 6.4a3.2 3.2 0 1 0 0-6.4z" fill="currentColor" fill-rule="evenodd"/>';
+{const _c40=cur21;cur21=function(){return view==='einst'?'einst':_c40()}}
+function einst(){const tabs=[['app','gear','App'],['aus','cap','Ausbildung'],['bh','pen','Berichtsheft'],['konto','user','Konto']];
+ const web=!!window.__sb,on=S.snd!==false,dg=S.dg||3,qd=S.diff||'m',gd=S.gd||'m';
+ const seg=(id,cur,opts)=>`<div class="seg40" id="${id}">${opts.map(([v,n])=>`<button data-v="${v}" aria-pressed="${String(v)===String(cur)}">${n}</button>`).join('')}</div>`;
+ const LMH=[['l','Leicht'],['m','Normal'],['s','Schwer']];
+ let body='';
+ if(einTab40==='app')body=`<div class="pset"><h2>Sound</h2>
+   <label class="sw40"><span><b>Sounds</b><small>Töne bei richtigen Antworten, XP und Level-ups</small></span><input type="checkbox" id="esnd" ${on?'checked':''}><i></i></label></div>
+  <div class="pset"><h2>Lernen</h2>
+   <div class="row40"><span><b>Tagesziel</b><small>Neue Lektionen pro Tag</small></span>${seg('edg',dg,[[1,'1'],[3,'3'],[5,'5']])}</div>
+   <div class="row40"><span><b>Quiz-Schwierigkeit</b><small>Standard beim Start eines Quiz</small></span>${seg('eqd',qd,LMH)}</div>
+   <div class="row40"><span><b>Spiele-Schwierigkeit</b><small>Vorauswahl bei jedem Spiel</small></span>${seg('egd',gd,LMH)}</div></div>`;
+ else if(einTab40==='aus'){const b=abBeg(),fromBh=!!(S.fbs&&S.fbs.beginn);
+  body=`<div class="pset"><h2>Ausbildung</h2>
+   <label class="pf"><span>Ausbildungsbeginn</span><input type="date" id="pabeg" value="${b}" ${fromBh?'disabled':''}></label>${fromBh?'<p class="hint">Der Beginn kommt aus deinem Berichtsheft. Ändern kannst du ihn im Tab „Berichtsheft“.</p>':''}
+   <label class="pf"><span>Ausbildungsdauer</span><select id="padur">${ADUR.map(([m,n])=>`<option value="${m}" ${m===abDur()?'selected':''}>${n}</option>`).join('')}</select></label>
+   <button class="btn2" data-go="info">${ico('grade',16)} Noten und Verkürzung prüfen</button></div>`}
+ else if(einTab40==='bh')body=`<div class="bhf40"><iframe id="fbf" src="bericht.html#einstellungen" title="Berichtsheft-Einstellungen" allow="clipboard-write"></iframe></div>`;
+ else body=`<div class="pset"><h2>Konto</h2>${web?`<p class="hint" style="margin-top:0">Dein Fortschritt und dein Berichtsheft werden in deinem Backstage-Konto gespeichert.</p>
+   <button class="out40" id="eout">${ico('lock',18)} Abmelden</button>`:`<p class="hint" style="margin-top:0">Dein Fortschritt wird automatisch gespeichert. Abmelden gibt es in der Web-Version der App.</p>`}</div>`;
+ app.innerHTML=phead(null,'Einstellungen','')+`<section class="ptabs stabs40"><div class="wrap"><div class="t40">${tabs.map(([v,ic,n])=>`<button data-etab="${v}" aria-pressed="${einTab40===v}">${ico(ic,18)}<span>${n}</span></button>`).join('')}</div></div></section><section class="ein40"><div class="wrap">${body}</div></section>`;
+ for(const b of app.querySelectorAll('[data-etab]'))b.onclick=()=>{einTab40=b.dataset.etab;einst();scrollTo(0,0)};
+ const s=$('esnd');if(s)s.onchange=()=>{S.snd=s.checked;save();if(S.snd)try{sfx28('ok')}catch(e){}};
+ const segOn=(id,f)=>{const g=$(id);if(!g)return;for(const b of g.querySelectorAll('button'))b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));f(b.dataset.v);save();toast('Gespeichert ✓')}};
+ segOn('edg',v=>S.dg=+v);segOn('eqd',v=>S.diff=v);segOn('egd',v=>S.gd=v);
+ const pa=$('pabeg');if(pa)pa.onchange=()=>{if(/^\d{4}-\d\d-\d\d$/.test(pa.value)){S.abeg=pa.value;save();toast('Beginn gespeichert ✓')}};
+ const pd=$('padur');if(pd)pd.onchange=e=>{S.adur=+e.target.value;save();toast(e.target.value==='36'?'Reguläre Dauer eingestellt':'Verkürzung gespeichert ✓')};
+ const eo=$('eout');if(eo)eo.onclick=()=>{const b=document.getElementById('bsout');if(b)b.click();else window.__sb.auth.signOut().then(()=>location.reload())}}
+/* Menü: Sound-Schalter und Abmelden raus, Einstellungen ganz unten */
+{const _dm40=drawMenu;drawMenu=function(){_dm40();document.querySelectorAll('#msnd,#mdev').forEach(e=>e.remove());const mo=$('mout');if(mo){const g=mo.closest('.mgrp');(g||mo).remove()}
+ const l=$('dlist');if(!l||l.querySelector('[data-dgo="einst"]'))return;
+ l.insertAdjacentHTML('beforeend',`<div class="mgrp mset40"><button data-dgo="einst" ${view==='einst'?'aria-current="true"':''}><span class="mic" style="--mc:#64748b">${ico('gear',18)}</span><span>Einstellungen</span></button></div>`)}}
+/* Profil: nur Avatar, Karriere, Abzeichen */
+{const _p40=profile;profile=function(){_p40();const ph=app.querySelector('.ph p');if(ph)ph.textContent='Avatar, Karriere und Abzeichen.';
+ if(profTab!=='ich')return;for(const id of ['pabeg','pbh','padur']){const e=$(id);const ps=e&&e.closest('.pset');if(ps)ps.remove()}
+ const w=app.querySelector('section:not(.ptabs) .wrap');if(w&&!$('pein40'))w.insertAdjacentHTML('beforeend',`<button class="pein40" id="pein40" data-go="einst"><span class="mic" style="--mc:#64748b">${ico('gear',18)}</span><span><b>Einstellungen</b><small>Sound, Ausbildung, Berichtsheft, Konto</small></span><span class="ar40">›</span></button>`)}}
 
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}
