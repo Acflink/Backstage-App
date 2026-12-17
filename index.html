@@ -10373,6 +10373,17 @@ S.dev=false;S.devAll=false;S.devRef=false;
 {const _dm36=drawMenu;drawMenu=function(){S.dev=false;_dm36();document.querySelectorAll('#mdev,[data-dgo="devrep"]').forEach(e=>e.remove());const l=$('dlist');if(l)l.querySelectorAll('h4').forEach(h=>{if(/Entwickler/.test(h.textContent))h.remove()})}}
 {const _r36=render;render=function(){S.dev=false;if(view==='devrep')view='home';_r36();document.querySelectorAll('#dev31fab,.dev31in,.dev31qb').forEach(e=>e.remove());document.body.classList.remove('dev31on')}}
 for(const g of G)g.lv=1; /* v36b: alle Spiele frei (Lokxi-Wunsch) */
+/* ===== v36c: jede Lektion 10 Fragen – Abschnitts-Fragen aus dem Lektionstext ===== */
+{const _lq37=lessonQs;lessonQs=function(t,i){const r=_lq37(t,i);if(r.length>=10||r._x37)return r;r._x37=1;
+ const k=t.id+'-'+i,L=t.L[i];const cards=[...(L.p||[]),...((typeof EXT!=='undefined'&&EXT[k])||[])].filter(c=>c&&c.h&&c.b);
+ const hs=[...new Set(cards.map(c=>c.h.replace(/<[^>]+>/g,'').trim()))];if(hs.length<4)return r;
+ const txt=h=>String(h).replace(/<(svg|figure|table)[\s\S]*?<\/\1>/g,' ').replace(/<li>/g,'. ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+ const used=new Set(r.map(q=>q.q));const cand=[],rest=[];
+ for(const c of shuffle(cards)){const h=c.h.replace(/<[^>]+>/g,'').trim();const ss=txt(c.b).split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(s=>s.length>=45&&s.length<=170&&!/\?$/.test(s)&&!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(s)&&/^[A-ZÄÖÜ„]/.test(s));
+  const s=ss.find(x=>!h.split(/\s+/).some(w=>w.length>4&&x.includes(w)))||ss[0];if(s)cand.push({h,s});ss.filter(x=>x!==s).forEach(x=>rest.push({h,s:x}))}cand.push(...shuffle(rest));
+ let n=0;for(const c of cand){if(r.length>=10)break;const q=`Zu welchem Thema der Lektion gehört diese Aussage? <i>„${esc17(c.s)}“</i>`;if(used.has(q))continue;
+  const wd=x=>new Set(x.toLowerCase().split(/[^a-zäöüß]+/).filter(w=>w.length>4).map(w=>w.slice(0,6)));const cw=wd(c.h);const oth=shuffle(hs.filter(x=>x!==c.h&&![...wd(x)].some(w=>cw.has(w)))).slice(0,3);if(oth.length<3)continue;r.push({q,a:[c.h,...oth],e:`Das steht im Abschnitt „${c.h}“.`,ref:k+'-xs'+(n++)})}
+ return r}}
 
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clearInterval(gt);document.onkeydown=null;return go(g.dataset.go)}
