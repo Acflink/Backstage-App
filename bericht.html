@@ -654,7 +654,8 @@ async function exportPDF(){
  let bytes;try{bytes=await buildPDF()}catch(e){toast("PDF konnte nicht erstellt werden");b.disabled=false;b.textContent=old;return}
  b.disabled=false;b.textContent=old;
  const blob=new Blob([bytes],{type:"application/pdf"});
- try{const dl=fbDL();if(dl){await dl.save({filename:name,data:blob});toast("PDF gespeichert ✓");return}}catch(e){toast(e&&e.code==="unavailable"?"Download ist hier nicht möglich – nutze „Als Text kopieren“":"Download abgebrochen");return}
+ try{const dl=fbDL();if(dl){await dl.save({filename:name,data:blob});toast("PDF gespeichert ✓");return}}catch(e){if(!(e&&e.code==="unavailable")){toast("Download abgebrochen");return}
+  try{const f=new File([blob],name,{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});toast("PDF geteilt ✓");return}}catch(e2){if(e2&&e2.name==="AbortError")return}}
  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast("PDF erstellt ✓");
 }
 

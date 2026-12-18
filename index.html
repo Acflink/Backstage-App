@@ -4581,14 +4581,14 @@ function fbSum(s){if(!s||typeof s!=='object')return;if(!fbSyncOk){fbPend=s;retur
  if(S.fbx==null)S.fbx=S.fbBase?S.fbs.xp:0;
  const d=S.fbs.xp-S.fbx;if(d>0){S.fbx=S.fbs.xp;addXP(d,'Berichtsheft')}else{save();checkBadges()}}
 function bhStats(){const s=S.fbs;if(s)return{done:s.done,ap:s.sign,sb:s.sub,open:s.open,h:s.hours,tr:s.tr||{},streak:s.streak,set:s.set};return bhStatsOld()}
-function bh(){app.innerHTML=`<section class="fbw"><iframe id="fbf" src="bericht.html" title="Berichtsheft" allow="clipboard-write"></iframe></section>`;fbFit();setTimeout(fbFit,300)}
+function bh(){app.innerHTML=`<section class="fbw"><iframe id="fbf" src="bericht.html" title="Berichtsheft" allow="clipboard-write; web-share"></iframe></section>`;fbFit();setTimeout(fbFit,300)}
 function fbFit(){const f=$('fbf');if(!f)return;const top=f.getBoundingClientRect().top;const nav=$('nav');let nb=0;if(nav){const r=nav.getBoundingClientRect();if(r.top>innerHeight/2)nb=innerHeight-r.top}f.style.height=Math.max(460,innerHeight-top-nb)+'px'}
 addEventListener('resize',fbFit);
 addEventListener('message',async e=>{const f=$('fbf');if(!f||e.source!==f.contentWindow)return;const m=e.data||{};
  if(m.t==='fb-ready'){await fbReady;fbMig();f.contentWindow.postMessage({t:'fb-init',data:FB.m,theme:document.documentElement.dataset.theme||''},'*')}
  else if(m.t==='fb-set'&&typeof m.k==='string'&&m.k.length<40){if(m.v==null)delete FB.m[m.k];else FB.m[m.k]=m.v;FB.ts[m.k]=Date.now();fbLocal();fbPush(m.k)}
  else if(m.t==='fb-sum')fbSum(m.s);
- else if(m.t==='fb-dl'){let ok=false,code='unavailable';try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:String(m.name||'Berichtsheft.pdf').slice(0,80),data:m.blob});ok=true}}catch(er){code=(er&&er.code)||'failed'}
+ else if(m.t==='fb-dl'){let ok=false,code='unavailable';try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:String(m.name||'Berichtsheft.pdf').slice(0,80),data:m.blob});ok=true}else{const u=URL.createObjectURL(m.blob),a=document.createElement('a');a.href=u;a.download=String(m.name||'Berichtsheft.pdf').slice(0,80);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);ok=true}}catch(er){code=(er&&er.code)||'failed'}
   f.contentWindow.postMessage({t:'fb-dlr',id:m.id,ok,code},'*')}});
 new MutationObserver(()=>{const f=$('fbf');if(f&&f.contentWindow)f.contentWindow.postMessage({t:'fb-theme',theme:document.documentElement.dataset.theme||''},'*')}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
@@ -10548,7 +10548,7 @@ function einst(){const tabs=[['app','gear','App'],['aus','cap','Ausbildung'],['b
    <label class="pf"><span>Ausbildungsbeginn</span><input type="date" id="pabeg" value="${b}" ${fromBh?'disabled':''}></label>${fromBh?'<p class="hint">Der Beginn kommt aus deinem Berichtsheft. Ändern kannst du ihn im Tab „Berichtsheft“.</p>':''}
    <label class="pf"><span>Ausbildungsdauer</span><select id="padur">${ADUR.map(([m,n])=>`<option value="${m}" ${m===abDur()?'selected':''}>${n}</option>`).join('')}</select></label>
    <button class="btn2" data-go="info">${ico('grade',16)} Noten und Verkürzung prüfen</button></div>`}
- else if(einTab40==='bh')body=`<div class="bhf40"><iframe id="fbf" src="bericht.html#einstellungen" title="Berichtsheft-Einstellungen" allow="clipboard-write"></iframe></div>`;
+ else if(einTab40==='bh')body=`<div class="bhf40"><iframe id="fbf" src="bericht.html#einstellungen" title="Berichtsheft-Einstellungen" allow="clipboard-write; web-share"></iframe></div>`;
  else body=`<div class="pset"><h2>Konto</h2>${web?`<p class="hint" style="margin-top:0">Dein Fortschritt und dein Berichtsheft werden in deinem Backstage-Konto gespeichert.</p>
    <button class="out40" id="eout">${ico('lock',18)} Abmelden</button>`:`<p class="hint" style="margin-top:0">Dein Fortschritt wird automatisch gespeichert. Abmelden gibt es in der Web-Version der App.</p>`}</div>`;
  app.innerHTML=phead(null,'Einstellungen','')+`<section class="ptabs stabs40"><div class="wrap"><div class="t40">${tabs.map(([v,ic,n])=>`<button data-etab="${v}" aria-pressed="${einTab40===v}">${ico(ic,18)}<span>${n}</span></button>`).join('')}</div></div></section><section class="ein40"><div class="wrap">${body}</div></section>`;
