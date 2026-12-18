@@ -1,5 +1,5 @@
 /* Backstage Service Worker. Version wird beim Build gesetzt. */
-const V='backstage-c60571e4c6';
+const V='backstage-f21c5540db';
 const CORE=['./','./index.html','./bericht.html','./manifest.json','./icon-192.png','./icon-512.png'];
 const EXT=['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
