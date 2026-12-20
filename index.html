@@ -57,15 +57,7 @@ async function submit(e){e.preventDefault();const b=e.target.querySelector('.go'
  }catch(er){say(DE(er.message||String(er)))}b.disabled=false}
 function start(session){uid=session.user.id;if(!owner(uid))return;const o=document.getElementById('bslog');if(o)o.remove();res();
  const f=document.querySelector('footer .wrap');if(f&&!document.getElementById('bsout')){const b=document.createElement('button');b.id='bsout';b.textContent='Abmelden ('+(session.user.email||'')+')';b.onclick=async()=>{await sb.auth.signOut();APPKEYS.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('bs-owner');location.reload()};f.append(b)}}
-document.head.insertAdjacentHTML('beforeend','<style>'+css+'/* x42: Tabellen in Lernkarten */
-table.t42{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
-table.t42 th,table.t42 td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
-table.t42 th{color:var(--mute);font-weight:700;font-size:13px}
-table.t42 td:last-child{font-weight:700}
-/* v41: lange Wörter in Lektionskarten nicht über den Rand */
-.lcard,.lcard p,.lcard li,.lcard td,.lcard .merke,.lcard .tip{overflow-wrap:break-word;min-width:0}
-@media(max-width:400px){.lcard .t42{font-size:14px}.lcard .t42 th,.lcard table.t42 td{padding:6px 5px}.lcard .t42 th{font-size:12px;hyphens:auto}}
-</style>');
+document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
 let recovering=/type=recovery/.test(location.hash+location.search);if(recovering)mode='newpw';
 sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;mode='newpw';const go=()=>draw();document.body?go():addEventListener('DOMContentLoaded',go)}});
 addEventListener('DOMContentLoaded',async()=>{const{data}=await sb.auth.getSession();if(recovering)return;if(data.session)start(data.session);else draw()});
@@ -1156,6 +1148,15 @@ section:has(>.wrap>.dg29:first-child),section:has(>.wrap>.wrap>.dg29:first-child
 .dg29 .dgr span{display:flex;align-items:center;justify-content:center;white-space:nowrap;font:800 18px/1 Archivo,Inter,sans-serif;letter-spacing:-.01em}
 .dg29 .dgr span b{font:inherit;line-height:1}
 
+
+'/* x42: Tabellen in Lernkarten */
+table.t42{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+table.t42 th,table.t42 td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.t42 th{color:var(--mute);font-weight:700;font-size:13px}
+table.t42 td:last-child{font-weight:700}
+/* v41: lange Wörter in Lektionskarten nicht über den Rand */
+.lcard,.lcard p,.lcard li,.lcard td,.lcard .merke,.lcard .tip{overflow-wrap:break-word;min-width:0}
+@media(max-width:400px){.lcard .t42{font-size:14px}.lcard .t42 th,.lcard table.t42 td{padding:6px 5px}.lcard .t42 th{font-size:12px;hyphens:auto}}
 </style>
 </head>
 <body>
