@@ -1272,7 +1272,7 @@ const TIER={b:["Bronze",25,"#b7793f"],s:["Silber",75,"#8a94a6"],g:["Gold",200,"#
 const QUESTS={friday:["Woche bis Freitag fertig",40],own:["Eine eigene Tätigkeit eintragen",20],pdf:["PDF exportieren",15],submit:["Bei der IHK einreichen",30],three:["Einen Tag mit 3+ Tätigkeiten füllen",20]};
 const LINES=["Zwei Minuten – dann hast du eine Woche Ruhe.","Erst Berichtsheft, dann Feierabend.","Dein Ausbilder fragt eh wieder. Sei schneller.","Ohne Berichtsheft keine Prüfungszulassung. Mit Backstage kein Stress.","Kleiner Aufwand, fettes Level-Up.","Heute erledigt ist morgen vergessen – im besten Sinne.","Andere scrollen. Du levelst."];
 const tgtFor=d=>{const a=ABT.find(x=>x.id===d.abt);if(!a||a.abs)return 0;return a.id==="schule"?(num(profile.schule)||8):(num(profile.tag)||8)};
-function weekComplete(w){for(const[k]of DAYS){const d=w.days[k];if(!d||!filled(d)){if(!isWE(k))return false;continue}const a=ABT.find(x=>x.id===d.abt);if(a&&a.abs)continue;if(!a||hours(d)<tgtFor(d))return false}return true}
+function weekComplete(w){for(const[k]of DAYS){const d=w.days[k];if(!d||!filled(d)){if(!isWE(k))return false;continue}const a=ABT.find(x=>x.id===d.abt);if(a&&a.abs)continue;if(!a||!(hours(d)>0))return false}return true}
 const weekHours=w=>DAYS.reduce((s,[k])=>s+(w.days[k]&&filled(w.days[k])?hours(w.days[k]):0),0);
 function openWeeks(){
  let start=profile.since?monday(pymd(profile.since)):null;
@@ -1388,7 +1388,7 @@ function rankChip(){
 }
 function vDone(){
  const key=wk(cur);flush();
- if(!weekComplete(week)){setTop("Fast geschafft",null,{back:()=>nav("woche")});view.append(el("p","note","An einem Arbeitstag fehlen noch Stunden. Ergänze sie, dann gibt’s die XP."));setBar("Zur Woche",()=>nav("woche"));return}
+ if(!weekComplete(week)){setTop("Fast geschafft",null,{back:()=>nav("woche")});view.append(el("p","note","An einem Arbeitstag fehlen noch Stunden. Trag für jeden Arbeitstag mindestens eine Tätigkeit mit Stunden ein, dann gibt’s die XP."));setBar("Zur Woche",()=>nav("woche"));return}
  const xp0=totalXP();const res=award(key,week);
  setTop("Woche geschafft","KW "+iso(cur)[1],{back:()=>nav("woche")});
  const c=el("div","card celebrate");if(res.fresh&&!calm()){const cf=el("div","confetti");for(let i=0;i<30;i++){const s=el("i");s.style.left=(Math.random()*100)+"%";s.style.animationDelay=(Math.random()*.7)+"s";s.style.background=["#7c3aed","#a78bfa","#d1146f","#f5c542","#22c55e"][i%5];cf.append(s)}c.append(cf)}
