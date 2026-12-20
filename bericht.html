@@ -409,7 +409,7 @@ const TPL={
   ["Logistik","Transport & Plaketten","Unterstützung der DGUV-Prüfung durch Logistik (Transport zum Lagerort, Entsorgung alter Prüfplaketten)",4],
   ["Einführung","DGUV","Einführung in die DGUV-Prüfung (Schutzklassen, Gefahren, wichtige Prüfschritte)",1],
   ["Rückbau","Verkabelung","Rückbau der Verkabelung der geprüften Leitungen unter Beachtung aller Sicherheitsvorschriften",2]]};
-const ABT=[{id:"lager",l:"Lager"},{id:"service",l:"Service"},{id:"produktion",l:"Produktion"},{id:"ewerk",l:"E-Werkstatt"},{id:"holz",l:"Holzwerkstatt"},{id:"dguv",l:"DGUV-Prüfung"},{id:"schule",l:"Schule"},
+const ABT=[{id:"lager",l:"Lager"},{id:"service",l:"Service"},{id:"produktion",l:"Produktion"},{id:"ewerk",l:"E-Werkstatt"},{id:"holz",l:"Holzwerkstatt"},{id:"dguv",l:"DGUV-Prüfung"},{id:"intern",l:"Intern"},{id:"schule",l:"Schule"},
  {id:"urlaub",l:"Urlaub",abs:1},{id:"krank",l:"Arbeitsunfähig",abs:1},{id:"feiertag",l:"Feiertag",abs:1},{id:"frei",l:"Frei",abs:1,zero:1}];
 const FACH=["LF1","LF2","LF3","LF4","LF5","LF6","LF7","LF8","LF9","LF10","LF11","LF12","LF13","WSK","Geschäftsprozesse","Englisch","Deutsch","Sport","Praxis Licht","Praxis Sound"];
 const TOPICS={LF1:["Mikrofontypen","Lautsprecher bereitstellen","Tech-Rider","Licht und Schall"],LF2:["Ohmsches Gesetz","Reihen- und Parallelschaltung","Spezifischer Widerstand","Gefahren des el. Stroms"],
@@ -475,6 +475,7 @@ function flush(){if(tS){clearTimeout(tS);tS=null;persist()}}
 
 /* ===== Ideen: zusätzliche typische Aufgaben der Ausbildung (Fachkraft für Veranstaltungstechnik) ===== */
 const IDEAS={
+ intern:[["Teilnahme am internen Team-Meeting mit Besprechung der anstehenden Produktionen",1],["Sicherheitsunterweisung zu Arbeitsschutz und Unfallverhütung",2],["Inventur von Material und Verbrauchsmitteln mit Abgleich im Lagerverwaltungssystem",4],["Aufräumen und Organisieren von Werkstatt und Lagerflächen",3],["Pflege der Gerätedatenbank und Dokumentation von Mängeln",2],["Azubi-Schulung zu Veranstaltungstechnik durch Fachpersonal",3],["Vorbereitung und Planung interner Projekte mit dem Ausbilder",2]],
  lager:[["Kommissionierung von Material nach Packliste für anstehende Produktion inklusive Abgleich mit dem Lagerverwaltungssystem",3],
   ["Wareneingang: Kontrolle und Einlagerung von neu geliefertem Material inklusive Dokumentation",2],
   ["Aufrollen und Bündeln von zurückgekommenen Kabeln (Over-Under-Methode) inklusive Sichtprüfung",2],
@@ -541,7 +542,7 @@ function scanOwn(){OWN={};for(const k of LS.keys()){const w=LS.get(k);if(!w||!w.
 let filt={abt:"",verb:"",q:"",more:false};
 function tasksFor(abt){
  const m=new Map();const put=(t,c,h,tpl,idea)=>{const k=nrm(t);if(!k)return;const o=m.get(k);if(o){o.c+=c;o.tpl=o.tpl||tpl}else m.set(k,{t,c,h,tpl,idea:!!idea})};
- if(abt==="common"){(HIST.common||[]).forEach(([t,c,h])=>put(t,c,h,false));T_COMMON.forEach(([,,t,h])=>put(t,0,h,true))}
+ if(abt==="common"||abt==="intern"){Object.entries(OWN[abt]||{}).forEach(([t,o])=>put(t,o.c,o.h,false));(HIST.common||[]).forEach(([t,c,h])=>put(t,c,h,false));T_COMMON.forEach(([,,t,h])=>put(t,0,h,true))}
  else{const own=OWN[abt]||{};Object.entries(own).forEach(([t,o])=>put(t,o.c,o.h,false));(HIST[abt]||[]).forEach(([t,c,h])=>put(t,c,h,false));(TPL[abt]||[]).forEach(([,,t,h])=>put(t,0,h,true))}
  (IDEAS[abt]||[]).forEach(([t,h])=>put(t,0,h,false,true));
  if(abt==="produktion"&&typeof PRODG!=="undefined")for(const l of Object.values(PRODG))l.forEach(([t,h])=>put(t,0,h,false,true));
@@ -855,7 +856,7 @@ async function pdfToLinesJS(file){
 }
 let LEARN=LS.get("learned")||null;
 function applyLearned(){HIST=(LEARN&&LEARN.d)||{}}
-const ABTN={lager:"Lager",service:"Service",produktion:"Produktion",ewerk:"E-Werkstatt",holz:"Holzwerkstatt",dguv:"DGUV",common:"Allgemein"};
+const ABTN={lager:"Lager",service:"Service",produktion:"Produktion",ewerk:"E-Werkstatt",holz:"Holzwerkstatt",dguv:"DGUV",intern:"Intern",common:"Allgemein"};
 // Upload-Oberfläche (dark = auf dem Startbildschirm)
 function learnUI(dark,onDone,onSkip){
  const w=el("div","learn"+(dark?" dark":""));let raw=LS.get("learnedRaw")||[];const wset=new Set(LS.get("learnedWeeks")||[]);
