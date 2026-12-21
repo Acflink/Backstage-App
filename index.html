@@ -8315,13 +8315,16 @@ function animalMouth27(t,f,m){const dk2='#2a1a12';let s='';
  if(t==='papagei')return`<path d="M88 104 Q92 92 104 94 Q116 98 114 112 Q112 126 100 134 Q106 118 98 110 Q92 106 88 104Z" fill="#f1ebe0"/><path d="M98 110 Q106 118 100 134 Q94 126 92 118 Q92 112 98 110Z" fill="#27272a"/><path d="M95 99 Q100 97 105 99" stroke="#a8a29e" stroke-width="1.2" fill="none"/>`;
  if(t==='frosch')s=`<path d="M64 108 Q100 126 136 108" stroke="${shd(f,-45)}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
  else if(t==='axolotl')s=`<path d="M80 112 Q100 124 120 112" stroke="${shd(f,-45)}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+ else if(t==='hai')s=`<path d="M80 116 Q100 128 120 116" stroke="#1e293b" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+ else if(t==='delfin')s=`<path d="M80 117 Q100 128 120 117" stroke="${shd(f,-45)}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+ else if(t==='rochen')s=`<path d="M84 114 Q100 121 116 114" stroke="${shd(f,-50)}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
  else if(t==='wolf')s=`<ellipse cx="100" cy="116" rx="7.5" ry="5.5" fill="#151010"/><ellipse cx="98" cy="114" rx="2.4" ry="1.3" fill="#fff" opacity=".45"/><path d="M100 121 L100 127 M100 127 Q94 133 88 129 M100 127 Q106 133 112 129" stroke="${dk2}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
- else if(['otter','koala','fledermaus','loewe','maus','hamster','igel','schaf','robbe','faultier'].includes(t)){const y={otter:112,koala:126,fledermaus:110,loewe:114,maus:116,hamster:112,igel:117,schaf:127,robbe:110,faultier:114}[t];
+ else if(['otter','koala','fledermaus','loewe','maus','hamster','igel','schaf','robbe','faultier','clownfisch','kugelfisch','orca'].includes(t)){const y={clownfisch:112,kugelfisch:114,orca:112,otter:112,koala:126,fledermaus:110,loewe:114,maus:116,hamster:112,igel:117,schaf:127,robbe:110,faultier:114}[t];
   s=`<path d="M100 ${y} L100 ${y+5} M100 ${y+5} Q95 ${y+10} 90 ${y+7} M100 ${y+5} Q105 ${y+10} 110 ${y+7}" stroke="${dk2}" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
   if(t==='fledermaus')s+=`<path d="M93 ${y+8} l1.5 4 l1.5 -3.6 M104 ${y+8.4} l1.5 3.6 l1.5 -4" fill="#fff" stroke="#fff" stroke-width=".8"/>`;
   if(['otter','loewe','maus','hamster','robbe'].includes(t))s+=`<path d="M84 ${y+2} L64 ${y-2} M84 ${y+5} L64 ${y+7} M116 ${y+2} L136 ${y-2} M116 ${y+5} L136 ${y+7}" stroke="#f5f5f4" stroke-width=".9" opacity=".7"/>`}
  else return animalMouth(t,f,m);
- const cy={frosch:118,axolotl:118,wolf:131,otter:121,koala:134,fledermaus:121,loewe:123,maus:125,hamster:121,igel:126,schaf:136,robbe:119,faultier:123}[t]||120;
+ const cy={frosch:118,axolotl:118,wolf:131,otter:121,koala:134,fledermaus:121,loewe:123,maus:125,hamster:121,igel:126,schaf:136,robbe:119,faultier:123,hai:124,delfin:124,rochen:119,clownfisch:121,kugelfisch:123,orca:121}[t]||120;
  if(m==='zunge')s+=`<path d="M96 ${cy-2} Q100 ${cy+8} 104 ${cy-2}Z" fill="#f472b6"/>`;
  if(m==='grinsen'||m==='staunen'||m==='jubel')s+=`<ellipse cx="100" cy="${cy}" rx="${m==='staunen'?4:7}" ry="4.5" fill="#5b1a1a"/>`;
  return s}
@@ -8446,7 +8449,7 @@ const AVR27=function(a,sz=96,cls=''){a=av27Of(a);const u='b'+(++AVN)+'_';
   karabiner:`<path d="M86 151 Q100 172 114 151" stroke="#a1a1aa" stroke-width="1.6" fill="none" stroke-dasharray="2.4 1.2"/><path d="M95 168 Q93 182 100 186 Q107 182 105 168 Q100 163 95 168Z" fill="none" stroke="#f97316" stroke-width="3.2"/><path d="M104.6 170 L103 178" stroke="#d4d4d8" stroke-width="1.8"/>`,
   laminat:`<path d="M84 150 L97 178 M116 150 L103 178" stroke="#111" stroke-width="3.4"/><path d="M84 150 L97 178 M116 150 L103 178" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="3 2"/><rect x="85" y="176" width="30" height="26" rx="3" fill="#fafafa" stroke="#a1a1aa" stroke-width=".8"/><rect x="85" y="176" width="30" height="8" rx="3" fill="#7c3aed"/><text x="100" y="182.6" text-anchor="middle" font-size="5" font-weight="900" fill="#fff" font-family="Archivo,Inter,sans-serif">WORLD TOUR</text><rect x="88" y="186" width="8" height="9" rx="1" fill="#cbd5e1"/><text x="106" y="194" text-anchor="middle" font-size="7.5" font-weight="900" fill="#111" font-family="Archivo,Inter,sans-serif">AAA</text><circle cx="111" cy="187.5" r="2.6" fill="#fde68a" opacity=".9"/>`}[a.neck]||(X27.neck[a.neck]?X27.neck[a.neck]():'');
  o+=NK;
- let hS=-1,hd=0;if(!human){const ch={katze:133,tiger:134,hund:132,fuchs:134,baer:136,panda:136,hase:136,waschbaer:133,eule:138,pinguin:135,drache:132,wolf:142,otter:132,frosch:135,koala:134,fledermaus:132,loewe:146,papagei:134,axolotl:134,maus:134,hamster:138,igel:136,schaf:138,robbe:136,faultier:136}[a.type]||136,dd=143-ch;if(dd>0){hd=dd;hS=o.length}}
+ let hS=-1,hd=0;if(!human){const ch={hai:140,delfin:136,rochen:138,clownfisch:136,kugelfisch:144,orca:139,katze:133,tiger:134,hund:132,fuchs:134,baer:136,panda:136,hase:136,waschbaer:133,eule:138,pinguin:135,drache:132,wolf:142,otter:132,frosch:135,koala:134,fledermaus:132,loewe:146,papagei:134,axolotl:134,maus:134,hamster:138,igel:136,schaf:138,robbe:136,faultier:136}[a.type]||136,dd=143-ch;if(dd>0){hd=dd;hS=o.length}}
  /* ---- Kopf ---- */
  let P;
  if(human){
@@ -8654,6 +8657,7 @@ const AVR27=function(a,sz=96,cls=''){a=av27Of(a);const u='b'+(++AVN)+'_';
    o+=hcl(hairify(front));
    if(ds.length&&!hat&&!['glatze','buzz','halbglatze','fade','cornrows'].includes(a.hair))o+=`<clipPath id="${u}hf">${ds.map(d=>`<path d="${d}"/>`).join('')}</clipPath><g clip-path="url(#${u}hf)"><path d="M74 60 Q98 44 126 56" stroke="${shd(hc,50)}" stroke-width="6" fill="none" opacity=".22" stroke-linecap="round"/><path d="M78 58 Q98 47 122 56" stroke="#fff" stroke-width="1.4" fill="none" opacity=".18" stroke-linecap="round"/></g>`}
  }else o+=animalFace28(a.type,F,a.mouth,u);
+ o+=SMK38(a.smoke,human?123.5:(AMY28[a.type]||116)+1,sz>=80);
  /* ---- Brillen ---- */
  const [L,R]=P,gy=L[1];
  const GL={brille:`<g fill="#ffffff14" stroke="#1d1035" stroke-width="2.4"><circle cx="${L[0]}" cy="${gy}" r="9.5"/><circle cx="${R[0]}" cy="${gy}" r="9.5"/></g><path d="M${L[0]+9.5} ${gy} Q100 ${gy-3} ${R[0]-9.5} ${gy} M${L[0]-9.5} ${gy-1} L62 ${gy-3} M${R[0]+9.5} ${gy-1} L138 ${gy-3}" stroke="#1d1035" stroke-width="2" fill="none"/>`,
@@ -8917,16 +8921,39 @@ X27.type={maus:(f,g,lt,dkk)=>`<circle cx="62" cy="62" r="22" fill="${f}"/><circl
   ['seitzopf','Seitlicher Zopf',5,{b:[sidebraid],f:['seite']}],['topknot','Top Knot',6,{b:[topknot],f:[sides,slick]}],['undercutlang','Undercut lang',8,{b:[],f:[sides,undlong]}],['ponyzopf','Pony & Zopf',2,{b:['zopf'],f:[bangs]}]];
  for(const[id,n,lv,v]of HL){AV2.hair.push([id,n,lv]);X27.hair[id]=v}}
 
+/* ---- v38: Meeresfiguren + Zigarette ---- */
+AV2.type.push(['delfin','Delfin',4],['clownfisch','Clownfisch',3],['hai','Hai',6],['kugelfisch','Kugelfisch',7],['rochen','Rochen',9],['orca','Orca',14]);
+Object.assign(AV2.fur,{delfin:['#7aa7d6','#94a3b8','#f9a8d4'],clownfisch:['#f97316','#fbbf24','#3b82f6'],hai:['#7c8b9a','#64748b','#a8a29e'],kugelfisch:['#facc15','#d6c38a','#a3e635'],rochen:['#a8a29e','#57534e','#5eead4'],orca:['#1c1c22','#2a2f3a']});
+Object.assign(ANEYE27,{delfin:[[80,92],[120,92]],clownfisch:[[82,96],[118,96]],hai:[[78,90],[122,90]],kugelfisch:[[80,92],[120,92]],rochen:[[82,86],[118,86]],orca:[[82,96],[118,96]]});
+Object.assign(HBOX28,{delfin:[52,86],clownfisch:[54,84],hai:[50,90],kugelfisch:[54,88],rochen:[58,74],orca:[52,90]});
+Object.assign(AMY28,{delfin:121,clownfisch:120,hai:120,kugelfisch:121,rochen:116,orca:121});
+{const uOf=g=>g.slice(5,-3);
+ const fins=(c,y=110)=>`<path d="M60 ${y} Q40 ${y+10} 34 ${y+26} Q52 ${y+22} 66 ${y+14}Z M140 ${y} Q160 ${y+10} 166 ${y+26} Q148 ${y+22} 134 ${y+14}Z" fill="${c}"/>`;
+ Object.assign(X27.type,{
+ delfin:(f,g,lt,dkk)=>`<path d="M96 56 Q100 30 120 26 Q110 40 112 58Z" fill="${dkk}"/>${fins(dkk,108)}<ellipse cx="100" cy="92" rx="44" ry="42" fill="${g}"/><ellipse cx="100" cy="70" rx="26" ry="13" fill="#fff" opacity=".16"/><path d="M95 56 Q100 53 105 56" stroke="${dkk}" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="122" rx="30" ry="16" fill="${shd(f,-8)}"/><ellipse cx="100" cy="118" rx="24" ry="10" fill="${lt}" opacity=".55"/><path d="M70 104 Q100 132 130 104 Q120 134 100 134 Q80 134 70 104Z" fill="#f1f5f9" opacity=".75"/>`,
+ clownfisch:(f,g,lt,dkk)=>{const u=uOf(g);return`${fins(f,104).replace(/fill="[^"]*"/,`fill="${f}" stroke="#18181b" stroke-width="2.4"`)}<path d="M100 50 Q112 34 124 40 Q116 50 114 58Z" fill="${f}" stroke="#18181b" stroke-width="2.4"/><clipPath id="${u}cf"><ellipse cx="100" cy="96" rx="44" ry="42"/></clipPath><ellipse cx="100" cy="96" rx="44" ry="42" fill="${g}"/><g clip-path="url(#${u}cf)"><path d="M50 78 Q100 58 150 78" stroke="#18181b" stroke-width="17" fill="none"/><path d="M50 78 Q100 58 150 78" stroke="#fafafa" stroke-width="12" fill="none"/><path d="M50 132 Q100 112 150 132" stroke="#18181b" stroke-width="15" fill="none"/><path d="M50 132 Q100 112 150 132" stroke="#fafafa" stroke-width="10" fill="none"/><ellipse cx="100" cy="96" rx="44" ry="42" fill="none" stroke="#18181b" stroke-width="5"/></g>`},
+ hai:(f,g,lt,dkk)=>`<path d="M84 58 Q96 30 104 14 Q114 36 118 58Z" fill="${dkk}"/><path d="M98 22 Q104 34 110 52" stroke="#fff" stroke-width="1.4" fill="none" opacity=".25"/>${fins(dkk,112)}<path d="M100 50 C131 50 147 72 147 98 C147 122 129 140 100 140 C71 140 53 122 53 98 C53 72 69 50 100 50Z" fill="${g}"/><path d="M60 108 Q100 98 140 108 Q134 138 100 140 Q66 138 60 108Z" fill="#f1f5f9"/>${[0,1,2].map(i=>`<path d="M${62+i*4} ${94+i} q-3 7 0 14 M${138-i*4} ${94+i} q3 7 0 14" stroke="${dkk}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>`).join('')}<circle cx="91" cy="103" r="1.6" fill="${dkk}"/><circle cx="109" cy="103" r="1.6" fill="${dkk}"/>`,
+ kugelfisch:(f,g,lt,dkk)=>`${Array.from({length:26},(_,i)=>{const an=i/26*Math.PI*2,c=Math.cos(an),s=Math.sin(an),x=100+56*c,y=98+54*s;return`<path d="M${(100+42*Math.cos(an-.1)).toFixed(1)} ${(98+42*Math.sin(an-.1)).toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)} L${(100+42*Math.cos(an+.1)).toFixed(1)} ${(98+42*Math.sin(an+.1)).toFixed(1)}Z" fill="${dkk}"/>`}).join('')}${fins(f,100)}<circle cx="100" cy="98" r="46" fill="${g}"/><ellipse cx="100" cy="124" rx="32" ry="18" fill="#fef9c3" opacity=".8"/>${[[72,70],[120,64],[132,84],[66,108],[134,112],[100,58]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${dkk}" opacity=".55"/>`).join('')}`,
+ rochen:(f,g,lt,dkk)=>`<path d="M100 54 Q132 62 164 98 Q132 118 100 140 Q68 118 36 98 Q68 62 100 54Z" fill="${g}"/><path d="M100 54 Q132 62 164 98 Q132 92 100 96 Q68 92 36 98 Q68 62 100 54Z" fill="#fff" opacity=".08"/>${[[64,92],[136,92],[100,70],[78,110],[122,110],[100,124]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${2.6+i%2}" fill="${lt}" opacity=".55"/>`).join('')}<path d="M86 134 Q82 146 90 148 Q92 140 94 136 M114 134 Q118 146 110 148 Q108 140 106 136" fill="${dkk}"/><ellipse cx="74" cy="94" rx="4" ry="2.6" fill="${dkk}" opacity=".7"/><ellipse cx="126" cy="94" rx="4" ry="2.6" fill="${dkk}" opacity=".7"/>`,
+ orca:(f,g,lt,dkk)=>`<path d="M90 56 Q96 22 100 10 Q108 30 114 56Z" fill="${f}"/>${fins(f,110)}<ellipse cx="100" cy="96" rx="45" ry="43" fill="${g}"/><ellipse cx="72" cy="82" rx="12" ry="6.4" fill="#f8fafc" transform="rotate(-22 72 82)"/><ellipse cx="128" cy="82" rx="12" ry="6.4" fill="#f8fafc" transform="rotate(22 128 82)"/><circle cx="82" cy="96" r="9.6" fill="#3f3f46"/><circle cx="118" cy="96" r="9.6" fill="#3f3f46"/><path d="M62 112 Q100 104 138 112 Q130 140 100 140 Q70 140 62 112Z" fill="#f8fafc"/><ellipse cx="100" cy="64" rx="22" ry="9" fill="#fff" opacity=".1"/>`});}
+/* Zigarette (Im Mund) */
+AV2.smoke=[['keine','Nichts',0],['zigarette','Zigarette',0]];
+AV27X.smoke='keine';
+function SMK38(id,y,live){if(id!=='zigarette')return'';
+ const x0=106,x1=134,y1=y+5,sm=live?[0,1,2].map(i=>`<path d="M0 0 q-3 -5 0 -10 q3 -5 0 -10" stroke="#e5e7eb" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;.7;0" dur="3s" begin="${i}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="${x1+1} ${y1-2};${x1+3+i*2} ${y1-26}" dur="3s" begin="${i}s" repeatCount="indefinite"/></path>`).join(''):`<path d="M${x1+1} ${y1-3} q-3 -5 0 -10 q3 -5 0 -10" stroke="#e5e7eb" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55"/>`;
+ const glow=live?`<animate attributeName="fill" values="#f97316;#fde047;#ef4444;#f97316" dur="1.8s" repeatCount="indefinite"/>`:'';
+ return`<g transform="rotate(${Math.atan2(y1-y,x1-x0)*0} 0 0)"><path d="M${x0} ${y-1.6} L${x1} ${y1-1.6} L${x1} ${y1+1.6} L${x0} ${y+1.6}Z" fill="#fafafa" stroke="#d4d4d8" stroke-width=".5"/><path d="M${x0} ${y-1.6} L${x0+8} ${y-1.6+(y1-y)*8/(x1-x0)} L${x0+8} ${y+1.6+(y1-y)*8/(x1-x0)} L${x0} ${y+1.6}Z" fill="#e8a44c"/><path d="M${x0+2} ${y-.6} l1 .2 M${x0+4.4} ${y+.6} l1 .2" stroke="#b45309" stroke-width=".6"/><ellipse cx="${x1}" cy="${y1}" rx="1.4" ry="1.9" fill="#f97316">${glow}</ellipse><ellipse cx="${x1+.3}" cy="${y1}" rx=".7" ry="1.3" fill="#52525b"/>${sm}</g>`}
+
 avatarSVG=AVR27;
 /* ---------- Editor (nur über das Profil erreichbar) ---------- */
-const AVKEYS27=['face','nose','build','type','hair','hairFx','eyes','brows','mouth','beard','extra','makeup','top','head','face2','neck','ear','gear','scene','pet'];
+const AVKEYS27=['face','nose','build','type','hair','hairFx','eyes','brows','mouth','beard','extra','makeup','top','head','face2','smoke','neck','ear','gear','scene','pet'];
 function avParts27(){let free=0,all=0,next=null;const l=level(S.xp);
  for(const k of AVKEYS27)for(const it of (AV2[k]||[])){all++;if(!(it[2]>l))free++;else if(!next||it[2]<next[0])next=[it[2],it[1]]}
  for(const it of AV.print){all++;if(!avLock('print',it[0]))free++}
  return{free,all,next}}
 let av27Undo=[];
 avatar=function(){AVD2=Object.assign(av27Def(),AVD2||av27Of(null),{v:2});const a=AVD2,human=a.type==='mensch',FACE=['eyes','brows','mouth','beard','extra','makeup','face','nose'];
- const crop=k=>FACE.includes(k)?'50 52 100 100':k==='ear'?'44 62 112 70':k==='face2'?'48 58 104 84':['hair','head','hairFx'].includes(k)?'25 5 150 150':['neck','top'].includes(k)?'20 70 160 130':k==='build'?'0 40 200 160':k==='gear'?'112 92 88 104':k==='pet'?'0 104 96 96':'0 0 200 200';
+ const crop=k=>FACE.includes(k)?'50 52 100 100':k==='ear'?'44 62 112 70':k==='face2'?'48 58 104 84':k==='smoke'?'70 70 90 90':['hair','head','hairFx'].includes(k)?'25 5 150 150':['neck','top'].includes(k)?'20 70 160 130':k==='build'?'0 40 200 160':k==='gear'?'112 92 88 104':k==='pet'?'0 104 96 96':'0 0 200 200';
  const lockTxt=(k,id)=>k==='print'?avLock('print',id):avLock2(k,id);
  const opt=(k,list)=>`<div class="avrow avvis">${(list||AV2[k]).map(([id,n])=>{const lk=lockTxt(k,id),on=(a[k]||'')===id;const pv=Object.assign({},a,{[k]:id});if(k==='hair'||k==='hairFx')pv.head='keine';if(['eyes','brows','makeup'].includes(k))pv.face2='keine';if(FACE.includes(k)&&pv.type!=='mensch')pv.head='keine';
   const sv=avatarSVG(pv,58).replace('viewBox="0 0 200 200"',`viewBox="${crop(k)}"`);
@@ -8940,7 +8967,7 @@ avatar=function(){AVD2=Object.assign(av27Def(),AVD2||av27Of(null),{v:2});const a
   gesicht:human?h('Gesichtsform')+opt('face')+h('Augen')+opt('eyes')+h('Augenfarbe')+sw('eyeC',AV2.eyeC)+h('Augenbrauen')+opt('brows')+h('Nase')+opt('nose')+h('Mund')+opt('mouth')+h('Bart')+opt('beard')+h('Details')+opt('extra')+h('Make-up')+opt('makeup')+(lips?h('Lippenfarbe')+sw('lipC',AV2.lipC):''):h('Augen')+opt('eyes')+h('Augenbrauen')+opt('brows')+h('Mund')+opt('mouth'),
   haare:h('Frisur')+opt('hair')+h('Haarfarbe')+sw('hairC',AV2.hairC)+h('Färbung')+opt('hairFx')+(fx2?h('Zweite Farbe')+sw('hairC2',AV2.hairC):''),
   outfit:h('Oberteil')+opt('top')+h('Farbe')+sw('topC',AV2.topC)+(hasPr?h('Aufdruck')+opt('print',AV.print):''),
-  acc:h('Auf dem Kopf')+opt('head')+h('Brille')+opt('face2')+h('Am Hals')+opt('neck')+(human?h('Ohren')+opt('ear'):''),
+  acc:h('Auf dem Kopf')+opt('head')+h('Brille')+opt('face2')+h('Im Mund')+opt('smoke')+h('Am Hals')+opt('neck')+(human?h('Ohren')+opt('ear'):''),
   gear:h('In der Hand')+opt('gear'),
   buehne:h('Szene')+opt('scene')+h('Grundfarbe')+sw('bg',AV2.bg)+h('Begleiter')+opt('pet')+(a.pet&&a.pet!=='keins'&&AV2.fur[a.pet]?h('Fell des Begleiters')+sw('petFur',AV2.fur[a.pet]):'')}[avTab];
  const P=avParts27();
