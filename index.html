@@ -38,14 +38,14 @@ const T={in:['Anmelden','Melde dich an, damit dein Fortschritt und dein Berichts
 function draw(){let o=document.getElementById('bslog');if(!o){o=document.createElement('div');o.id='bslog';document.body.append(o)}const t=T[mode];
  o.innerHTML=`<form class="box" novalidate><h1><i></i>Backstage</h1><h2 style="font-size:20px;margin:14px 0 4px">${t[0]}</h2><p>${t[1]}</p>
  ${mode!=='newpw'?`<label>E-Mail<input id="bsm" type="email" autocomplete="email" required></label>`:''}
- ${mode!=='reset'?`<label>Passwort<input id="bsp" type="password" autocomplete="${mode==='in'?'current-password':'new-password'}" minlength="8" required></label>`:''}
+ ${mode!=='reset'?`<label>Passwort<span style="position:relative;display:block"><input id="bsp" type="password" autocomplete="${mode==='in'?'current-password':'new-password'}" minlength="8" required style="width:100%;box-sizing:border-box;padding-right:96px"><button type="button" id="bseye" class="lnk" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);padding:0 6px;min-height:36px">Anzeigen</button></span></label>`:''}
  <button class="go" type="submit">${t[2]}</button><div class="msg" id="bsmsg" role="status"></div>
  <div class="bsrow">${mode==='in'?`<button type="button" class="lnk" data-m="up">Noch kein Konto? Registrieren</button><button type="button" class="lnk" data-m="reset">Passwort vergessen?</button>`:mode==='newpw'?'':`<button type="button" class="lnk" data-m="in">Zurück zur Anmeldung</button>`}</div></form>`;
  o.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});
- o.querySelector('form').onsubmit=submit;setTimeout(()=>{const f=o.querySelector('input');f&&f.focus()},50)}
+ const ey=o.querySelector('#bseye');if(ey)ey.onclick=()=>{const i=document.getElementById('bsp');const sh=i.type==='password';i.type=sh?'text':'password';ey.textContent=sh?'Verbergen':'Anzeigen'};o.querySelector('form').onsubmit=submit;setTimeout(()=>{const f=o.querySelector('input');f&&f.focus()},50)}
 function say(m,ok){const e=document.getElementById('bsmsg');e.textContent=m;e.className='msg on '+(ok?'ok':'err')}
-const DE=m=>/Invalid login/i.test(m)?'E-Mail oder Passwort stimmt nicht.':/Email not confirmed/i.test(m)?'Bitte bestätige zuerst deine E-Mail-Adresse. Schau in dein Postfach.':/already registered/i.test(m)?'Für diese E-Mail gibt es schon ein Konto. Melde dich an.':/Password should be/i.test(m)?'Das Passwort ist zu kurz oder zu einfach.':/rate limit/i.test(m)?'Zu viele Versuche. Warte kurz und probier es dann noch mal.':'Das hat nicht geklappt: '+m;
-async function submit(e){e.preventDefault();const b=e.target.querySelector('.go');const m=(document.getElementById('bsm')||{}).value,p=(document.getElementById('bsp')||{}).value;
+const DE=m=>/Invalid login/i.test(m)?'E-Mail oder Passwort stimmt nicht. Tipp auf „Anzeigen“, um das Passwort zu prüfen, oder setz es über „Passwort vergessen?“ neu.':/Email not confirmed/i.test(m)?'Bitte bestätige zuerst deine E-Mail-Adresse. Schau in dein Postfach.':/already registered/i.test(m)?'Für diese E-Mail gibt es schon ein Konto. Melde dich an.':/Password should be/i.test(m)?'Das Passwort ist zu kurz oder zu einfach.':/rate limit/i.test(m)?'Zu viele Versuche. Warte kurz und probier es dann noch mal.':'Das hat nicht geklappt: '+m;
+async function submit(e){e.preventDefault();const b=e.target.querySelector('.go');const m=((document.getElementById('bsm')||{}).value||'').trim(),p=(document.getElementById('bsp')||{}).value;
  if(mode!=='newpw'&&!/^\S+@\S+\.\S+$/.test(m||''))return say('Bitte gib eine gültige E-Mail-Adresse ein.');
  if(mode!=='reset'&&(p||'').length<8)return say('Das Passwort braucht mindestens 8 Zeichen.');
  b.disabled=true;const back=location.origin+location.pathname;
