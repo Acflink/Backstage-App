@@ -9,7 +9,7 @@ const SB_URL='https://gthlzbqkfqljxreorlyu.supabase.co',SB_KEY='sb_publishable_v
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 window.__sb=sb;
 let res;const authed=new Promise(r=>res=r);let uid=null;
-const APPKEYS=['ffvt-backstage-v1','ffvt-fb-v1'];
+const APPKEYS=['ffvt-backstage-v1','ffvt-fb-v1','bs-av27'];
 function owner(id){const old=localStorage.getItem('bs-owner');if(old&&old!==id){APPKEYS.forEach(k=>localStorage.removeItem(k));localStorage.setItem('bs-owner',id);location.reload();return false}localStorage.setItem('bs-owner',id);return true}
 const db={
  doc(path){return{
@@ -8993,8 +8993,12 @@ const avMood27=m=>Object.assign(av27Of(null),m==='top'?{eyes:'sterne',mouth:'jub
 {const _r27=result;result=function(){_r27();const s=app.querySelector('.avres svg');if(!s)return;const ok=ctx.sc>=.8&&ctx.d!=='l';s.outerHTML=avatarSVG(avMood27(ctx.sc===1?'top':ok?'ok':'meh'),72)}}
 {const _x27=xres;xres=function(){_x27();const s=app.querySelector('.avres svg');if(!s||!EX)return;s.outerHTML=avatarSVG(avMood27(EX.pts>=50?'ok':'meh'),72)}}
 {const _q27=quiz;quiz=function(){_q27();const fb=$('fb');if(!fb||!window.MutationObserver)return;new MutationObserver(()=>{const b=fb.querySelector('.expl>b');if(!b||fb.querySelector('.avq'))return;b.insertAdjacentHTML('beforebegin',`<span class="avq">${avatarSVG(avMood27(b.classList.contains('y')?'y':'n'),34)}</span>`)}).observe(fb,{childList:true})}}
-/* v39: Ladebildschirm zeigt den echten Avatar (inkl. aller Teile) */
-{const fixSplash=()=>{const el=document.querySelector('.bsplash .bsav');if(el)try{el.innerHTML=AVR27(S.av,110)}catch(e){}};fixSplash();[250,700,1100].forEach(t=>setTimeout(fixSplash,t))}
+/* v39b: Ladebildschirm zeigt den echten Avatar, auch wenn die Daten (Web/Supabase) erst später kommen */
+{const K='bs-av27',cur=()=>{try{return S&&S.av?JSON.stringify(S.av):''}catch(e){return''}},defJ=JSON.stringify((()=>{try{return av27Def()}catch(e){return{}}})());
+ const pick=()=>{const c=cur();if(c&&c!==defJ&&c!=='{}')return S.av;try{const v=localStorage.getItem(K);if(v)return JSON.parse(v)}catch(e){}return S&&S.av};
+ let last='';const fixSplash=()=>{const el=document.querySelector('.bsplash .bsav');if(!el)return false;const a=pick(),j=JSON.stringify(a||{});if(j!==last){last=j;try{el.innerHTML=AVR27(a,110)}catch(e){}}return true};
+ fixSplash();const iv=setInterval(()=>{if(!fixSplash())clearInterval(iv)},120);setTimeout(()=>clearInterval(iv),4000);
+ const save=()=>{const c=cur();if(c&&c!==defJ)try{if(localStorage.getItem(K)!==c)localStorage.setItem(K,c)}catch(e){}};setInterval(save,3000);addEventListener('pagehide',save);document.addEventListener('visibilitychange',save)}
 
 }
 /* ===== v28: Quiz-Fixes ===== */
