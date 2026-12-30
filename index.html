@@ -8993,6 +8993,8 @@ const avMood27=m=>Object.assign(av27Of(null),m==='top'?{eyes:'sterne',mouth:'jub
 {const _r27=result;result=function(){_r27();const s=app.querySelector('.avres svg');if(!s)return;const ok=ctx.sc>=.8&&ctx.d!=='l';s.outerHTML=avatarSVG(avMood27(ctx.sc===1?'top':ok?'ok':'meh'),72)}}
 {const _x27=xres;xres=function(){_x27();const s=app.querySelector('.avres svg');if(!s||!EX)return;s.outerHTML=avatarSVG(avMood27(EX.pts>=50?'ok':'meh'),72)}}
 {const _q27=quiz;quiz=function(){_q27();const fb=$('fb');if(!fb||!window.MutationObserver)return;new MutationObserver(()=>{const b=fb.querySelector('.expl>b');if(!b||fb.querySelector('.avq'))return;b.insertAdjacentHTML('beforebegin',`<span class="avq">${avatarSVG(avMood27(b.classList.contains('y')?'y':'n'),34)}</span>`)}).observe(fb,{childList:true})}}
+/* v39: Ladebildschirm zeigt den echten Avatar (inkl. aller Teile) */
+{const fixSplash=()=>{const el=document.querySelector('.bsplash .bsav');if(el)try{el.innerHTML=AVR27(S.av,110)}catch(e){}};fixSplash();[250,700,1100].forEach(t=>setTimeout(fixSplash,t))}
 
 }
 /* ===== v28: Quiz-Fixes ===== */
